@@ -1,0 +1,51 @@
+把前面求奇频的四点处理器展开，再补回偶频支路，就得到完整的八点按频率抽取（DIF）流图。先看一个长度为 $L$ 的局部变换。第 $r$ 对输入为上端 $u$、下端 $v$，相隔 $L/2$ 行。求和送往偶频，求差后旋转送往奇频。每拆一次，下一对输入的间距就减半。
+\eq{(u,v)\longmapsto\big(u+v,\ (u-v)W_L^r\big),\qquad r=0,\ldots,L/2-1.}
+图中从左向右读，圆内的减号一律取上端减下端。乘数写在差的出线上，未标乘数的连线增益为一。黑点表示分支，无点的交叉互不相连。输出端子从上到下由零起数。
+\par{\centering
+\begin{tikzpicture}[x=1cm,y=.96cm,>=stealth,font=\small,
+ op/.style={circle,draw,fill=white,inner sep=0pt,minimum size=12pt},
+ wire/.style={->,thin,black!68}]
+\foreach \i/\k in {0/0,1/4,2/2,3/6,4/1,5/5,6/3,7/7}{
+ \node[left] at (0,-\i) {$x[\i]$};
+ \node[right] at (13.5,-\i) {$X[\k]$};}
+\foreach \s/\L/\h in {0/8/4,1/4/2,2/2/1}{
+ \begin{scope}[xshift={4.5*\s cm}]
+ \node[sea] at (2.15,.72) {$L=\L$，间距 $\h$};
+ \foreach \i in {0,...,7}{
+  \pgfmathtruncatemacro{\r}{mod(\i,\L)}
+  \ifnum\r<\h
+   \pgfmathtruncatemacro{\j}{\i+\h}
+   \node[op,draw=sea,text=sea] (plus) at (2.74,-\i) {$+$};
+   \node[op,draw=rust,text=rust] (minus) at (2.74,-\j) {$-$};
+   \fill (0,-\i) circle[radius=1.5pt];
+   \fill (0,-\j) circle[radius=1.5pt];
+   \draw[wire] (0,-\i)--(plus);
+   \draw[wire] (0,-\j)--(minus);
+   \draw[wire] (0,-\i)--(minus);
+   \draw[wire] (0,-\j)--(plus);
+   \draw[->,sea] (plus)--(4.5,-\i);
+   \draw[->,rust] (minus)--(4.5,-\j) node[midway,above,inner sep=1pt] {$\times W_{\L}^{\r}$};
+  \fi}
+ \end{scope}}
+\end{tikzpicture}\par}
+第一级下四行正是第 4-7 题的 $d_n=(x[n]-x[n+4])W_8^n$。若要求第 4-5 题的全部频点，只需将这里的差换成 $2x[n]$，并将上四行的输出填零。第 4-6 题没有这种对称性。
+\par 为什么终端顺序是 $0,4,2,6,1,5,3,7$？把输出端子号写成二进制 $(abc)_2$。第一次分上下半区时，$a$ 已选定频率的奇偶性，故 $k=2r+a$。再分时 $r=2s+b$，末级 $s=c$。于是
+\eq{k=4c+2b+a=(cba)_2.}
+例如端子 $6=(110)_2$ 落在下半区，再取下半区，最后取和。沿线读出
+\eq{X[3]=(d_0-d_2)+W_4^1(d_1-d_3)=d_0-jd_1-d_2+jd_3.}
+这就是四点 DFT 的频率序号 $1$，对应原来的 $2\times1+1=3$。若把末级的和换成差，同一蝶形的另一端就给出 $X[7]$。
+\par 改用按时间抽取（DIT），先将偶、奇下标输入各做四点 DFT，记作 $A,B$。为同时求 $X[3]$ 与 $X[7]$，利用 $W_8^7=-W_8^3$，只需把 $B[3]$ 旋转一次，再分给两条支路。
+\par{\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\node[left] at (0,0) {$A[3]$};
+\node[left] at (0,-1.2) {$B[3]$};
+\draw[->] (0,-1.2)--(.55,-1.2) node[right,draw,rust] (tw) {$\times W_8^3$};
+\draw (tw.east)--(2.35,-1.2);
+\draw (0,0)--(2.35,0);
+\foreach \y/\sign/\k in {0/+/3,-1.2/-/7}{
+ \fill (2.35,\y) circle[radius=1.5pt];
+ \node[draw,circle,inner sep=0pt,minimum size=12pt,sea] (op) at (5,\y) {$\sign$};
+ \draw[->] (2.35,0)--(op);
+ \draw[->] (2.35,-1.2)--(op);
+ \draw[->] (op)--(5.85,\y) node[right] {$X[\k]=A[3]\sign W_8^3B[3]$};}
+\end{tikzpicture}\par}

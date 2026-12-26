@@ -1,0 +1,20 @@
+\textbf{法一}\quad 若 $H(z)=1-2z^{-1}$，只将零点 $2$ 反射到 $\frac12$ 会发生什么？在 $z=1$ 处原响应为 $-1$，反射后的 $1-\frac12z^{-1}$ 却只剩 $\frac12$。为使全通节在直流处取一，可选
+\eq{H_{\min}(z)=-2+z^{-1},\qquad H_{\rm ap}(z)=\frac{z^{-1}-\frac12}{1-\frac12z^{-1}},\qquad H_{\min}H_{\rm ap}=1-2z^{-1}.}
+{\centering
+\begin{tikzpicture}[x=1.02cm,y=1.02cm,>=stealth,font=\small]
+\foreach \a/\b/\c/\d in {0/2/0/H,4.7/.5/0/H_{\min},9.4/2/.5/H_{\rm ap}}{
+\begin{scope}[xshift=\a cm]
+\draw[black!45] (0,0) circle[radius=1.02cm];
+\draw[->] (-1.18,0)--(2.48,0) node[right] {$\mathrm{Re}$};
+\draw[->] (0,-1.08)--(0,1.16);
+\draw[sea,thick,fill=white] (\b,0) circle[radius=2.4pt];
+\draw[rust,thick] (\c,0) ++(-.08,-.08)--++(.16,.16) (\c,0) ++(-.08,.08)--++(.16,-.16);
+\node[below] at (.5,0) {$\tfrac12$};
+\node[below] at (2,0) {$2$};
+\node at (1.9,.85) {$\d$};
+\end{scope}}
+\end{tikzpicture}\par}
+图中圆圈为零点，叉号为极点。两节在 $\frac12$ 处相消。把前两幅图换成冲激响应看，原来的 $(1,-2)$ 变成 $(-2,1)$，总能量同为 $5$，首个样值的能量却从 $1$ 变为 $4$。这正是相同幅频响应下，最小相位序列能量更集中的例子。
+\par\textbf{法二}\quad 若只给出幅度，未必能直接读出要反射哪个根。把模平方写成 $5-4\cos\omega$，令实两抽头为 $a,b$，比较常数和余弦系数：
+\eq{a^2+b^2=5,\qquad 2ab=-4,\qquad (a+b)^2=1,\quad(a-b)^2=9.}
+为保持原直流增益取 $a+b=-1$。因果逆稳定要求 $|-b/a|<1$，即第一项绝对值更大，故取 $a-b=-3$，解出 $(-2,1)$。若改为只要求幅度，整体反号也满足，常数相位便无法唯一确定。

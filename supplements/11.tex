@@ -1,0 +1,12 @@
+在 FFT 蝶形中，为什么一次复乘常计 $4q$？写成 $(a+jb)(c+jd)$，实部是 $ac-bd$，虚部是 $ad+bc$。若四个实乘积分别舍入，误差独立且方差同为 $q$，加减精确，则
+\eq{\varepsilon=(e_1-e_2)+j(e_3+e_4),\qquad \mathbb E|\varepsilon|^2=2q+2q=4q=\frac{2^{-2B}}3.}
+{\centering
+\begin{tikzpicture}[x=1cm,y=.48cm,>=stealth,font=\small]
+\foreach \a/\b in {0/1,2/1,4/5,6/5} \draw[->] (0,\a)--(2.8,\b);
+\foreach \b in {1,5} \draw[->] (2.8,\b)--(5.6,3);
+\draw[->] (5.6,3)--(7.3,3) node[right] {$X[k]$};
+\foreach \x/\y in {0/0,0/2,0/4,0/6,2.8/1,2.8/5,5.6/3} \fill[sea] (\x,\y) circle (2.5pt);
+\foreach \x/\lab in {0/4,2.8/2,5.6/1} \node[sea] at (\x,-.95) {$\lab$ 个蝶形};
+\node[align=left,anchor=west] at (9,3) {沿一个输出反推\\每个圆点计一次复乘\\旋转因子模为一};
+\end{tikzpicture}\par}
+按课件的基 2 按时间抽取模型，各级不缩放，每个蝶形均计一次独立复乘误差。八点时一个输出累计 $(4+2+1)4q=28q$。若题设规定乘 $\pm1,\pm j$ 精确，须按路径扣除；例如直流支路只用单位旋转，此时复乘舍入贡献为零。

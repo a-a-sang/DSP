@@ -1,0 +1,24 @@
+\textbf{法一}\quad 从频谱跟踪第 12-17 题的恢复过程。下图用三角形代表原谱，峰值归一为一。抽取后谱宽变为三倍，插零后多出两侧镜像，最后只选中央副本并恢复高度。
+\begin{center}
+\begin{tikzpicture}[x=1.08cm,y=1.45cm,font=\small]
+\foreach \i/\lab in {0/原谱,1/抽三,2/插三,3/低通后}{
+\begin{scope}[shift={({3.7*\i},0)}]
+\draw[->] (-1.3,0)--(1.3,0);
+\draw[gray] (0,0)--(0,1.12);
+\node at (0,1.38) {\lab};
+\node[below] at (-1,0) {$-\pi$};\node[below] at (1,0) {$\pi$};
+\ifnum\i=1
+\draw[sea,thick] (-1,0)--(0,.333)--(1,0);
+\else
+\ifnum\i=2
+\foreach \j in {-1,0,1}\draw[rust,thick] ({(2*\j-1)/3},0)--({2*\j/3},.333)--({(2*\j+1)/3},0);
+\else
+\draw[sea,thick] (-.333,0)--(0,1)--(.333,0);
+\fi\fi
+\node[right] at (0,.85) {\ifnum\i=0 $1$\else\ifnum\i=3 $1$\else $1/3$\fi\fi};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\textbf{法二}\quad 从缺样位置看，原序列乘周期三的选通序列 $(1+2\cos(2\pi n/3))/3$，频域恰是三份平移谱各乘三分之一。由逆变换得插值核 $h[n]=\operatorname{sinc}(n/3)$，其中 $\operatorname{sinc}(u)=\sin(\pi u)/(\pi u)$，零处取一。于是
+\eq{x[n]=\sum_m v[m]\operatorname{sinc}\left(\frac n3-m\right).}
+在 $n=3r$ 时仅剩 $v[r]$，因此保留下来的样值逐个不变。

@@ -1,0 +1,50 @@
+取 $x[n]=n+1$（$0\le n<10$），区间外补零，$h=(1,2,1)$ 从零号开始。若希望每块算出的有效结果直接接在上一块后面，就从所需的输出反推输入。卷积的每一项都向过去看：
+\eq{y[n]=x[n]+2x[n-1]+x[n-2].}
+\textbf{法一}\quad 要连续算 $y[4]$ 到 $y[7]$，最早用到 $x[2]$，最晚用到 $x[7]$，刚好六点。若只拿 $x[4]$ 到 $x[7]$，开头两次运算就缺少历史。把上一块末两点带进来，六点空间还可装四个新点。一般地，每块长 $N$，滤波器长 $M$，步长就是 $L=N-(M-1)$。
+\par{\centering
+\begin{tikzpicture}[x=.90cm,y=.66cm,>=stealth,font=\small]
+\draw[<->,sea] (1.5,1.05)--(11.5,1.05) node[midway,above] {原输入长 $P=10$，滤波器长 $M=3$};
+\node[left] at (-.6,0) {全局 $n$};
+\foreach \i in {0,...,13}{
+\pgfmathtruncatemacro{\idx}{\i-2}
+\node at (\i,0) {$\idx$};}
+\foreach \r/\vals in {0/{0,0,1,2,3,4},1/{3,4,5,6,7,8},2/{7,8,9,10,0,0}}{
+\pgfmathtruncatemacro{\no}{\r+1}
+\node[left] at (-.6,{-1.1-1.05*\r}) {第 $\no$ 块};
+\begin{scope}[shift={({4*\r},{-1.1-1.05*\r})}]
+\foreach \v [count=\k from 0] in \vals{
+\ifnum\k<2 \def\col{rust}\else\def\col{sea}\fi
+\draw[\col,fill=\col!7] (\k-.5,-.44) rectangle (\k+.5,.44);
+\node[\col] at (\k,0) {$\v$};}
+\end{scope}}
+\draw[<->] (-.5,-2.05)--(1.5,-2.05) node[midway,below,rust] {$M-1=2$};
+\node[rust] at (.5,-3.48) {历史};
+\draw[<->,sea] (5.5,-1.08)--(9.5,-1.08) node[midway,above] {新增 $L=4$};
+\draw[<->] (7.5,-4.1)--(13.5,-4.1) node[midway,below] {块长 $N=6$};
+\node[sea] at (12.5,-2.1) {末尾补零};
+\end{tikzpicture}\par}
+将各行分别记为 $u_r[i]=x[rL+i-(M-1)]$，块号 $r$ 从零开始。把 $h$ 补到六点，两谱相乘再逆变换。局部输出 $i$ 的最早输入是 $i-(M-1)$，故从 $i=M-1$ 起才无需绕回。
+\eq{c_r[i]=\sum_{m=0}^{M-1}h[m]u_r[((i-m))_N],\qquad c_r[M-1+s]=y[rL+s],\quad 0\le s<L.}
+\par{\centering
+\begin{tikzpicture}[x=1.14cm,y=.65cm,>=stealth,font=\small]
+\node[left] at (-.6,0) {局部 $i$};
+\foreach \i in {0,...,5}\node at (\i,0) {$\i$};
+\foreach \r/\vals/\lo/\hi in {0/{11,4,1,4,8,12}/0/3,1/{26,18,16,20,24,28}/4/7,2/{7,22,32,36,29,10}/8/11}{
+\begin{scope}[shift={(0,{-1.05-1.08*\r})}]
+\node[left] at (-.6,0) {$c_{\r}[i]$};
+\foreach \v [count=\i from 0] in \vals{
+\ifnum\i<2 \def\col{rust}\else\def\col{sea}\fi
+\draw[\col,fill=\col!7] (\i-.5,-.45) rectangle (\i+.5,.45);
+\node[\col] at (\i,0) {$\v$};}
+\draw[->,sea] (5.7,0)--(6.5,0) node[right] {$y[\lo],\ldots,y[\hi]$};
+\end{scope}}
+\draw[<->,rust] (-.5,-4)--(1.5,-4) node[midway,below] {丢弃 $2$ 点};
+\draw[<->,sea] (1.5,-4)--(5.5,-4) node[midway,below] {保留 $4$ 点};
+\end{tikzpicture}\par}
+\textbf{法二}\quad 从循环卷积的折回看橙色两格。先想象每一块独立做线性卷积，得到长 $6+3-1=8$ 的 $v_r$。只取六个频点再逆变换，相差六的下标会相加。将 $v_r$ 的支撑区间外取零，因 $N+M-2<2N$，最多有一项折回：
+\eq{c_r[i]=v_r[i]+v_r[i+N],\qquad i+N\le N+M-2\ \Longleftrightarrow\ i\le M-2.}
+第二块最容易看清，最后两项折到最前面，数值变为
+\eq{v_1=(3,10,16,20,24,28,23,8),\qquad c_1[0]=3+23=26,\quad c_1[1]=10+8=18.}
+后四格没有尾项折入。第三块的末两点恰为零，虽无折回，块首仍缺前一段历史，$7,22$ 不能代替已算出的 $24,28$。可见判定有效输出时还要看每一项用到的输入是否齐全。
+\par 完整输出有 $P+M-1=12$ 点，须取 $\lceil12/4\rceil=3$ 块。最后输入停止后再送两个零，便得到 $y[10]=2\cdot10+9=29$、$y[11]=10$。若只输出十点，恰好漏掉这段尾巴。
+\eq{y=(1,4,8,12,\ 16,20,24,28,\ 32,36,29,10).}

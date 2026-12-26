@@ -1,0 +1,26 @@
+\textbf{法一}\quad 第 10-1 题给出 $\gamma_y[0]=1.25$、$\gamma_y[\pm1]=-0.5$，其余为零，输入白噪声方差为一。负的一拍相关提示两抽头异号。由 $(a+b)^2=0.25$、$(a-b)^2=2.25$，固定直流增益为正，便有两组解：
+\eq{H_1(z)=1-\frac12 z^{-1},\qquad H_2(z)=-\frac12+z^{-1},\qquad |H_1|^2=|H_2|^2=\frac54-\cos\omega .}
+{\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\foreach \shift/\label/\col/\pos/\num in {0/1/sea/.5/{1/2},5/2/rust/2/{2}}{
+\begin{scope}[xshift=\shift cm]
+\draw[gray] (0,0) circle (1);
+\draw[->] (-1.25,0)--(2.45,0) node[right] {$\mathrm{Re}\,z$};
+\draw[->] (0,-1.12)--(0,1.24);
+\draw[thick] (-.08,-.08)--(.08,.08) (-.08,.08)--(.08,-.08);
+\draw[\col,thick,fill=white] (\pos,0) circle (.08) node[above=2pt] {$\num$};
+\node at (1.6,-.66) {$H_{\label}$};
+\end{scope}}
+\begin{scope}[xshift=10cm]
+\draw[->] (0,-.95)--(3.8,-.95) node[right] {$\omega$};
+\draw[->] (0,-.95)--(0,1.22) node[right] {$\Phi_y$};
+\draw[sea,thick,domain=0:3.14,samples=41] plot (\x,{-.95+.8*(1.25-cos(\x r))});
+\draw[dashed] (0,.85)--(3.14,.85)--(3.14,-.95) node[below] {$\pi$};
+\node[left] at (0,.85) {$9/4$};
+\node[left] at (0,-.75) {$1/4$};
+\end{scope}
+\end{tikzpicture}\par}
+在 $\omega=\pi$，两者分别为 $3/2$ 与 $-3/2$，相位相差 $\pi$。功率谱无法区分它们，但求逆时零点变成极点，只有 $H_1$ 的因果逆稳定。若不限定直流增益的符号，两组系数还可各自整体反号。
+\par\textbf{法二}\quad 若题中没有提示抽头个数，可从功率谱的零点入手。把三项自相关直接作双边变换，乘以 $z$ 消去负幂后分解：
+\eq{z\Phi_y(z)=-\frac12 z^2+\frac54z-\frac12=-\frac12(z-2)(z-1/2).}
+取圆内根，写成 $H(z)=C(1-z^{-1}/2)$。从直流处 $\Phi_y(1)=1/4$ 得 $|C|=1$，实系数且直流增益为正时 $C=1$。另一根属于反向因子。若不限两抽头，任意增加纯延迟也不改变功率谱，前面的两组不能穷尽所有系统。

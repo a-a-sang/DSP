@@ -1,0 +1,16 @@
+第 3-7 题的 $x[n]=n+1$（$0\le n<8$）有八个不同样值。若逐个算 $X[k]$，会出现复数，而题目恰好只关心频点的奇偶性。先写出能在两类频点上分别取零和一的权重：
+\eq{Y[k]=\frac{1-(-1)^k}{2}X[k],\qquad Z[k]=(-1)^kX[k].}
+\textbf{法一}\quad 令 $Sx[n]=x[((n+4))_8]$。由半周移位得 $z=Sx$，$y=(x-Sx)/2$。图中同列相减，后一半恰为前一半的相反数。
+\begin{center}
+\begin{tikzpicture}[x=.96cm,y=.42cm]
+\foreach \label/\row in {n/3,x/2,z/1,y/0}{\node[left] at (-.65,\row) {$\label$};}
+\foreach \n in {0,...,7}{
+\node at (\n,3) {$\n$};
+\node[sea] at (\n,2) {\the\numexpr\n+1\relax};
+\pgfmathtruncatemacro{\v}{mod(\n+4,8)+1}
+\node[rust] at (\n,1) {$\v$};
+\node at (\n,0) {\ifnum\n<4 $-2$\else $2$\fi};}
+\draw[gray] (3.5,-.5)--(3.5,3.5);
+\end{tikzpicture}
+\end{center}
+\textbf{法二}\quad 单独看逆变换中的每个奇频基函数。把 $n$ 换成 $n+4$，它就反号；偶频基函数则不变。所以每对样值都可写为 $a+b,a-b$，其中 $a$ 来自偶频，$b$ 来自奇频。解得 $b=(x[n]-x[n+4])/2$，将奇频反号正好交换这一对。若改为只留偶频，前四点便是 $3,4,5,6$，后四点原样重复。

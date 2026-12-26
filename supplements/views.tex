@@ -1,0 +1,33 @@
+第 3-7 题里，删掉偶频以后，原来递增的八个数为什么只剩两个电平？若把它改为十六点补零变换，是否仍会得到这两个电平？决定答案的是频率网格与序列长度的关系。
+\par\textbf{法一}\quad 先把八个样值看成有限长序列，令 $u=e^{-j\omega}$。由于相邻系数恰差一，把多项式错开一项相减，比直接求导更容易看出哪些项会抵消。
+\eq{F(u)=1+2u+\cdots+8u^7,\qquad (1-u)F(u)=1+u+\cdots+u^7-8u^8.}
+只在八点网格 $u=W_8^k$ 上才可将 $u^8$ 换成一。零频直接相加为 $36$，其余七点的几何和为零。用半角公式拆开分母，得到
+\eq{X[k]=\frac{-8}{1-e^{-j\pi k/4}}=-4+4j\cot\frac{\pi k}{8},\quad k=1,\ldots,7.}
+若每行的横轴都取 $k=0,\ldots,7$，下图给出完整复谱。蓝线画实部，橙线画虚部，各列纵标不同。奇频被保留时，同一根谱线的两部分须一起保留。
+\begin{center}
+\begin{tikzpicture}[x=.66cm,y=.54cm,font=\small]
+\foreach \r/\lab in {0/X,1/Y,2/Z}{
+\begin{scope}[shift={(0,{-3.5*\r})}]
+\node[left] at (-1,0) {$\lab[k]$};
+\foreach \col/\off/\scale/\name in {sea/0/36/{实部},rust/11/10/{虚部}}{
+\begin{scope}[shift={(\off,0)}]
+\draw[->] (-.3,0)--(7.8,0) node[right] {$k$};
+\draw[gray] (-.2,-1.04)--(-.2,1.08);
+\node[left] at (-.25,1) {$\scale$};
+\node at (3.5,1.26) {\name};
+\foreach \k/\im in {0/0,1/9.65685,2/4,3/1.65685,4/0,5/-1.65685,6/-4,7/-9.65685}{
+\pgfmathsetmacro{\weight}{\r==0 ? 1 : (\r==1 ? mod(\k,2) : 1-2*mod(\k,2))}
+\pgfmathsetmacro{\val}{\weight*(\off==0 ? (\k==0 ? 36 : -4) : \im)/\scale}
+\draw[\col,thick] (\k,0)--(\k,\val) node[circle,fill,inner sep=1.5pt]{};
+\node at (\k,-1.4) {\k};}
+\end{scope}}
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+不必硬加四个余切。把 $(1-W_8^k)Y[k]$ 逆变换，左边是循环一阶差分，右边在奇频为 $-8$，偶频为零，故
+\eq{y[n]-y[((n-1))_8]=-4\delta[n]+4\delta[n-4],\qquad 0\le n<8.}
+只有两次跳变，且 $Y[0]=0$ 要求均值为零，故前四点为 $-2$，后四点为 $2$。
+\par\textbf{法二}\quad 将这八点作一周期延拓，傅里叶级数系数为 $c_k=X[k]/8$。平移四点使第 $k$ 个谐波多走 $k\pi$。将原周期与平移后的周期相减再除二，只剩奇次谐波。若改为补零至十六点，半周期就变成八点，两半是原数据和零。于是新答案依次为 $x/2$ 和 $-x/2$，不再是两段常数。
+\par\textbf{法三}\quad 取正交归一基 $v_k[n]=e^{j2\pi kn/8}/\sqrt8$，内积系数为 $X[k]/\sqrt8$。四个奇频向量都满足后半为前半的负值，恰好张成四维空间 $(a,-a)$。保留它们就是求离 $x$ 最近的这类向量。对每一对实样值 $p,q$，配方得
+\eq{(p-a)^2+(q+a)^2=2\left(a-\frac{p-q}2\right)^2+\frac{(p+q)^2}2.}
+四对都满足 $q=p+4$，最优值自然都是 $a=-2$。被舍掉的部分两半相同，与留下的部分正交。能量因此拆成 $204=32+172$。

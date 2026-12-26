@@ -1,0 +1,59 @@
+第 11-2 题给出 $y[n]=x[n]-x[n-1]+0.64y[n-2]$。先看稳态正弦会怎样通过系统，再沿实际乘法器追踪误差。零状态下移项，分子分母同乘 $z^2$，得到
+\eq{H(z)=\frac{1-z^{-1}}{1-0.64z^{-2}}=\frac{z(z-1)}{(z-0.8)(z+0.8)},\qquad |z|>0.8 .}
+{\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\begin{scope}[x=1.28cm,y=1.28cm]
+\draw[gray,dashed] (0,0) circle (1.28cm);
+\draw[->] (-1.5,0)--(1.66,0) node[right] {$\mathrm{Re}\,z$};
+\draw[->] (0,-1.13)--(0,1.14) node[right] {$\mathrm{Im}\,z$};
+\foreach \i in {0,1} \draw[sea,thick,fill=white] (\i,0) circle (2.5pt);
+\foreach \i in {-.8,.8} \draw[rust,thick] (\i,0) ++(-.06,-.06)--++(.12,.12) (\i,0) ++(-.06,.06)--++(.12,-.12);
+\node[above left] at (0,0) {$0$};
+\node[below] at (-.8,0) {$-0.8$};
+\node[below left] at (.8,0) {$0.8$};
+\node[above right] at (1,0) {$1$};
+\end{scope}
+\begin{scope}[xshift=6.3cm,yshift=-1cm,x=2cm,y=.39cm]
+\draw[->] (0,0)--(3.53,0) node[right] {$\omega$};
+\draw[->] (0,0)--(0,6.7) node[right] {$|H(e^{j\omega})|$};
+\draw[gray,dashed] (0,5.5556) node[left,black] {$50/9$}--(3.14159,5.5556)--(3.14159,0);
+\draw[sea,thick,domain=0:180,samples=100] plot ({\x*pi/180},{sqrt(2*(1-cos(\x))/(.1296+2.56*sin(\x)^2))});
+\foreach \a/\b in {0/0,.5236/{\pi/6},1.5708/{\pi/2},3.14159/\pi} \draw (\a,0)--++(0,-.12) node[below] {$\b$};
+\draw[rust,dashed] (.5236,0)--(.5236,.59006);
+\fill[rust] (.5236,.59006) circle (2pt) node[above] {$0.590$};
+\end{scope}
+\end{tikzpicture}\par}
+直流处有零点，靠近 $\pi$ 时又接近负实极点。令 $c=\cos\omega$，把模平方的分子、分母同除以 $1-c$，就能判断中间有无起伏：
+\eq{|H|^2=\frac{2(1-c)}{0.36^2+2.56(1-c^2)}=\frac{2}{0.36^2/(1-c)+2.56(1+c)},\qquad 0<\omega\le\pi .}
+随着 $c$ 从一降到负一，分母两项都减小，故幅频响应单调上升，属于高通。直接 II 型将分母放在前面，记其输出为 $w[n]$。橙色加法点表示将实际舍入结果等效写成精确乘积加误差。
+\par{\centering
+\begin{tikzpicture}[x=1cm,y=.87cm,>=stealth,font=\small,
+sum/.style={draw,circle,inner sep=1pt,minimum size=6mm},
+box/.style={draw,minimum width=1.05cm,minimum height=.55cm}]
+\node[sum] (a) at (0,0) {$+$};
+\node[sum] (b) at (8,0) {$+$};
+\node[box,sea] (d) at (4,-1) {$z^{-1}$};
+\node[box,sea] (f) at (4,-3) {$z^{-1}$};
+\node[box] (m) at (6,-2) {$-1$};
+\node[box] (g) at (2,-4) {$0.64$};
+\node[sum,rust] (r) at (0,-4) {$+$};
+\draw[->] (-2,0) node[left] {$x[n]$}--(a);
+\draw[->] (a)--(4,0) node[above] {$w[n]$}--node[above] {$+1$}(b);
+\draw[->] (b)--(10,0) node[right] {$y[n]$};
+\fill (4,0) circle (1.8pt) (4,-2) circle (1.8pt);
+\draw[->] (4,0)--(d);
+\draw[->] (d)--(4,-2) node[left] {$w[n-1]$}--(f);
+\draw[->] (4,-2)--(m);
+\draw[->] (m)--(8,-2)--(b);
+\draw[->] (f)--(4,-4) node[right] {$w[n-2]$}--(g);
+\draw[->] (g)--(r);
+\draw[->,rust,thick] (-2,-4) node[left] {$e[n]$}--(r);
+\draw[->] (r)--node[left] {正反馈}(a);
+\node[rust,above] at (1.4,-3.56) {乘后舍入};
+\end{tikzpicture}\par}
+\eq{w[n]=x[n]+0.64w[n-2]+e[n],\qquad y[n]=w[n]-w[n-1].}
+令 $x[n]=0$。误差与输入在同一处相加，到输出要走当前和延迟一拍两条路。两路来自同一误差，先作差，再算能量。乘 $\pm1$ 精确，全图只有一个噪声源。按题意忽略溢出及系数量化，取 $B$ 位小数：
+\eq{G_e(z)=\frac{1-z^{-1}}{1-0.64z^{-2}},\qquad P_N=\frac{2^{-2B}}{12}\cdot\frac{2}{1-0.64^2}=\frac{1250}{369}\cdot\frac{2^{-2B}}{12}.}
+输入 $2\cos(\pi n/6)$ 的平均功率为 $2$。分母含两拍延迟，因此在 $\pi/6$ 处要代入的相位为 $\pi/3$：
+\eq{P_S=2|H(e^{j\pi/6})|^2=\frac{2(2-\sqrt3)}{1+0.64^2-1.28\cos(\pi/3)}\approx0.696334 .}
+\eq{\frac SN=\frac{P_S}{P_N}\approx2.46669\cdot2^{2B},\qquad 10\log_{10}\frac SN\approx(3.92115+6.02060B)\ \mathrm{dB}.}

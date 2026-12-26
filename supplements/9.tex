@@ -1,0 +1,15 @@
+实带通信号为什么要先变成解析信号再解调？取 $s[n]=2\cos(\pi n/2+\phi)$。余弦展开后，两根谱线的复系数分别为 $e^{\pm j\phi}$。直接乘 $e^{-j\pi n/2}$ 会把正频搬到零，也把负频搬到 $-\pi$，留下交替项 $(-1)^n e^{-j\phi}$。若先合成解析信号，负频在搬移前就已消去。
+\eq{z[n]=s[n]+j\widehat s[n]=2e^{j(\pi n/2+\phi)},\qquad x[n]=z[n]e^{-j\pi n/2}=2e^{j\phi}.}
+{\centering
+\begin{tikzpicture}[x=0.87cm,y=0.59cm,>=stealth,font=\small]
+\foreach \k/\name in {0/{原信号 $s[n]$},6/{解析信号 $z[n]$},12/{复包络 $x[n]$}}{
+\begin{scope}[xshift=\k*0.87cm]
+\draw[->] (-2.2,0)--(2.25,0) node[right] {$\omega$};
+\foreach \t/\lab in {-1/{-\pi/2},0/0,1/{\pi/2}} \draw (\t,0)--++(0,-.12) node[below] {$\lab$};
+\node at (0,3.05) {\name};
+\end{scope}}
+\draw[->,rust,thick] (-1,0)--(-1,1) node[above] {$1$};
+\draw[->,sea,thick] (1,0)--(1,1) node[above] {$1$};
+\foreach \t in {7,12} \draw[->,sea,thick] (\t,0)--(\t,2) node[above] {$2$};
+\end{tikzpicture}\par}
+图中标的是复指数系数的模，初相仍在复包络中。若把谱线展宽成半带宽为 $B$ 的频带，须有 $B<\min(\omega_c,\pi-\omega_c)$，两带才在主值区间内分居正负两侧。若已重叠，单靠按频率正负筛选就无法分开。

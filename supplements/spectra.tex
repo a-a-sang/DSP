@@ -1,0 +1,44 @@
+把前面的复指数换成实余弦 $x[n]=\cos(3\pi n/8)$，仍以 $8$ kHz 采样，只保留 $0\le n<8$。原来距 $1.5$ kHz 同样远的两个频点，现在谁更高？先把余弦拆成两条复指数。负频 $-1.5$ kHz 在一周内写为 $6.5$ kHz，它的旁瓣也会落到正频这一侧。
+\par{\centering
+\begin{tikzpicture}[x=.8cm,y=.72cm,>=stealth,font=\small]
+\draw[->](-.5,0)--(8.15,0) node[right] {$n$};
+\draw[->](0,-1.2)--(0,1.55) node[right] {$x[n]$};
+\draw[gray,dashed](-.42,-1.1) rectangle (7.42,1.1);
+\foreach \n in {0,...,7}{
+\draw[sea,thick] (\n,0)--(\n,{cos(67.5*\n)}) node[circle,fill,inner sep=1.4pt]{};
+\node at (\n,-1.5) {$\n$};}
+\begin{scope}[shift={(10,0)}]
+\draw[->](-.2,0)--(8.2,0) node[right] {$F$};
+\draw[->](0,-.15)--(0,1.65);
+\draw[->,thick,sea](1.5,0)--(1.5,1) node[above] {$1/2$};
+\draw[->,thick,rust](6.5,0)--(6.5,1) node[above] {$1/2$};
+\foreach \x in {0,1.5,4,6.5,8}\node[below] at (\x,0) {$\x$};
+\node at (4,-1.4) {截窗前的复指数系数};
+\end{scope}
+\end{tikzpicture}\par}
+把频率 $F$ 以 kHz 计，令 $\omega=2\pi F/8$，$\omega_0=3\pi/8$。每个样值乘上矩形窗，两根谱线便各自展开成一份平移的窗谱。为直接比较峰高，以下全部除以实测点数 $8$。
+\eq{W(\theta)=\sum_{n=0}^{7}e^{-jn\theta},\quad A(F)=\frac{W(\omega-\omega_0)}{16},\quad B(F)=\frac{W(\omega+\omega_0)}{16},\quad \frac{X_N[k]}8=A(F)+B(F),\quad F=\frac{8k}N .}
+{\centering
+\begin{tikzpicture}[x=.81cm,y=3.35cm,>=stealth,font=\small]
+\foreach \sx/\sy/\lab/\cname/\dx/\vals in {
+0/0/{正频支路 $|A|$}/sea/1/{.112497,.320364,.320364,.112497,.075168,.063724,.063724,.075168},
+10/0/{负频支路 $|B|$}/rust/1/{.112497,.075168,.063724,.063724,.075168,.112497,.320364,.320364},
+0/-1.12/{八点 $|A+B|$}/sea/1/{.125,.299754,.349742,.149007,.125,.149007,.349742,.299754},
+10/-1.12/{补零至十六点 $|A+B|$}/sea/.5/{.125,0,.299754,.5,.349742,0,.149007,0,.125,0,.149007,0,.349742,.5,.299754,0}}{
+\begin{scope}[shift={(\sx,\sy)}]
+\draw[->](0,0)--(8.2,0) node[right] {$F$};
+\draw[->](0,0)--(0,.59);
+\foreach \v in {.25,.5}{\draw[gray!55,dashed](0,\v)--(8,\v);\node[left] at (0,\v) {$\v$};}
+\foreach \f in {0,...,8}\node[below] at (\f,0) {$\f$};
+\foreach \h [count=\k from 0] in \vals {
+\draw[thick,\cname] (\k*\dx,0)--(\k*\dx,\h) node[circle,fill,inner sep=1.55pt]{};}
+\node at (4,.69) {\lab};
+\end{scope}}
+\end{tikzpicture}\par}
+在 $F=1,2$ 处，正频支路等高，但复数相加时还要看夹角。由几何级数求和，若 $e^{-j8\theta}=-1$，则 $W(\theta)=2/(1-e^{-j\theta})=1-j\cot(\theta/2)$。代入两支路，
+\eq{\begin{aligned}
+F=1:\quad &|A+B|\approx |(0.0625+0.3142j)+(0.0625-0.0418j)|\approx0.300,\\
+F=2:\quad &|A+B|\approx |(0.0625-0.3142j)+(0.0625-0.0124j)|\approx0.350.
+\end{aligned}}
+第一处虚部相消，第二处同向叠加，所以八点谱的正频最大值落在 $2$ kHz。若先把两条支路取模再相加，就会把高低关系看反。
+\par 补零后每个偶数格仍是原来的值。新格 $F=1.5$ 上，$W(0)=8$，另一支 $W(3\pi/4)=0$，峰高恰为 $1/2$。这是因为八个样值内两支相对转满三圈。若频率再偏一点，另一支就未必为零。格距虽从 $1$ 降至 $0.5$ kHz，每支的首零点距中心仍为 $1$ kHz；要按矩形窗首零点判据区分相距 $0.5$ kHz 的两条近邻正频，须实测至少 $16$ 点。

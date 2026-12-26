@@ -1,0 +1,15 @@
+若要把一阶低通的半功率点放在 $\omega_c=\pi/3$，取 $T=1$ 秒。模拟原型 $H_a(s)=\Omega_c/(s+\Omega_c)$ 在 $\Omega_c$ 处模平方为 $\frac12$，所以先沿图中虚线由数字频率反查模拟频率。
+{\centering
+\begin{tikzpicture}[x=1.23cm,y=.36cm,>=stealth,font=\small]
+\draw[->] (0,0)--(8,0) node[right] {$\Omega\ (\mathrm{rad/s})$};
+\draw[->] (0,0)--(0,8.2) node[above] {$\omega\ (\mathrm{rad/sample})$};
+\draw[black!45,dotted] (0,7.5) node[left,black] {$\pi$}--(7.7,7.5);
+\draw[sea,thick,domain=0:7.6,samples=70] plot (\x,{atan(\x/2)/12});
+\foreach \x/\y/\a/\b in {1.1547/2.5/{2/\sqrt3}/{\pi/3},2/3.75/2/{\pi/2}}{
+\draw[rust,dashed,->] (0,\y) node[left,black] {$\b$}--(\x,\y)--(\x,0);
+\fill[rust] (\x,\y) circle[radius=1.65pt];
+\node[below] at (\x,0) {$\a$};}
+\node at (5.3,2.8) {$\omega=2\arctan(\Omega/2)$};
+\end{tikzpicture}\par}
+\eq{\Omega_c=2\tan\frac{\pi}{6}=\frac{2}{\sqrt3},\qquad H(z)=\frac{1+z^{-1}}{(1+\sqrt3)+(1-\sqrt3)z^{-1}}.}
+极点为 $2-\sqrt3$，因果收敛域包含单位圆。代入 $z=1,-1$，分别得一和零。若误用线性近似 $\Omega_c=\pi/3$，实际半功率点落在 $2\arctan(\pi/6)\approx0.965$，低于要求的 $1.047$。越接近 $\pi$，图上曲线越平，同样的数字带宽需要越宽的模拟频带。

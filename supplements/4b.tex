@@ -1,0 +1,23 @@
+取 $f_s=8$ kHz，观察 $1.5$ kHz 的单位复指数。八点窗的时长 $M/f_s$ 对应 $1.5$ 个周期，峰落在两个整数格之间。先固定记录长度，仅把变换点数加倍，再把真正的记录也延长一倍。图中横轴为 kHz，纵轴为 $|X[k]|/M$，画出一整周 $[0,8)$ 上的所有频点。
+\begin{center}
+\begin{tikzpicture}[x=.54cm,y=1.75cm,>=stealth,font=\small]
+\foreach \a/\m/\n in {0/8/8,10/8/16,20/16/16}{
+\begin{scope}[shift={(\a,0)}]
+\draw[->] (0,0)--(8.5,0);
+\draw[->] (0,0)--(0,1.2);
+\node[left] at (0,1) {$1$};
+\draw[dashed,rust] (1.5,0)--(1.5,1.1);
+\foreach \i in {0,2,4,6,8}\node[below] at (\i,0) {$\i$};
+\pgfmathtruncatemacro{\last}{\n-1}
+\foreach \k in {0,...,\last}{
+\pgfmathsetmacro{\f}{8*\k/\n}
+\pgfmathsetmacro{\u}{(1.5-\f)*22.5}
+\ifdim\u pt=0pt\def\h{1}\else
+\pgfmathsetmacro{\h}{abs(sin(\m*\u))/(\m*abs(sin(\u)))}
+\fi
+\draw[thick,sea] (\f,0)--(\f,\h) node[circle,fill,inner sep=1.45pt]{};}
+\node at (4,1.45) {$M=\m,\ N=\n$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+左图最近两格等高，均为 $1/[8\sin(\pi/16)]\approx0.641$。中图恰好采到峰顶，左右相距 $0.5$ kHz 处仍有原来的读数。右图这两处都成了零点。也可从相量求和理解，偏离 $0.5$ kHz 时相邻矢量差 $\pi/8$，八根只排半圈，十六根才围成闭合多边形。补的零没有贡献新矢量。 令 $\delta=2\pi k/N-3\pi/8$，相位从 $-(M-1)\delta/2$ 起算，正弦比为负时再加 $\pi$，按 $2\pi$ 折回；$\delta=0$ 时相位为零，谱值为零时相位无定义。

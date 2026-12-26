@@ -1,0 +1,21 @@
+若把第 5-1 题改成 $N=8,M=3$，移窗关系依然成立。先画出两窗的绝对下标，蓝色表示共用的五点，橙色表示移出和移入的两段。
+\par{\centering
+\begin{tikzpicture}[x=1.05cm,y=.8cm,font=\small]
+\foreach \i in {0,...,10}\node at (\i,2) {$\i$};
+\node[left] at (-.55,2) {绝对下标};
+\foreach \y/\off/\lab in {1/0/旧窗,0/3/新窗}{
+\node[left] at (-.55,\y) {\lab};
+\foreach \k in {0,...,7}{
+\pgfmathtruncatemacro{\a}{\k+\off}
+\pgfmathtruncatemacro{\common}{(\a>=3)&&(\a<8)}
+\ifnum\common=1\def\cname{sea}\else\def\cname{rust}\fi
+\draw[\cname,fill=\cname!7] (\a-.5,\y-.42) rectangle (\a+.5,\y+.42);
+\node[\cname] at (\a,\y) {$\k$};}}
+\node at (5,-.96) {框内为各窗局部下标};
+\end{tikzpicture}\par}
+取 $x[3]=1,\ x[9]=2$，其余全零。旧窗只看到第一个脉冲，新窗中两脉冲落在局部下标 $0,6$。\par\textbf{法一}\quad 新增的 $x[9]$ 先按旧坐标 $9\equiv1\pmod8$ 计入，再一起左移三点：
+\eq{X^{(2)}[k]=W_8^{-3k}\big(W_8^{3k}+2W_8^k\big)=1+2W_8^{6k}.}
+取 $k=1$ 得 $1+2j$，与直接变换一致。这里 $3$ 不整除 $8$，无法按上面的方式等分频点做三点变换；仍可把三项差值补零到八点再求谱，但这样已用了一次完整的八点 FFT。
+\par\textbf{法二}\quad 直接在新坐标中算。局部下标为六的冲激等价于向左移两点，故第二项贡献 $2e^{j\pi k/2}$。它只取四种值，偶数频点上与第一项同向或反向，奇数频点上则正交。全谱依次为
+\eq{(3,\ 1+2j,\ -1,\ 1-2j,\ 3,\ 1+2j,\ -1,\ 1-2j).}
+若窗内只有少量非零点，像这样直接按相位分组往往比更新整张旧谱简单。若只有移入、移出两端稀疏，窗内其余点很多，第一种方法就能用上旧谱所含的信息。

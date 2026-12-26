@@ -1,0 +1,16 @@
+若要做一个在 $\pi$ 处增益为一的高通，能否把对称的四抽头系数调得更好？在 $\pi$ 处指数恰为 $(-1)^n$。将两端配对，四抽头和五抽头只差一拍，结果却不同：
+\eq{(a,b,b,a):\quad H(-1)=a-b+b-a=0,\qquad (a,b,c,b,a):\quad H(-1)=2a-2b+c.}
+{\centering
+\begin{tikzpicture}[x=1cm,y=.78cm,>=stealth,font=\small]
+\foreach \u/\v in {0/3,7.6/4}{
+\begin{scope}[xshift=\u cm]
+\draw[->] (-.48,0)--(4.7,0) node[right] {$n$};
+\foreach \n in {0,...,\v}{
+\node[below] at (\n,0) {$\n$};
+\ifodd\n \node[rust] at (\n,.46) {$-$};\else \node[sea] at (\n,.46) {$+$};\fi}
+\draw[sea,thick] (0,.78) to[out=58,in=122] (\v,.78);
+\draw[rust,thick] (1,.78) to[out=58,in=122] (\v-1,.78);
+\end{scope}}
+\end{tikzpicture}\par}
+弧线连接相等的系数，正负号表示交替权重。右图每对同号，还能独立选中心值 $c$。再令直流为零，联立 $2a+2b+c=0$ 与 $2a-2b+c=1$，得 $b=-\frac14$。若令直流附近更平坦，还可让零相位幅度 $2a\cos2\omega+2b\cos\omega+c$ 的二阶导数在零处消失，得 $a=\frac1{16},c=\frac38$。于是
+\eq{H(e^{j\omega})=e^{-j2\omega}\frac{(1-\cos\omega)^2}{4}=e^{-j2\omega}\sin^4\frac{\omega}{2}.}

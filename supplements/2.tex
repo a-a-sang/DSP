@@ -1,0 +1,18 @@
+把第 2-5 题的 $d=2$ 代入。原样值从 $n=-3$ 起依次为 $1,2,1,-1,-2$。延迟两拍后，原来的第二个数落到零号位置。记 $u[n]=x[n-2]$，取实部相当于把 $u$ 与其关于原点的镜像逐点平均。
+\par{\centering
+\begin{tikzpicture}[x=.54cm,y=.46cm,font=\small]
+\foreach \pos/\lab/\vals in {0/{u[n]}/{0,0,1,2,1,-1,-2},9/{u[-n]}/{-2,-1,1,2,1,0,0},18/{y[n]}/{-1,-.5,1,2,1,-.5,-1}}{
+\begin{scope}[shift={(\pos,0)}]
+\draw[->] (-3.6,0)--(3.95,0) node[right] {$n$};
+\draw[gray,thin] (0,-2.2)--(0,2.3);
+\node at (0,3) {$\lab$};
+\foreach \v [count=\k from -3] in \vals {
+\draw[sea,thick] (\k,0)--(\k,\v);
+\fill[sea] (\k,\v) circle(1.65pt);
+\node at (\k,-2.65) {$\k$};
+}
+\end{scope}}
+\end{tikzpicture}\par}
+例如 $n=2$ 时两列分别为 $-1,0$，故平均为 $-1/2$。从右图把对称的两项配成余弦，得到
+\eq{Y(e^{j\omega})=2+2\cos\omega-\cos 2\omega-2\cos3\omega.}
+零频处应保留原序列之和 $1$，整周平均则为 $y[0]=2$。相比之下，原谱整周积分取的是 $2\pi x[0]=-2\pi$。这两个数读自不同的零号位置。

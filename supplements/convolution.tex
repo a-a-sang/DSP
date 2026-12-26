@@ -1,0 +1,62 @@
+取 $x=(1,2,3,4)$、$h=(1,2,1)$，两列从零号开始，范围外补零。先想一个具体问题：算零号输出时，末样值 $x[3]=4$ 能否参与？线性卷积取 $h[-3]=0$，四点循环卷积却取 $h[1]=2$。这一步就使两种结果有了差别。
+\par\textbf{法一}\quad 固定 $x[m]$，让另一列随输出下标 $n$ 移动。和式里 $m$ 增大一格时，$h$ 的下标减小一格，因此要先把 $h[m]$ 关于原点翻成 $h[-m]$，再向右移 $n$ 格。这里 $h$ 恰好对称，单看数值看不出翻转，图中用橙框追踪 $h[0]$。
+\par{\centering
+\begin{tikzpicture}[x=1.04cm,y=.61cm,>=stealth,font=\small]
+\foreach \m in {-2,...,5}{
+\ifnum\m>-1 \ifnum\m<4
+\fill[sea!8] (\m-.46,-.45) rectangle (\m+.46,4.45);
+\fi\fi
+\node at (\m,5) {$\m$};}
+\node[left] at (-2.62,5) {$m$};
+\foreach \y/\lab/\vals in {4/{x[m]}/{0,0,1,2,3,4,0,0},3/{h[m]}/{0,0,1,2,1,0,0,0},2/{h[-m]}/{1,2,1,0,0,0,0,0},1/{h[2-m]}/{0,0,1,2,1,0,0,0},0/{h[4-m]}/{0,0,0,0,1,2,1,0}}{
+\node[left] at (-2.62,\y) {$\lab$};
+\foreach \val [count=\i from -2] in \vals {\node at (\i,\y) {$\val$};}}
+\foreach \i/\y in {0/3,0/2,2/1,4/0}
+\draw[rust,thick,rounded corners=1pt] (\i-.26,\y-.39) rectangle (\i+.26,\y+.39);
+\draw[->,rust] (.34,2)--(1.65,1);
+\draw[->,rust] (2.34,1)--(3.65,0);
+\node[right,sea] at (5.7,4) {蓝底为有效输入};
+\node[right] at (5.7,2) {$y[0]=1$};
+\node[right] at (5.7,1) {$y[2]=1+4+3=8$};
+\node[right] at (5.7,0) {$y[4]=3+8=11$};
+\end{tikzpicture}\par}
+蓝底要求 $0\le m\le3$，滑动的一行要求 $0\le n-m\le2$。交集给出求和上下限。到 $n=5$ 只剩 $m=3$，再移一步便完全错开：
+\eq{y[n]=\sum_{m=\max(0,n-2)}^{\min(3,n)}x[m]h[n-m],\qquad (y[0],\ldots,y[5])=(1,4,8,12,11,4).}
+把 $h$ 补成四点后首尾相接。下图把 $m=0,1,2,3$ 顺时针排好。保持 $x$ 不动，按 $m$ 递增读出 $h[((n-m))_4]$。从 $n=0$ 到 $n=1$，整圈权重顺时针转一格，原先越过右端的权重从左端回来。
+\par{\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\foreach \s/\n/\vals in {0/0/{1,0,1,2},4.65/1/{2,1,0,1}}{
+\begin{scope}[xshift=\s cm]
+\draw[gray!65] (0,0) circle (.92cm);
+\node at (0,0) {$n=\n$};
+\foreach \v [count=\i from 0] in \vals {
+\pgfmathtruncatemacro{\ang}{90-90*\i}
+\node[circle,draw=rust,fill=white,text=rust,inner sep=1pt,minimum size=5.5mm] at (\ang:.92cm) {$\v$};
+\node[sea] at (\ang:1.51cm) {$m=\i$};}
+\end{scope}}
+\draw[rust,thick,->] (1.98,0)--(2.67,0);
+\node[anchor=west] at (7,.98) {橙圈内为对应的权重};
+\node[anchor=west] at (7,.33) {$x[m]\!:\quad 1,\quad2,\quad3,\quad4$};
+\node[anchor=west] at (7,-.36) {$y_4[0]=1+0+3+8=12$};
+\node[anchor=west] at (7,-1.05) {$y_4[1]=2+2+0+4=8$};
+\end{tikzpicture}\par}
+\textbf{法二}\quad 也可以跟着每个乘积走。$x[m]h[r]$ 在线性卷积中落在 $m+r$，循环卷积只要求 $m+r\equiv n\pmod N$。于是把线性结果按余数分组，同一列直接相加：
+\eq{y_N[n]=\sum_{\ell\in\mathbb Z}y[n+\ell N],\qquad 0\le n<N,\qquad N\ge4.}
+{\centering
+\begin{tikzpicture}[x=1.5cm,y=.68cm,>=stealth,font=\small]
+\foreach \y/\lab in {3/{n},2/{y[n]},0/{y_4[n]},-1/{y_6[n]}}
+\node[left] at (-.6,\y) {$\lab$};
+\foreach \i/\v in {0/1,1/4,2/8,3/12,4/11,5/4}{
+\node at (\i,3) {$\i$};
+\node[sea] at (\i,2) {$\v$};
+\node[sea] at (\i,-1) {$\v$};}
+\foreach \i/\v in {0/12,1/8,2/8,3/12}{
+\draw[->,sea] (\i,1.62)--(\i,.36);
+\node at (\i,0) {$\v$};}
+\draw[->,rust,thick] (4,1.67)--(4,1.25)--(.27,1.25)--(.12,.35);
+\draw[->,rust,thick] (5,1.67)--(5,.68)--(1.35,.68)--(1.17,.33);
+\node[right,rust] at (5.55,1.35) {$4\to0:\ +11$};
+\node[right,rust] at (5.55,.52) {$5\to1:\ +4$};
+\node[right,sea] at (5.55,-1) {六点无折回};
+\end{tikzpicture}\par}
+四点时只有前两项被尾部叠加，后两项仍是 $8,12$。若在运算前将 $x,h$ 分别补两个、三个零，最晚的乘积落在 $3+2=5$，六个位置恰好够用。若先做四点循环卷积再补两个零，已经相加的两对数就分不开了。

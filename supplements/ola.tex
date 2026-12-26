@@ -1,0 +1,51 @@
+设输入 $x[n]$ 从 $n=0$ 起依次为 $1,2,\ldots,10$，长度 $P=10$；滤波器 $h[n]$ 从零起取 $(1,2,1)$，长度 $M=3$。现在只有 $N=6$ 点的 DFT 处理器。若一次装满六个新样值，第六个样值还会在第七、八个位置产生响应，而六点循环卷积会把这两项折回开头。试把前六点全装进去，线性卷积和六点循环卷积分别得到
+\eq{(1,4,8,12,16,20,17,6)\quad\longrightarrow\quad (1+17,\ 4+6,\ 8,\ 12,\ 16,\ 20).}
+原本正确的开头两项已被尾部污染。要使块内六点全部可用，应该给尾部留几格？
+\par\textbf{法一}\quad 从每个输入样值的作用范围看。局部第 $i$ 个输入会在 $i,i+1,i+2$ 处依次贡献它的 $1,2,1$ 倍。若一块取 $L$ 个新样值，最后一个下标是 $L-1$，它的影响最晚到
+\eq{(L-1)+(M-1)\le N-1,\qquad L\le N-M+1=4.}
+取满 $L=4$，每块向右移四格。图中蓝色是新样值，浅灰是补零。末块只剩两个输入，先补齐四格，再同前两块一样补两格。每行都从局部下标零开始做六点变换。
+\par{\centering
+\begin{tikzpicture}[x=.97cm,y=.7cm]
+\node[left] at (-.6,1) {局部下标 $i$};
+\foreach \i in {0,...,5}{\node at (\i,1) {$\i$};}
+\foreach \r/\start/\count in {0/0/4,1/4/4,2/8/2}{
+ \node[left] at (-.6,-\r) {起点 $n=\start$};
+ \foreach \i in {0,...,5}{
+  \ifnum\i<\count
+   \pgfmathtruncatemacro{\v}{\start+\i+1}
+   \fill[sea!10] (\i-.48,-\r-.47) rectangle (\i+.48,-\r+.47);
+   \node[sea] at (\i,-\r) {$\v$};
+  \else
+   \fill[black!6] (\i-.48,-\r-.47) rectangle (\i+.48,-\r+.47);
+   \node[black!65] at (\i,-\r) {$0$};
+  \fi}}
+\draw[rust,dashed] (3.5,.5)--(3.5,-2.5);
+\draw[<->,>=stealth,sea] (-.5,-2.85)--(3.5,-2.85) node[midway,below] {$L=4$};
+\draw[<->,>=stealth,rust] (3.5,-2.85)--(5.5,-2.85) node[midway,below] {$M-1=2$};
+\node[right] at (6,1) {$P=10,\quad N=6$};
+\node[right] at (6,0) {$M=3,\quad h=(1,2,1)$};
+\node[right] at (6,-1) {$h_6=(1,2,1,0,0,0)$};
+\node[right] at (6,-2) {块数 $\lceil P/L\rceil=3$};
+\end{tikzpicture}\par}
+例如首块的末样值 $4$ 在 $n=4,5$ 仍有贡献，次块却已从 $n=4$ 开始。因此两块输入没有重叠，输出却重叠 $6-4=2$ 格。直接看 $n=4$，旧块留下 $2\times4+3=11$，新块送来 $5$，两者合为 $16$。若直接拼接，就会把同一时刻错排成两个时刻。
+\par\textbf{法二}\quad 从线性和时移性质出发，把第 $r$ 个补零块记为 $x_r[i]$，块外取零。原输入是各块移回原位的和。卷积对加法可分配，故每块可单独计算，最后按原起点对齐：
+\eq{x[n]=\sum_{r=0}^{2}x_r[n-4r],\qquad y[n]=\sum_{r=0}^{2}c_r[n-4r],\qquad c_r=x_r*h.}
+每块的线性卷积至多占六格，所以 $c_r[0],\ldots,c_r[5]$ 恰好等于 $\mathrm{IDFT}_6\{\mathrm{DFT}_6(x_r)\,\mathrm{DFT}_6(h_6)\}$。滤波器的变换只需计算一次。下图每列对应同一全局下标，橙色列要相加。
+\par{\centering
+\begin{tikzpicture}[x=.91cm,y=.72cm]
+\foreach \i in {4,5,8,9}{\fill[rust!12] (\i-.48,.45) rectangle (\i+.48,-3.48);}
+\foreach \i in {0,...,13}{\node at (\i,1) {$\i$};}
+\node[left] at (-.63,1) {全局 $n$};
+\node[left] at (-.63,0) {$c_0[n]$};
+\node[left] at (-.63,-1) {$c_1[n-4]$};
+\node[left] at (-.63,-2) {$c_2[n-8]$};
+\node[left,sea] at (-.63,-3) {$y[n]$};
+\foreach \v [count=\i from 0] in {1,4,8,12,11,4}{\node at (\i,0) {$\v$};}
+\foreach \v [count=\i from 4] in {5,16,24,28,23,8}{\node at (\i,-1) {$\v$};}
+\foreach \v [count=\i from 8] in {9,28,29,10}{\node at (\i,-2) {$\v$};}
+\foreach \i in {12,13}{\node[black!50] at (\i,-2) {$0$};}
+\draw[black!55] (-.5,.5)--(13.5,.5) (-.5,-2.5)--(13.5,-2.5);
+\draw[black!45,dashed] (11.5,.5)--(11.5,-3.45);
+\foreach \v [count=\i from 0] in {1,4,8,12,16,20,24,28,32,36,29,10}{\node[sea] at (\i,-3) {$\v$};}
+\end{tikzpicture}\par}
+末块两个真实样值的响应长 $2+3-1=4$，从 $n=8$ 到 $11$。虚线右边两格由补零产生，保留前 \mbox{$P+M-1=12$} 点即可。反过来，若只取与输入同长的十点，就会漏掉 $29$ 和 $10$。还可把各列总和相加核验，$\sum_n y[n]=(1+\cdots+10)(1+2+1)=220$。

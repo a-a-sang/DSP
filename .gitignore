@@ -1,0 +1,10 @@
+__pycache__/
+cache/
+export/
+*.otf
+math.*
+parts.pdf
+book.json
+index.json
+plan.json
+.DS_Store

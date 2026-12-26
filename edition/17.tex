@@ -1,0 +1,49 @@
+写出 $c[n]=\sum_{m=0}^{N-1}y[m]x[((n-m))_N]$。每一项都是 $x$ 循环右移 $m$ 点后乘 $y[m]$，由移位性质和线性性，
+\par \eq{C[k]=\sum_{m=0}^{N-1}y[m]W_N^{km}X[k]=X[k]Y[k].}
+\par 计算时可以比较两种稀疏性。若 $y$ 只有少数抽头，移位相加很快；若 $x$ 只有少数谐波，只需在相应位置求 $Y[k]$。两条路径在本题都很短。
+\par 
+两列作 $8$ 点循环卷积，时域按模 $8$ 取下标，频域对应 $8$ 点 DFT 逐点相乘。实序列满足 $Y[8-k]=Y^*[k]$（$1\le k<8$）。\par 
+\one 先在时域观察 $y$。在末尾补一个零后，仅 $0,2,4,6$ 四个位置有值。因此不必逐点列出八行乘加，把四个移位的余弦合起来即可。记卷积结果为 $c[n]$。因 $x[n]$ 在给定区间正好取满一周，下式中各下标均按模 $8$ 理解。
+\[
+ c[n]=x[n]+2x[n-2]-3x[n-4]+2x[n-6].
+\]
+余弦每移两点相位减少 $\pi/2$。将相隔四点的项放在一起，$x[n-4]=-x[n]$，$x[n-6]=-x[n-2]$。因此
+\[
+ c[n]=x[n]+3x[n]+2(x[n-2]-x[n-2])
+ =4\cos\left(\frac{\pi n}4+\frac\pi6\right),\qquad 0\le n<8 .
+\]
+\two 从频域看，$\pi/4=2\pi/8$ 正好是第一个频率格。余弦只有两条谱线，所以只需求 $Y[1]$ 和 $Y[7]$。展开余弦，
+\[
+ x[n]=\tfrac12e^{j\pi/6}e^{j2\pi n/8}+\tfrac12e^{-j\pi/6}e^{-j2\pi n/8}.
+\]
+由整周期指数和，$X[1]=4e^{j\pi/6}$，$X[7]=4e^{-j\pi/6}$，其余为零。再代入
+\[
+ Y[1]=1+2W_8^2-3W_8^4+2W_8^6=1-2j+3+2j=4,\quad Y[7]=Y^*[1]=4.
+\]
+\figstart
+\foreach \s/\t/\v in {0/X/4,7/C/16}{
+\begin{scope}[shift={(\s,0)},x=.6cm]
+\draw[->](-.5,0)--(8.3,0)node[right]{$k$};
+\node[left] at (-.45,.68){$|\t[k]|$};
+\foreach \k in {0,...,7}{\fill (\k,0)circle(1pt);\node[below]at(\k,0){$\k$};}
+\foreach \k in {1,7}{\draw[a,thick](\k,0)--(\k,1)node[circle,fill,inner sep=1.4pt]{}node[above]{$\v$};}
+\end{scope}}
+\node at(5.62,.72){$\xrightarrow{\times 4}$};
+\figend
+故 $C[1]=16e^{j\pi/6}$，$C[7]=16e^{-j\pi/6}$。由 $e^{j2\pi 7n/8}=e^{-j\pi n/4}$，
+\[
+ c[n]=\frac{16}{8}\left(e^{j(\pi n/4+\pi/6)}+e^{-j(\pi n/4+\pi/6)}\right)
+ =4\cos(\pi n/4+\pi/6).
+\]
+写成八个样值即
+\[
+ \{2\sqrt3,\sqrt6-\sqrt2,-2,-\sqrt6-\sqrt2,-2\sqrt3,\sqrt2-\sqrt6,2,\sqrt6+\sqrt2\}.
+\]
+两条谱线都乘了同一个正实数，故幅度变为四倍，初相保持不变。
+
+若将 $y[2]$ 从 $2$ 改为 $3$，不必从头计算。多出的一个单位冲激在 $n=2$，卷积中只多出一份 $x[n-2]$。令 $\theta=\pi n/4+\pi/6$，新结果为
+\[
+ 4\cos\theta+\cos(\theta-\pi/2)=4\cos\theta+\sin\theta
+ =\sqrt{17}\cos\big(\theta-\arctan(1/4)\big).
+\]
+从频域也能看出这个变化，$Y[1]$ 从 $4$ 变为 $4+W_8^2=4-j$，其模为 $\sqrt{17}$，相角为 $-\arctan(1/4)$。原题中相位不变依赖于两个移位项恰好抵消。

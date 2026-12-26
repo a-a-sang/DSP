@@ -1,0 +1,13 @@
+频率变换后，先令 $z=e^{j\omega}$，再找出原型实际看到的频率。双线性变换中，分子分母同时提出 $e^{-j\omega/2}$，即得
+\par \eq{\frac2T\frac{1-e^{-j\omega}}{1+e^{-j\omega}}=j\frac2T\tan\frac{\omega}2.}
+\par 这是主周期内单调的频率映射。若自变量变为 $-z^2$，原型看到的角度为 $2\omega+\pi$，应当模 $2\pi$ 折回。此时一个主周期会经过原型频谱两次。
+\par \one 判断低通变换后的通带，关键在找哪些数字频率映到原型的零频附近。给原型标上截止频率，还能求出新通带的边缘。\par （1）分子分母同乘$e^{j\omega/2}$，得
+\par \eq{s=\frac2T\frac{2j\sin(\omega/2)}{2\cos(\omega/2)}=j\frac2T\tan(\omega/2)}
+\par 若模拟通带为$\lvert\Omega\rvert\le\Omega_c$，则在主周期有$\lvert\omega\rvert\le2\arctan(T\Omega_c/2)$。映射单调，直流通过，高频衰减，故仍为低通。
+\par （2）$-e^{j2\omega}=e^{j(2\omega+\pi)}$。设原型通带半宽为$\omega_c$，则
+\par \eq{\lvert2\omega+\pi-2k\pi\rvert\le\omega_c}
+\par 取$k=0,1$，得到以$\pm\pi/2$为中心、半宽$\omega_c/2$的两段通带，即数字带通。
+\two （1）解双线性关系得$z=(1+j\Omega T/2)/(1-j\Omega T/2)$。分子分母共轭，辐角相减得$\omega=2\arctan(\Omega T/2)$。从$\Omega=0$增至无穷，$\omega$由零增至$\pi$，负频率作奇对称映射，故原低频连续落在直流附近，所得为低通。
+\par （2）令原型频率为$\theta$，解$-z^2=e^{j\theta}$得
+\par \eq{z=\pm j e^{j\theta/2}}
+\par 当$\theta=0$时两根分别在正负虚轴。原型通带内$\theta$从$-\omega_c$扫到$\omega_c$，两根各绕中心转过左右各$\omega_c/2$。故在$\pm\pi/2$附近通过，$z=\pm1$均映到原阻带点$-1$，为带通。

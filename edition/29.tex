@@ -1,0 +1,17 @@
+三点 DFT 的旋转因子满足 $W_3^3=1$ 且 $1+W_3+W_3^2=0$。第一行全为一，后两行由 $W_3,W_3^2$ 互换得到。把九点序列按 $n=3a+b$ 取样，就固定了除以三的余数。
+\par \eq{W_9^{(3a+b)k}=W_3^{ak}W_9^{bk},\quad W_3^{a(k+3)}=W_3^{ak}.}
+\par 括号内的短变换可以重复利用，外面的旋转不能直接丢掉。比较补零与混合基时，还要判断两者采样的是否为同一组频率。
+\par \one 按时间下标除以3的余数抽取三组。比较补零方案时需分别核算短变换、级间旋转以及频率网格。\par （1）令$W_L=e^{-j2\pi/L}$，$n=3a+b,\ k=3c+d$，四个下标都取$0,1,2$。代入$X[k]=\sum_{n=0}^8x[n]W_9^{nk}$，消去$W_9^{9ac}=1$，得
+\par \eq{A_{bd}=\sum_{a=0}^2x[3a+b]W_3^{ad},\qquad X[3c+d]=\sum_{b=0}^2A_{bd}W_9^{bd}W_3^{bc}.}
+\par （2）记$x_n=x[n],X_k=X[k]$。下图先按行右乘$F$，逐点乘旋转矩阵后按列左乘$F$，每个矩阵元素给出对应连线权。
+\par \eq{F=\begin{pmatrix}1&1&1\\1&W_3&W_3^2\\1&W_3^2&W_3\end{pmatrix},\qquad D=\begin{pmatrix}1&1&1\\1&W_9&W_9^2\\1&W_9^2&W_9^4\end{pmatrix}.}
+\par \eq{\begin{pmatrix}x_0&x_3&x_6\\x_1&x_4&x_7\\x_2&x_5&x_8\end{pmatrix}\xrightarrow{\times F}A\xrightarrow{\odot D}B\xrightarrow{FB}\begin{pmatrix}X_0&X_1&X_2\\X_3&X_4&X_5\\X_6&X_7&X_8\end{pmatrix}.}
+\par （3）$F$各有4个非平凡权，共用6次，$D$另计4次，故$6\times4+4=28$次。
+\par （4）补7个零。分裂基分为半长及两个四分之一长变换，另有两组旋转各$N/4-1$次。$C(2)=C(4)=0$，$C(8)=2$，故$C(16)=2+2\times0+2(4-1)=8$次。少20次，但$k/9=l/16$在一周期内只在直流成立。
+\two （1）令$w=e^{-j2\pi/9},u=w^3$。取出$n=b,b+3,b+6$三项，贡献为$w^{bk}(x[b]+u^kx[b+3]+u^{2k}x[b+6])$。括号对$k$以3为周期，记为$A_b[k\bmod3]$。令$k=d+3c$，则
+\par \eq{X[d+3c]=A_0[d]+u^cw^dA_1[d]+u^{2c}w^{2d}A_2[d].}
+\par （2）把每个三点蝶形展开为$T(a,b,c)=(a+b+c,a+ub+u^2c,a+u^2b+uc)$。以下三进三出连线中$a_d,b_d,c_d$分别为三组输出。
+\par \eq{(x[r],x[r+3],x[r+6])\xrightarrow{T}\begin{cases}(a_0,a_1,a_2)&r=0\\(b_0,b_1,b_2)&r=1\\(c_0,c_1,c_2)&r=2\end{cases}}
+\par \eq{\begin{aligned}(a_0,b_0,c_0)&\xrightarrow{T}(X[0],X[3],X[6])\\(a_1,wb_1,w^2c_1)&\xrightarrow{T}(X[1],X[4],X[7])\\(a_2,w^2b_2,w^4c_2)&\xrightarrow{T}(X[2],X[5],X[8]).\end{aligned}}
+\par （3）首级$3\times4=12$次，后三路依次需$4,6,6$次，共28次。
+\par （4）补至16点，保留全部蝶形。顶层两路旋转指数分别为$(0,1,2,3)$和$(0,3,6,9)$，除零指数外计6次。内部仅八点支路的$W_8,W_8^3$再计2次，四点及以下只用$\pm1,\pm j$。共8次，比28次少20次。两网格步长为$1/16,1/9$，不能直接替代。

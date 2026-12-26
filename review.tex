@@ -1,0 +1,526 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=510bp,paperheight=1300bp,margin=10bp]{geometry}
+\usepackage{fontspec,amsmath,amssymb,tikz,graphicx}
+\setmainfont{Noto Serif CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{3pt}
+\newcommand{\sol}{\textbf{解}\quad}
+\newcommand{\alt}{\par\smallskip\textbf{另解}\quad}
+\newcommand{\X}{X(e^{j\omega})}
+\newcommand{\Hh}{H(e^{j\omega})}
+\newcommand{\sx}[3]{\begin{minipage}[t]{213bp}\centering\includegraphics[width=198bp]{s#1x#2.png}\par{\fontsize{8.5}{11}\selectfont #3，第 #2 页}\end{minipage}}
+\newcommand{\refs}[1]{\par\vspace{9pt}{\centering #1\par}}
+\begin{document}
+\fontsize{10.5}{16.5}\selectfont
+\abovedisplayskip=5pt \belowdisplayskip=5pt \abovedisplayshortskip=4pt \belowdisplayshortskip=4pt
+\sol 采样周期 $T=1/10^4=10^{-4}\,\mathrm{s}$。把图中的两个转折频率换成数字角频率，有
+\[
+ \Omega_1T=\pi,\qquad \Omega_2T=2\pi,\qquad
+ \X=\frac1T\sum_{k=-\infty}^{\infty}X_a\left(j\frac{\omega-2k\pi}{T}\right).
+\]
+因为原谱为实偶函数，只需计算 $0<\omega<\pi$。此时 $\omega$ 落在原谱的斜边上，$\omega-2\pi$ 落在负频一侧的平台上。其余各项均为零，故
+\[
+ \X=10^4\left[1-\frac{1-0.2}{\pi}\omega+0.2\right]
+ =12000-\frac{8000}{\pi}\omega .
+\]
+将右半段关于纵轴对称，再以 $2\pi$ 为周期延拓。图中按左右极限相接，斜线在 $\pm\pi$ 处仍有高度 $4000$。
+\par{\centering\begin{tikzpicture}[x=1.48cm,y=.57cm,>=stealth,font=\small]
+\draw[->](-3.65,0)--(3.7,0)node[right]{$\omega$};
+\draw[->](0,-.2)--(0,3.75)node[above]{$\X$};
+\draw[densely dashed,gray](-3,1)--(3,1) (-.5,2)--(.5,2);
+\foreach \i/\t in {-3/-3\pi,-2/-2\pi,-1/-\pi,-.5/-\frac{\pi}{2},0/0,.5/\frac{\pi}{2},1/\pi,2/2\pi,3/3\pi}{
+\draw(\i,0)--(\i,-.12)node[below]{$\t$};}
+\foreach \i in {-3,-1,1,3}{\draw[dotted](\i,0)--(\i,1);}
+\draw[thick](-3.4,1.8)--(-3,1)--(-2,3)--(-1,1)--(0,3)--(1,1)--(2,3)--(3,1)--(3.4,1.8);
+\node[above left] at (0,1){$4000$};
+\node[above right] at (.5,2){$8000$};
+\node[above left] at (0,3){$12000$};
+\end{tikzpicture}\par}
+\alt 将原图分成高为 $0.2$、宽为 $4\pi$ 的矩形和高为 $0.8$、宽为 $2\pi$ 的三角形（横轴已换为 $\omega$）。矩形每隔 $2\pi$ 复制一次，恰好有两层重叠。三角形则首尾相接。因此在一个主周期内
+\[
+ \X=\underbrace{10^4\times 2\times0.2}_{4000}
+ +\underbrace{10^4\times0.8}_{8000}\left(1-\frac{|\omega|}{\pi}\right),\quad |\omega|\leq\pi .
+\]
+故在 $0,\ \pm\pi/2,\ \pm\pi$ 处依次标出 $12000,\ 8000,\ 4000$，相邻点连成直线。
+\refs{\sx{02}{24}{从连续到离散}}
+\newpage
+\sol 由 DTFT 的定义，对频率求导时，第 $n$ 项要乘以 $-jn$，即
+\[
+ \frac{d\X}{d\omega}
+ =\sum_{n=0}^4(-jn)x[n]e^{-j\omega n}.
+\]
+题中给出的是导数的模平方在一整个周期上的积分，因而可以对序列 $-jnx[n]$ 用帕塞瓦尔定理。由 $n=0$ 起依次有
+\[
+\begin{array}{c|rrrrr}
+ n&0&1&2&3&4\\ \hline
+ x[n]&1&3&0&-1&1\\
+ n x[n]&0&3&0&-3&4
+\end{array}
+\]
+于是
+\[
+\begin{aligned}
+ \frac1{2\pi}\int_{-\pi}^{\pi}\left|\frac{d\X}{d\omega}\right|^2d\omega
+ &=\sum_{n=0}^4|-jnx[n]|^2\\
+ &=0^2+3^2+0^2+(-3)^2+4^2=34 .
+\end{aligned}
+\]
+原积分前没有 $1/(2\pi)$，故所求为 $2\pi\times34=68\pi$。
+\alt 直接写出变换并求导，
+\[
+\begin{aligned}
+ \X&=1+3e^{-j\omega}-e^{-j3\omega}+e^{-j4\omega},\\
+ \frac{d\X}{d\omega}&=-j(3e^{-j\omega}-3e^{-j3\omega}+4e^{-j4\omega}).
+\end{aligned}
+\]
+将括号内各项与其共轭相乘。指数相同的三项给出常数，另外六项按频差两两合并，得
+\[
+ \left|\frac{d\X}{d\omega}\right|^2
+ =9+9+16-18\cos 2\omega+24\cos 3\omega-24\cos\omega .
+\]
+对 $r=1,2,3$，均有 $\int_{-\pi}^{\pi}\cos(r\omega)\,d\omega=2\sin(r\pi)/r=0$。故只剩常数项，
+\[
+ \int_{-\pi}^{\pi}\left|\frac{d\X}{d\omega}\right|^2d\omega
+ =\int_{-\pi}^{\pi}34\,d\omega=68\pi .
+\]
+\refs{\sx{04}{29}{从 DTFT 到 DFT}\quad\sx{04}{30}{从 DTFT 到 DFT}}
+\newpage
+\sol 记 $W_N=e^{-j2\pi/N}$。把 $z[n]$ 代入 DFT 定义，交换两个有限求和的次序，得
+\[
+\begin{aligned}
+ Z[k]&=\sum_{n=0}^{N-1}\left\{\sum_{m=0}^{N-1}x[m]y^*[((m-n))_N]\right\}W_N^{kn}\\
+ &=\sum_{m=0}^{N-1}x[m]\sum_{n=0}^{N-1}y^*[((m-n))_N]W_N^{kn}.
+\end{aligned}
+\]
+固定 $m$，令 $r=((m-n))_N$。当 $n$ 从 $0$ 取到 $N-1$ 时，$r$ 依次从 $m$ 递减，经过 $0$ 后接 $N-1$，恰好遍历一周。又 $n=m-r$ 或 $m-r+N$，两种情况下均有 $W_N^{kn}=W_N^{km}W_N^{-kr}$。故
+\[
+\begin{aligned}
+ Z[k]&=\left(\sum_{m=0}^{N-1}x[m]W_N^{km}\right)
+ \left(\sum_{r=0}^{N-1}y^*[r]W_N^{-kr}\right)\\
+ &= X[k]\left(\sum_{r=0}^{N-1}y[r]W_N^{kr}\right)^*
+ = X[k]Y^*[k],\qquad 0\le k<N .
+\end{aligned}
+\]
+\alt 反过来，对 $X[k]Y^*[k]$ 作逆变换。只展开 $X[k]$，将另一项保留，以便直接认出 $y[m-n]$ 的周期延拓。
+\[
+\begin{aligned}
+ \frac1N\sum_{k=0}^{N-1}X[k]Y^*[k]W_N^{-kn}
+ &=\sum_{m=0}^{N-1}x[m]\frac1N\sum_{k=0}^{N-1}Y^*[k]W_N^{k(m-n)}\\
+ &=\sum_{m=0}^{N-1}x[m]\left\{\frac1N\sum_{k=0}^{N-1}Y[k]W_N^{-k(m-n)}\right\}^*\\
+ &=\sum_{m=0}^{N-1}x[m]y^*[((m-n))_N]=z[n].
+\end{aligned}
+\]
+由 DFT 与 IDFT 的一一对应关系，得 $Z[k]=X[k]Y^*[k]$。
+\refs{\sx{04}{52}{从 DTFT 到 DFT}\quad\sx{04}{77}{从 DTFT 到 DFT}}
+\newpage
+\sol （1）将后半段与前半段相隔 $N/2$ 的项配成一对。由 $W_N=e^{-j2\pi/N}$，$W_N^{kN/2}=(-1)^k$，
+\[
+\begin{aligned}
+ X[k]&=\sum_{n=0}^{N/2-1}\{x[n]+(-1)^kx[n+N/2]\}W_N^{nk}\\
+ &=[1-(-1)^k]\sum_{n=0}^{N/2-1}x[n]W_N^{nk}.
+\end{aligned}
+\]
+当 $k=2r$ 时，前面的因子为零，故 $X[2r]=0$，其中也包括 $X[0]$。
+\par（2）当 $k=2r+1$ 时，该因子变成 $2$。将指数中的 $1$ 和 $2r$ 分开，由 $W_N^2=W_{N/2}$ 得
+\[
+ X[2r+1]=\sum_{n=0}^{N/2-1}\underbrace{2x[n]W_N^n}_{y[n]}W_{N/2}^{nr}=Y[r].
+\]
+因此系统 A 取前半段，输出 $y[n]=2x[n]W_N^n$。系统 B 将 $Y[r]$ 放到奇数位置，偶数位置补零，即
+\[
+ (X[0],X[1],\ldots,X[N-2],X[N-1])=(0,Y[0],\ldots,0,Y[N/2-1]).
+\]
+\alt 先把奇数频点移到偶数位置。令 $v[n]=x[n]W_N^n$，则 $V[k]=X[((k+1))_N]$，且
+\[
+ v[n+N/2]=(-x[n])(-W_N^n)=v[n].
+\]
+两段相同，故 $V[k]=(1+(-1)^k)\sum_{n=0}^{N/2-1}v[n]W_N^{nk}$。取奇数 $k$ 即得原序列的全部偶频系数为零。取 $k=2r$ 得
+\[
+ X[2r+1]=V[2r]=2\sum_{n=0}^{N/2-1}v[n]W_{N/2}^{nr}.
+\]
+此时 A 输出 $y[n]=x[n]W_N^n$，B 输出 $X[2r]=0,\ X[2r+1]=2Y[r]$。两种实现中 $0\le n,r<N/2$。
+\refs{\sx{05}{25}{DFT 的快速计算方法}}
+\newpage
+\sol （1）记 $W_N=e^{-j2\pi/N}$，新窗下标 $n$ 对应 $x[n+M]$。令 $l=n+M$，则
+\[
+\begin{aligned}
+ X^{(2)}[k]&=\sum_{n=0}^{N-1}x[n+M]W_N^{kn}
+ =W_N^{-kM}\sum_{l=M}^{N+M-1}x[l]W_N^{kl}\\
+ &=W_N^{-kM}\left\{X^{(1)}[k]-\sum_{r=0}^{M-1}x[r]W_N^{kr}
+ +\sum_{r=0}^{M-1}x[N+r]W_N^{k(N+r)}\right\}\\
+ &=W_N^{-kM}\left\{X^{(1)}[k]+\sum_{r=0}^{M-1}(x[N+r]-x[r])W_N^{kr}\right\}.
+\end{aligned}
+\]
+最后一步用了 $W_N^{kN}=1$。若 $k=0$，上式正是从原窗总和中扣去移出的数，再加上移入的数。
+\par（2）修正项只有 $M$ 个样值，却要算 $N$ 个频点。令 $k=q+sN/M$，其中 $0\le q<N/M$，$0\le s<M$。固定 $q$ 后，
+\[
+ \sum_{r=0}^{M-1}(x[N+r]-x[r])W_N^{kr}
+ =\sum_{r=0}^{M-1}\big[(x[N+r]-x[r])W_N^{qr}\big]W_M^{sr}.
+\]
+方括号与 $s$ 无关，每个 $q$ 只需作一次 $M$ 点 FFT。按课件的基 2 蝶形粗算，每个蝶形计一次复乘，调制和输出旋转也各按每点一次计，忽略加减法及旋转因子预计算。每次更新共需
+\[
+ \underbrace{\frac NM\cdot M}_{\text{调制}}+
+ \underbrace{\frac NM\cdot\frac M2\log_2M}_{\text{短 FFT}}+
+ \underbrace{N}_{\text{输出旋转}}
+ =\frac N2(m+4).
+\]
+直接作一次 $N$ 点 FFT 需 $NL/2$ 次。两者相减，更新法节省 $N(L-m-4)/2$ 次。按此口径 $N/M>16$ 时才节省，等于 $16$ 时持平。若略去乘 $1$ 等平凡运算，临界值会改变。
+\alt 将旧窗先循环左移 $M$ 位，所得频谱为 $W_N^{-kM}X^{(1)}[k]$。只有末尾 $M$ 个位置不对，位置 $N-M+r$ 要补上 $x[N+r]-x[r]$。它在频域的贡献为
+\[
+ (x[N+r]-x[r])W_N^{k(N-M+r)}=W_N^{-kM}(x[N+r]-x[r])W_N^{kr}.
+\]
+对 $r$ 求和即得（1），再按（2）分组即可。
+\refs{\sx{06}{74}{DFT 的应用}\quad\sx{05}{19}{DFT 的快速计算方法}}
+\newpage
+\sol 分子为零时 $z=4,-1/2$，分母为零时 $z=\pm1/3$。系统因果，收敛域为 $|z|>1/3$。原系统稳定，但逆系统若取因果形式，就在 $z=4$ 有极点，因而不稳定。故原系统不是最小相位系统。
+
+只须处理外零点 $4$。按课件把 $1-c_r z^{-1}$ 换成 $z^{-1}-c_r^*$，同时乘回两者的比值。取 $c_r=4$，有
+\[
+ 1-4z^{-1}=(z^{-1}-4)\frac{1-4z^{-1}}{z^{-1}-4}.
+\]
+所以
+\[
+ H_{\min}(z)=\frac{(z^{-1}-4)(1+\tfrac12z^{-1})}
+ {(1-\tfrac13z^{-1})(1+\tfrac13z^{-1})},\qquad
+ H_{\rm ap}(z)=\frac{1-4z^{-1}}{z^{-1}-4}.
+\]
+$H_{\min}$ 的零点为 $1/4,-1/2$，极点为 $\pm1/3$，均在单位圆内。$H_{\rm ap}$ 的极点为 $1/4$，取因果实现时稳定。令 $z=e^{j\omega}$，
+\[
+ |H_{\rm ap}(e^{j\omega})|^2
+ =\frac{(1-4e^{-j\omega})(1-4e^{j\omega})}
+ {(e^{-j\omega}-4)(e^{j\omega}-4)}
+ =\frac{17-8\cos\omega}{17-8\cos\omega}=1 .
+\]
+两式相乘约去 $z^{-1}-4$，恰得题给的 $H(z)$。
+\alt 先作一个零点在 $4$ 的标准一阶全通节。其极点须为 $1/4$，因此可选
+\[
+ H_{\rm ap}(z)=\frac{z^{-1}-1/4}{1-z^{-1}/4}.
+\]
+用原式除以它。注意到 $1-4z^{-1}=-4(z^{-1}-1/4)$，约去公因子后得
+\[
+ H_{\min}(z)=-4\frac{(1-z^{-1}/4)(1+z^{-1}/2)}{1-z^{-2}/9}.
+\]
+因 $-4(1-z^{-1}/4)=z^{-1}-4$，两种结果相同。若只将 $4$ 改为 $1/4$ 而漏去 $-4$，两者的乘积将变为 $-H(z)/4$。
+\refs{\sx{08}{57}{LTI 系统分析}\quad\sx{08}{51}{LTI 系统分析}}
+\newpage
+\sol 长度为 $4$，对称中心在 $3/2$，故 $h[3]=h[0]$，$h[2]=h[1]$。把关于中心对称的两项合并，
+\[
+\begin{aligned}
+ \Hh&=h[0](1+e^{-j3\omega})+h[1](e^{-j\omega}+e^{-j2\omega})\\
+ &=e^{-j3\omega/2}\left(2h[0]\cos\frac{3\omega}2+2h[1]\cos\frac{\omega}2\right).
+\end{aligned}
+\]
+括号内就是题中的 $H_r(e^{j\omega})$。分别令 $\omega=0,\pi/2$，得
+\[
+\begin{aligned}
+ 2h[0]+2h[1]&=1,\\
+ 2h[0]\cos(3\pi/4)+2h[1]\cos(\pi/4)&=\tfrac12 .
+\end{aligned}
+\]
+第二式中 $\cos(3\pi/4)=-\sqrt2/2$，故
+\[
+ h[0]+h[1]=\frac12,\qquad h[1]-h[0]=\frac{1}{2\sqrt2}.
+\]
+将两式相减及相加，分别除以 $2$，得
+\[
+ \big(h[0],h[1],h[2],h[3]\big)
+ =\frac18\big(2-\sqrt2,\ 2+\sqrt2,\ 2+\sqrt2,\ 2-\sqrt2\big).
+\]
+\alt 直接把两个给定值还原成复频率响应。直流处没有相移，所以 $\sum_{n=0}^3h[n]=1$。在 $\omega=\pi/2$ 处则有
+\[
+ H(e^{j\pi/2})=\tfrac12 e^{-j3\pi/4}=-\frac{\sqrt2}{4}(1+j).
+\]
+此时四个指数因子依次为 $1,-j,-1,j$，故
+\[
+ H(e^{j\pi/2})=h[0]-jh[1]-h[2]+jh[3]=(h[0]-h[1])(1+j).
+\]
+比较实部可得 $h[0]-h[1]=-\sqrt2/4$。与 $h[0]+h[1]=1/2$ 联立，得 $h[0]=h[3]=(2-\sqrt2)/8$，$h[1]=h[2]=(2+\sqrt2)/8$。
+\refs{\sx{09}{19}{LTI 滤波器设计}\quad\sx{09}{20}{LTI 滤波器设计}}
+\newpage
+\sol （1）冲激响应不变法先求模拟冲激响应。由因果性，$h_a(t)=e^{s_pt}u(t)$。按题给的采样约定，
+\[
+ h[n]=0.1e^{0.1s_p n}u[n],\qquad
+ H(z)=0.1\sum_{n=0}^{\infty}(e^{0.1s_p}z^{-1})^n
+ =\frac{0.1}{1-e^{0.1s_p}z^{-1}} .
+\]
+其极点为 $e^{0.1s_p}$。用双线性变换时，$2/T=20$，直接代入 $H_a(s)$，得
+\[
+\begin{aligned}
+ H(z)&=\frac1{20(1-z^{-1})/(1+z^{-1})-s_p}\\
+ &=\frac{1+z^{-1}}{(20-s_p)-(20+s_p)z^{-1}}
+ =\frac{1}{20-s_p}\frac{1+z^{-1}}{1-\frac{20+s_p}{20-s_p}z^{-1}} .
+\end{aligned}
+\]
+最后一个等式要求 $s_p\ne20$。若 $s_p=20$，直接由中式得 $H(z)=-(z+1)/40$，不能因果实现。
+\par（2）对因果有理系统，BIBO 稳定要求所有极点严格落在单位圆内。写 $s_p=\sigma+j\Omega$，冲激响应不变法要求
+\[
+ |e^{0.1s_p}|=e^{0.1\sigma}<1\quad\Longleftrightarrow\quad \sigma<0 .
+\]
+双线性变换则要求
+\[
+ \left|\frac{20+s_p}{20-s_p}\right|^2
+ =\frac{(20+\sigma)^2+\Omega^2}{(20-\sigma)^2+\Omega^2}<1
+ \quad\Longleftrightarrow\quad 80\sigma<0 .
+\]
+故两法都要求 $\operatorname{Re}s_p<0$。虚轴上的极点落到单位圆上，不能计入稳定范围。
+\alt 也可以从数字极点反推模拟极点。第一种映射取模后得 $\operatorname{Re}s_p=10\ln|z_p|$。第二种将 $z_p$ 代入题给变换，分子、分母同乘 $z_p^*+1$，得
+\[
+ \operatorname{Re}s_p=20\operatorname{Re}\frac{(z_p-1)(z_p^*+1)}{|z_p+1|^2}
+ =20\frac{|z_p|^2-1}{|z_p+1|^2}.
+\]
+两式都在且仅在 $|z_p|<1$ 时为负。
+\refs{\sx{09}{44}{LTI 滤波器设计}\quad\sx{09}{51}{LTI 滤波器设计}}
+\newpage
+\sol 由题给的频率响应，正频率分量乘 $-j$，负频率分量乘 $j$。将带初相的正弦写成两个复指数之差，
+\[
+ x[n]=\frac{\sqrt2}{2j}\left[e^{j(0.15\pi n+\pi/4)}
+ -e^{-j(0.15\pi n+\pi/4)}\right].
+\]
+第一项的频率为 $0.15\pi$，第二项为 $-0.15\pi$。初相 $\pi/4$ 不改变频率的正负。故
+\[
+\begin{aligned}
+ \widehat x[n]
+ &=\frac{\sqrt2}{2j}\left[(-j)e^{j(0.15\pi n+\pi/4)}
+ -(+j)e^{-j(0.15\pi n+\pi/4)}\right]\\
+ &=-\frac{\sqrt2}{2}\left[e^{j(0.15\pi n+\pi/4)}
+ +e^{-j(0.15\pi n+\pi/4)}\right]\\
+ &=-\sqrt2\cos(0.15\pi n+\pi/4).
+\end{aligned}
+\]
+因此解析信号为
+\[
+\begin{aligned}
+ x[n]+j\widehat x[n]
+ &=\sqrt2\big[\sin(0.15\pi n+\pi/4)-j\cos(0.15\pi n+\pi/4)\big]\\
+ &=-j\sqrt2\,e^{j(0.15\pi n+\pi/4)}
+ =\sqrt2\,e^{j(0.15\pi n-\pi/4)}.
+\end{aligned}
+\]
+\alt 从解析信号本身求虚部。由 $x[n]+j\widehat x[n]$ 的定义，正频率的增益为 $1+j(-j)=2$，负频率的增益为 $1+j(j)=0$。将原正弦改写成余弦，
+\[
+ x[n]=\sqrt2\cos(0.15\pi n-\pi/4).
+\]
+保留正频率指数项并将系数加倍，得 $\sqrt2 e^{j(0.15\pi n-\pi/4)}$。取虚部即
+\[
+ \widehat x[n]=\sqrt2\sin(0.15\pi n-\pi/4)
+ =-\sqrt2\cos(0.15\pi n+\pi/4).
+\]
+例如 $n=0$ 时 $x[0]=1$，$\widehat x[0]=-1$，与解析信号在 $n=0$ 的值 $1-j$ 相符。
+\refs{\sx{10}{10}{希尔伯特变换}}
+\newpage
+\sol 输入为方差 $1$ 的零均值白噪声，故 $\gamma_x[n]=\delta[n]$。按课件，输出自相关为 $h[n]$ 与 $h^*[-n]$ 的卷积。取 $z$ 变换得
+\[
+\begin{aligned}
+ H(z)H^*(1/z^*)&=\Gamma_y(z)
+ =-\tfrac12z+\tfrac54-\tfrac12z^{-1}\\
+ &=(1-\tfrac12z^{-1})(1-\tfrac12z).
+\end{aligned}
+\]
+两个零点 $1/2$ 与 $2$ 互为倒数。把单位圆内的零点分给 $H(z)$，就得到一个最小相位解
+\[
+ H_{\min}(z)=1-\tfrac12z^{-1},\qquad
+ h_{\min}[n]=\delta[n]-\tfrac12\delta[n-1].
+\]
+它是因果稳定的，其逆系统的因果冲激响应为 $(1/2)^nu[n]$，也绝对可和。若改取
+\[
+ H_2(z)=\tfrac12-z^{-1},\qquad h_2[n]=\tfrac12\delta[n]-\delta[n-1],
+\]
+仍有 $H_2(z)H_2(1/z)=5/4-(z+z^{-1})/2$，所以解不唯一。两解之比为
+\[
+ \frac{H_2(z)}{H_{\min}(z)}=\frac{1/2-z^{-1}}{1-z^{-1}/2},
+ \qquad \left|\frac{H_2(e^{j\omega})}{H_{\min}(e^{j\omega})}\right|=1.
+\]
+一般地，自相关只给出 $|\Hh|^2$。任一解除以 $H_{\min}$ 后均为因果稳定全通系统。反之，给 $H_{\min}$ 级联任一因果稳定全通系统（包括纯延时），自相关均保持不变。
+\alt 直接试取实的两抽头响应。只有相邻位置存在非零相关，取 $h[0]=a,h[1]=b$，其余为零，则
+\[
+ \gamma_y[0]=a^2+b^2=\tfrac54,\qquad \gamma_y[1]=\gamma_y[-1]=ab=-\tfrac12.
+\]
+故 $(a+b)^2=1/4$，$(a-b)^2=9/4$。取 $a+b=1/2,\ a-b=3/2$，得 $a=1,b=-1/2$。交换两抽头或同时变号也满足原式。因零点为 $-b/a$，取 $|b|<|a|$ 的一组便是最小相位解。
+\refs{\sx{11}{33}{有限字长效应}\quad\sx{08}{57}{LTI 系统分析}}
+\newpage
+\sol （1）由图中两个延时单元的输出分别为 $w[n-1]$、$w[n-2]$，可写出
+\[
+ w[n]=x[n]+0.9w[n-1]-0.18w[n-2],\qquad y[n]=w[n]+w[n-1].
+\]
+对两式取 $z$ 变换，消去 $W(z)$，得
+\[
+ H(z)=\frac{Y(z)}{W(z)}\frac{W(z)}{X(z)}
+ =\frac{1+z^{-1}}{1-0.9z^{-1}+0.18z^{-2}}
+ =\frac{z(z+1)}{(z-0.3)(z-0.6)} .
+\]
+故零点为 $0,-1$，极点为 $0.3,0.6$，因果收敛域为 $|z|>0.6$。令 $z=e^{j\omega}$，有
+\[
+ |\Hh|^2=\frac{2+2\cos\omega}{(1.09-0.6\cos\omega)(1.36-1.2\cos\omega)}.
+\]
+在 $0\le\omega\le\pi$ 上，分子递减，分母的两个因子均递增，故幅度从 $2/(0.7\times0.4)=50/7$ 单调降至零，为低通滤波器。
+\par{\centering
+\begin{tikzpicture}[scale=1.34,font=\small,>=stealth]
+\draw[->](-1.36,0)--(1.45,0)node[right]{$\Re z$};\draw[->](0,-1.14)--(0,1.23)node[above]{$\Im z$};
+\draw[dashed](0,0)circle(1);
+\foreach \x in {-1,0}{\draw[thick,fill=white](\x,0)circle(.055)node[below=3pt]{$\x$};}
+\foreach \x in {0.3,0.6}{\draw[thick](\x-.05,-.05)--(\x+.05,.05)(\x-.05,.05)--(\x+.05,-.05);}
+\node at (.26,.26){$0.3$};\node at (.65,-.28){$0.6$};
+\end{tikzpicture}\hspace{38pt}
+\begin{tikzpicture}[x=2.65cm,y=.4cm,font=\small,>=stealth]
+\draw[->](-1.15,0)--(1.15,0)node[right]{$\omega$};
+\draw[->](0,-.2)--(0,8.3)node[above]{$|\Hh|$};
+\draw[thick,domain=-1:1,samples=161] plot (\x,{sqrt(max(0,(2+2*cos(180*\x))/((1.09-.6*cos(180*\x))*(1.36-1.2*cos(180*\x)))))});
+\foreach \x/\s in {-1/-\pi,0/0,1/\pi}{\node[below]at(\x,0){$\s$};}
+\node[left] at (-.04,7.15){$50/7$};
+\end{tikzpicture}\par}
+\refs{\sx{11}{53}{有限字长效应}}
+\newpage
+（2）只有 $0.9$ 和 $-0.18$ 两个乘法器发生舍入，分别在乘法器之后加入误差 $e_1[n]$ 和 $e_2[n]$。前馈两支路的系数都是 $1$，不另加误差源。
+\par{\centering\includegraphics[width=395bp]{noise.png}\par}
+令信号输入为零，则 $(1-0.9z^{-1}+0.18z^{-2})W(z)=E_1(z)+E_2(z)$。又 $Y(z)=(1+z^{-1})W(z)$，所以两个误差到输出的系统函数均为 $H(z)$。作部分分式展开，
+\[
+ H(z)=\frac{-13/3}{1-0.3z^{-1}}+\frac{16/3}{1-0.6z^{-1}},\qquad
+ h[n]=\left[-\tfrac{13}3(0.3)^n+\tfrac{16}3(0.6)^n\right]u[n].
+\]
+其中两分式的分子相加为 $1$，分别乘 $-0.6,-0.3$ 后相加也为 $1$。先对同一个误差源的冲激响应平方求和，
+\[
+\begin{aligned}
+ \sum_{n=0}^{\infty}h^2[n]
+ &=\frac19\sum_{n=0}^{\infty}\big[169(0.09)^n-416(0.18)^n+256(0.36)^n\big]\\
+ &=\frac19\left(\frac{169}{1-0.09}-\frac{416}{1-0.18}+\frac{256}{1-0.36}\right)
+ =\frac{2500}{287}.
+\end{aligned}
+\]
+两个误差源相互独立，输出噪声功率相加，故
+\[
+ N=\left(\frac{2^{-2B}}{12}+\frac{2^{-2B}}{12}\right)\frac{2500}{287}
+ =\frac{1250}{861}\,2^{-2B}.
+\]
+（3）代入 $B=8$，得 $N=1250/(861\times65536)$。输入余弦的频率为 $\pi/3$，由（1）得
+\[
+ |H(e^{j\pi/3})|^2
+ =\frac{2+2(1/2)}{(1.09-0.6/2)(1.36-1.2/2)}
+ =\frac3{0.79\times0.76}=\frac{7500}{1501}.
+\]
+稳态输出的幅度为 $|H(e^{j\pi/3})|/3$，故
+\[
+ S=\frac12\left(\frac13\right)^2\frac{7500}{1501}=\frac{1250}{4503},\qquad
+ \frac SN=\frac{1250}{4503}\frac{861\times65536}{1250}
+ =\frac{18808832}{1501}.
+\]
+用分贝表示为 $10\log_{10}(S/N)\approx40.98\,\mathrm{dB}$。
+\alt （2）也可只展开平方中的一个 $h[n]$。由 $H(z)=\sum_{n\ge0}h[n]z^{-n}$，取 $z=1/0.3$ 和 $1/0.6$，两点均在收敛域内，故
+\[
+\begin{aligned}
+ \sum_{n\ge0}h^2[n]&=-\tfrac{13}3\sum_{n\ge0}h[n](0.3)^n+\tfrac{16}3\sum_{n\ge0}h[n](0.6)^n\\
+ &=-\frac{13}3\frac{1.3}{0.91\times0.82}+\frac{16}3\frac{1.6}{0.82\times0.64}
+ =\frac{2500}{287}.
+\end{aligned}
+\]
+再乘两个噪声源的总方差 $2\times2^{-2B}/12$，即得 $N=(1250/861)2^{-2B}$。
+\refs{\sx{11}{33}{有限字长效应}\quad\sx{11}{54}{有限字长效应}}
+\newpage
+\sol （1）以下只画 $-\pi\le\omega\le\pi$，其余各周期重复。由题图，先抽取再插零。为便于在图上标注，简写 $X(\omega)=X(e^{j\omega})$，其余同理。
+\[
+ X_1(\omega)=\frac13\sum_{r=0}^{2} X\left(\frac{\omega-2\pi r}{3}\right),
+ \qquad Y(\omega)=X_1(3\omega).
+\]
+对 $x_a[n]=\cos(\pi n/4)$，直接代入得 $x_1[n]=\cos(3\pi n/4)$。由余弦的两个复指数分量，原谱在 $\pm\pi/4$ 各有权重 $\pi$ 的冲激。抽取后频率变成 $\pm3\pi/4$。以正频为例，
+\[
+ \frac\pi3\delta\left(\frac\omega3-\frac\pi4\right)
+ =\frac\pi3\cdot3\delta\left(\omega-\frac{3\pi}4\right)
+ =\pi\delta\left(\omega-\frac{3\pi}4\right).
+\]
+插零后解 $3\omega=\pm3\pi/4+2k\pi$。取 $k=0,\pm1$，得 $\omega=\pm\pi/4,\ \pm5\pi/12,\ \pm11\pi/12$。由 $\delta(3\omega-a)=\delta(\omega-a/3)/3$，每根冲激权重为 $\pi/3$。
+\par{\centering
+\begin{tikzpicture}[x=4.75cm,y=1cm,>=stealth,font=\small]
+\foreach \y/\s/\w in {4/X/\pi,2/X_1/\pi,0/Y/{\pi/3}}{
+\draw[->](-1.08,\y)--(1.09,\y)node[right]{$\omega$};
+\draw[->](0,\y)--(0,\y+1.18);
+\node[anchor=west] at (-1.46,\y+.76){$\s(\omega)$};
+\node[anchor=west] at (-1.46,\y+.26){权重 $\w$};
+\foreach \x/\t in {-1/-\pi,0/0,1/\pi}{\draw(\x,\y)--(\x,\y-.05)node[below]{$\t$};}}
+\foreach \s/\a in {-1/-,1/{}}{
+\foreach \y/\x/\t in {4/.25/{\pi/4},2/.75/{3\pi/4},0/.25/{\pi/4},0/.416667/{5\pi/12},0/.916667/{11\pi/12}}{
+\draw[->,thick](\s*\x,\y)--(\s*\x,\y+.86)node[above,xshift={\s*(\x==.25 ? -3 : 3)*1pt}]{$\a\t$};}}
+\end{tikzpicture}\par}
+\refs{\sx{12}{5}{多采样率信号处理}\quad\sx{12}{9}{多采样率信号处理}}
+\newpage
+对 $x_b[n]$，先求 $\sin(\pi n/6)/(\pi n)$ 的频谱。由逆变换
+\[
+ \frac1{2\pi}\int_{-\pi/6}^{\pi/6}e^{j\omega n}\,d\omega
+ =\begin{cases}\sin(\pi n/6)/(\pi n),&n\ne0,\\1/6,&n=0,\end{cases}
+\]
+知其为高度 $1$、底宽 $\pi/3$ 的矩形。时域平方对应两个矩形在频域作周期卷积，再乘 $1/(2\pi)$。相距 $|\omega|$ 时的重叠长度为 $\max(\pi/3-|\omega|,0)$，故
+\[
+ X(\omega)=\begin{cases}
+ \dfrac{\pi/3-|\omega|}{2\pi},&|\omega|\le\pi/3,\\
+ 0,&\pi/3<|\omega|\le\pi .
+ \end{cases}
+\]
+原谱在两端为零，抽三后各支路刚好相接。因此在主周期内
+\[
+ X_1(\omega)=\frac13X(\omega/3)
+ =\frac13\frac{\pi/3-|\omega|/3}{2\pi}
+ =\frac1{18}\left(1-\frac{|\omega|}{\pi}\right).
+\]
+插三后 $Y(\omega)=X_1(3\omega)$。令 $3\omega=2k\pi$ 得峰的位置，令 $3\omega=2k\pi\pm\pi$ 得两端。每个三角形半宽为 $\pi/3$，峰高仍为 $1/18$，普通函数的纵坐标不再除以 $3$。
+\par{\centering
+\begin{tikzpicture}[x=4.8cm,y=1cm,>=stealth,font=\small]
+\foreach \y/\s/\v in {4/X/{1/6},2/X_1/{1/18},0/Y/{1/18}}{
+\draw[->](-1.08,\y)--(1.09,\y)node[right]{$\omega$};
+\draw[->](0,\y)--(0,\y+1.27);
+\node[anchor=west] at (-1.43,\y+.61){$\s(\omega)$};
+\node[above left]at(0,\y+.93){$\v$};
+\foreach \x/\t in {-1/-\pi,0/0,1/\pi}{\draw(\x,\y)--(\x,\y-.05)node[below]{$\t$};}}
+\draw[thick](-1,4)--(-.33333,4)--(0,4.93)--(.33333,4)--(1,4);
+\draw[thick](-1,2)--(0,2.93)--(1,2);
+\draw[thick](-1,0)--(-.66667,.93)--(-.33333,0)--(0,.93)--(.33333,0)--(.66667,.93)--(1,0);
+\foreach \s/\a in {-1/-,1/{}}{
+\foreach \y in {0,4}{\node[below]at(\s*.33333,\y){$\a\pi/3$};}
+\draw[dashed](\s*.66667,.93)--(\s*.66667,0)node[below]{$\a 2\pi/3$};}
+\end{tikzpicture}\par}
+
+三图纵轴分别按所标峰值读数。由三角形面积还可得 $x_b[0]=(\tfrac12\cdot\tfrac{2\pi}3\cdot\tfrac16)/(2\pi)=1/36$，与题设一致。
+\par（2）若原谱在相差 $2\pi/3$ 的两个频率处同时非零，则抽取后三倍频率相差 $2\pi$，落在同一点。故一般条件为
+\[
+ X(\omega)X(\omega-2r\pi/3)=0,\qquad r=1,2,\quad \text{对所有 }\omega
+\]
+（含冲激时按谱线位置判断）。普通低通信号限带在 $|\omega|<\pi/3$ 即可。若恰达 $\pi/3$，应避免两端同时有非零成分，$x_b$ 的两端均为零，故无混叠。
+\refs{\sx{04}{31}{从 DTFT 到 DFT}}
+\newpage
+\alt 由题图，先抽三再插三，仅保留原来下标为 $3$ 的整数倍的样值。于是
+\[
+ y[n]=\begin{cases}x[n],&n=3k,\\0,&n=3k+1,\ 3k+2.\end{cases}
+\]
+当 $n=3k$ 时，$1+e^{j2\pi n/3}+e^{-j2\pi n/3}=3$。另两种情形，该和为 $1+2\cos(2\pi/3)=0$。所以
+\[
+\begin{aligned}
+ y[n]&=\tfrac13(1+e^{j2\pi n/3}+e^{-j2\pi n/3})x[n],\\
+ Y(\omega)&=\tfrac13\left[X(\omega)+X(\omega-2\pi/3)+X(\omega+2\pi/3)\right].
+\end{aligned}
+\]
+因此，可以从输入谱直接画出输出谱。对余弦，把原来的两个频率分别向左、右平移 $2\pi/3$，得
+\[
+ \begin{array}{c|ccc}
+ \text{原频率}&\text{左移 }2\pi/3&\text{不移}&\text{右移 }2\pi/3\\ \hline
+ -\pi/4&-11\pi/12&-\pi/4&5\pi/12\\
+ \pi/4&-5\pi/12&\pi/4&11\pi/12
+ \end{array}
+\]
+每根冲激的权重为 $\pi\times1/3=\pi/3$。中间序列为 $\cos(3\pi n/4)$，其两个冲激仍各重 $\pi$。
+\par 对平方正弦核，平移前的三角形底边为 $[-\pi/3,\pi/3]$。三份谱的底边及峰值分别为
+\[
+ \begin{array}{c|ccc}
+ &\text{左移}&\text{不移}&\text{右移}\\ \hline
+ \text{底边}&[-\pi,-\pi/3]&[-\pi/3,\pi/3]&[\pi/3,\pi]\\
+ \text{峰的位置}&-2\pi/3&0&2\pi/3\\
+ \text{峰值}&1/18&1/18&1/18
+ \end{array}
+\]
+还可直接从时域求中间一级。代入 $3n$，
+\[
+ x_1[n]=\left(\frac{\sin(\pi n/2)}{3\pi n}\right)^2
+ =\frac19\left(\frac{\sin(\pi n/2)}{\pi n}\right)^2.
+\]
+括号内对应宽度 $\pi$ 的矩形，平方后峰值为 $\pi/(2\pi)=1/2$。再乘 $1/9$ 得 $1/18$，两端在 $\pm\pi$。
+\par 三份平移谱若有重叠，抽取时就已把不同频率相加，插零无法将它们分开。低通谱的宽度应小于相邻副本中心间距 $2\pi/3$，即半宽小于 $\pi/3$。两端为零时可取等号。
+\refs{\sx{04}{29}{从 DTFT 到 DFT}\quad\sx{12}{9}{多采样率信号处理}}
+\end{document}

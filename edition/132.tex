@@ -1,0 +1,26 @@
+\textbf{复习}\quad $M$ 倍抽取只保留原下标为 $M$ 的整数倍的样本，再将保留点重新编号。推导其 $z$ 变换时，利用单位根之和
+\[
+ \frac1M\sum_{\ell=0}^{M-1}e^{j2\pi\ell m/M}
+ =\begin{cases}1,&m=Mn,\ n\in\mathbb Z,\\0,&\text{其余}.\end{cases}
+\]
+整除时每项为一，否则等比级数的分子为零、分母非零。故抽取后的谱要合并全部 $M$ 个分支，不能只取一个 $M$ 次方根。
+
+\one 在变换存在的公共区域内，取 $\zeta_\ell=z^{1/M}e^{-j2\pi\ell/M}$。将 $X(\zeta_\ell)$ 展开并对 $\ell$ 平均，以上筛选式给出
+\[
+ X_a(z)=\frac1M\sum_{\ell=0}^{M-1}X(\zeta_\ell)
+ =\sum_n x[Mn]z^{-n}.
+\]
+先抽取再滤波得 $Y_1(z)=H(z)X_a(z)$。若先滤波，抽取器输入为 $X_b(z)=X(z)H(z^M)$，于是
+\[
+ Y_2(z)=\frac1M\sum_{\ell=0}^{M-1}X(\zeta_\ell)H(\zeta_\ell^M)
+ =H(z)\frac1M\sum_{\ell=0}^{M-1}X(\zeta_\ell)=Y_1(z).
+\]
+能提出公共因子，关键在于每个 $\zeta_\ell^M=z$。副本即使重叠也不影响等式。
+
+\two 在时域直接比较，低速域的一拍跨过原速率的 $M$ 拍。第一路输出为
+\[
+ y_1[n]=\sum_k h[k]x[M(n-k)].
+\]
+第二路 $H(z^M)=\sum_k h[k]z^{-Mk}$，先得到 $x_b[m]=\sum_k h[k]x[m-Mk]$。取 $m=Mn$ 即 $y_2[n]=\sum_k h[k]x[Mn-Mk]=y_1[n]$。只要相应卷积有定义，逐项相等就成立，无需输入带限或具有普通 DTFT。
+
+若 $H(z)=z^{-1}$，两路均应输出 $x[Mn-M]$。若直接将 $H(z)$ 原样移到抽取前，所得 $x[Mn-1]$ 在 $M>1$ 时一般不同。第133题正要把不能整除的延迟单独留在高速端。

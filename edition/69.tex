@@ -1,0 +1,27 @@
+\textbf{复习}\quad 实对称 FIR 的抽头以 $\alpha=(N-1)/2$ 为中心。相距中心 $t$ 的两项在 DTFT 中合为
+\[
+ a(e^{-j(\alpha-t)\omega}+e^{-j(\alpha+t)\omega})
+ =2ae^{-j\alpha\omega}\cos(t\omega).
+\]
+偶长时没有单独的中心项，$t$ 取半整数，这就是 II 型。提出公共相位之后的 $H_r$ 是带符号的实函数，模才是幅频响应。所有半整数余弦在 $\omega=\pi$ 都为零，所以该点不能再提供独立的系数条件。
+
+\one 只有两对抽头，令外对 $h[0]=h[3]=a$，内对 $h[1]=h[2]=b$。中心是 $3/2$，故
+\[
+ H_r(e^{j\omega})=2a\cos(3\omega/2)+2b\cos(\omega/2).
+\]
+直流处余弦同为一，先求和。到 $\pi/2$ 时两角分别为 $3\pi/4,\pi/4$，余弦异号，正好求差。于是
+\[
+ a+b=\frac12,\qquad b-a=\frac{1}{2\sqrt2},
+ \qquad a=\frac{2-\sqrt2}{8},\quad b=\frac{2+\sqrt2}{8}.
+\]
+按时间顺序填回即为 $(a,b,b,a)$。
+
+\two 也可利用四点 DFT。已知实幅度时必须先恢复相位。记 $H_k=H(e^{j2\pi k/4})$，利用奈奎斯特零点和实序列的共轭对称，得
+\[
+ H_0=1,\quad H_1=\tfrac12e^{-j3\pi/4},\quad H_2=0,\quad H_3=\overline{H_1}.
+\]
+长度恰为四，逆变换没有时域折叠，合并共轭项得到
+\[
+ h[n]=\frac14\left[1+\cos\left(\frac{\pi n}{2}-\frac{3\pi}{4}\right)\right],\quad 0\le n\le3.
+\]
+前后两点余弦为负，中间两点为正。若只规定 $|H_1|=1/2$，实幅度还可取 $-1/2$，差方程反号，内外两对系数互换也满足条件。

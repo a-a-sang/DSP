@@ -1,0 +1,11 @@
+
+\figstart
+
+\draw[->](-2.1,0)--(2.1,0)node[right]{$\Re$};
+\draw[->](0,-1.58)--(0,1.62)node[above]{$\Im$};
+\draw[dashed,gray](0,0)circle(1.22);
+\foreach \n in {0,...,5}{\draw[a,->,thick](0,0)--({-60*\n}:1.22);
+\node at({-60*\n}:1.65){$\n$};}
+\node[align=left,anchor=west]at(3.2,0){箭头表示 $e^{-jn\pi/3}$，数字表示 $n\bmod 6$。\\[4pt]$0,3$ 反向，权值为 $5-(-5)=10$。\\$1,4$ 反向，权值为 $-3-4=-7$。\\$2,5$ 反向，权值为 $3-(-2)=5$。};
+
+\figend

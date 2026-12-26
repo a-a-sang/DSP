@@ -1,0 +1,16 @@
+
+\figstart
+
+\foreach \y/\fs in {1.55/4.5,0/5}{
+\draw[->](-.8,\y)--(11,\y)node[right]{$f\;(\mathrm{kHz})$};
+\node[left]at(-.85,\y+.35){$f_s=\fs$};
+\draw[thick,a](0,\y)rectangle(4,\y+.48);
+\draw[thick,b,dashed]({4*\fs-16},\y+.05)rectangle({4*\fs-12},\y+.61);
+\foreach \x/\v in {0/3,2/4,4/5,6/6,8/7}{\draw(\x,\y)--++(0,-.08)node[below]{$\v$};}}
+\node at(6.6,2.48){负频带右移 $2f_s$};
+\node at(1,2.48){原正频带};
+\fill[b,opacity=.18](2,1.55)rectangle(4,2.03);
+\node at (9.28,1.91){重叠 $1$ kHz};
+\node at (9.32,.36){仅端点相接};
+
+\figend

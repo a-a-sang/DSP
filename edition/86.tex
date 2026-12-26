@@ -1,0 +1,21 @@
+\textbf{复习}\quad 间接法要把数字边频反推到模拟域，再按模拟指标选原型。$\omega$ 按每样本弧度计，$\Omega$ 按每秒弧度计。给定 $T_d$ 后，冲激响应不变法按相邻样本的相角差换算；双线性变换把整条模拟虚轴压入一个数字频率周期，边频须逐一预畸变。幅度限值不足以由频率推出，本题只换算频率。
+
+\one （1）连续复指数在 $t=nT_d$ 的值为 $e^{j\Omega T_dn}$。所以 $\omega=\Omega T_d$ 模 $2\pi$，对低通原型选靠近零的主分支。由 $1/T_d=1000\,\mathrm{s}^{-1}$ 得
+\[
+ \Omega_p=\frac{\pi/3}{0.001}=\frac{1000\pi}{3}\,\mathrm{rad/s},\qquad
+ \Omega_s=\frac{\pi/2}{0.001}=500\pi\,\mathrm{rad/s}.
+\]
+两者都小于 $\pi/T_d$。其他相差 $2\pi/T_d$ 整数倍的模拟分量也会落到相同数字频率，仍应考虑模拟阻带残余造成的混叠。
+
+\two （2）在标准双线性代换中令 $z=e^{j\omega}$，分子分母同乘 $e^{j\omega/2}$，得
+\[
+ j\Omega=\frac2{T_d}
+ \frac{e^{j\omega/2}-e^{-j\omega/2}}{e^{j\omega/2}+e^{-j\omega/2}}
+ =j\frac2{T_d}\tan\frac{\omega}{2}.
+\]
+故所需模拟边频为
+\[
+ \Omega_p=2000\tan\frac{\pi}{6}=\frac{2000}{\sqrt3}\,\mathrm{rad/s},
+ \qquad \Omega_s=2000\tan\frac{\pi}{4}=2000\,\mathrm{rad/s}.
+\]
+代回 $\omega=2\arctan(\Omega T_d/2)$ 分别得到 $\pi/3,\pi/2$。低频时 $\tan x\approx x$，两法接近；本题边频比由第一法的 $3/2$ 变为第二法的 $\sqrt3$，可见不能给两边乘同一校正系数。若周期减半而数字边频固定，两法的模拟边频均加倍，这正是第84题中重新缩放原型的情形。

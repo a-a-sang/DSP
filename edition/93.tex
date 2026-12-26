@@ -1,0 +1,27 @@
+离散希尔伯特变换按频率符号移相。在主值区间，正频率指数乘 $-j$，负频率指数乘 $j$。这两个乘数互为共轭，因而作用在实信号的一对共轭谱线上仍保持共轭关系。输出幅度保持不变，正频率相位减少 $\pi/2$。此规则用于 $0<\omega_0<\pi$，遇到区间外频率先按 $2\pi$ 周期折回。
+
+\textbf{法一}\quad 本题两项分别为正弦和余弦，决定符号的是指数展开中的差与和。令 $\theta=\omega_0n$，则
+\[
+ \begin{aligned}
+ \sin\theta&=\frac{e^{j\theta}-e^{-j\theta}}{2j}
+ \ \longmapsto\ \frac{-je^{j\theta}-je^{-j\theta}}{2j}=-\cos\theta,\\
+ \cos\theta&=\frac{e^{j\theta}+e^{-j\theta}}2
+ \ \longmapsto\ \frac{-je^{j\theta}+je^{-j\theta}}2=\sin\theta.
+ \end{aligned}
+\]
+两频率均为正且小于 $\pi$。第一项的振幅二随第一对谱线一起变换，故
+\[
+ \widehat x[n]=-2\cos(0.15\pi n)+\sin(0.4\pi n).
+\]
+
+\textbf{法二}\quad 也可以先找只含正频率且实部等于输入的复序列。若复系数为 $a+jb$，则
+\[
+ \Re\{(a+jb)e^{j\theta}\}=a\cos\theta-b\sin\theta.
+\]
+所以第一条正频率所需系数为 $-2j$，第二条为 $1$。实信号的负频谱由正频谱唯一配出，解析化时负频清零、正频加倍，得到
+\[
+ x[n]+j\widehat x[n]=-2je^{j0.15\pi n}+e^{j0.4\pi n}.
+\]
+取虚部可知首项为负余弦，且 $n=0$ 时复值为 $1-2j$。
+
+若将第一项改为 $2\sin(1.85\pi n)$，其主值频率为 $-0.15\pi$，等价于 $-2\sin(0.15\pi n)$，输出首项变为 $+2\cos(0.15\pi n)$。对原输出再作一次变换，两侧增益平方均为 $-1$，故得到 $-x[n]$，这里用到了输入没有直流和半采样率分量。

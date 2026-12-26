@@ -1,0 +1,24 @@
+在一个主周期内取高度为一、截止角频率为 $\omega_c$ 的矩形谱，其中 $0<\omega_c<\pi$。由逆 DTFT，
+\[
+ g[n]=\frac1{2\pi}\int_{-\omega_c}^{\omega_c}e^{j\omega n}\,d\omega
+ =\begin{cases}\dfrac{\sin(\omega_c n)}{\pi n},&n\ne0,\\
+ \omega_c/\pi,&n=0.\end{cases}
+\]
+因此核前的系数给出谱高，正弦内的系数决定带宽。时移 $n_0$ 点使频谱乘 $e^{-j\omega n_0}$，这来自正变换中令 $m=n-n_0$。以下按课件通常的频率响应存在、可用卷积定理的条件求解，矩形端点取值不影响带内计算。
+
+\one 已知一对输入输出，先找哪些频率能用 $Y=HX$ 相除。输入带内 $X=4$，输出带内 $Y=10e^{-j20\omega}$，故
+\[
+ H(e^{j\omega})=
+ \begin{cases}
+ \dfrac52e^{-j20\omega},&|\omega|<0.25\pi,\\
+ 0,&0.25\pi<|\omega|<0.3\pi .
+ \end{cases}
+\]
+在 $0.3\pi<|\omega|\le\pi$ 两谱同为零，无法确定增益。目标余弦的两个复指数频率都落在第一段，卷积时提出 $e^{\pm j0.1\pi n}$，剩下的和就是 $H(e^{\pm j0.1\pi})=\frac52e^{\mp j2\pi}$。两项各占一半，故
+\[
+ y_0[n]=\frac52\cos(0.1\pi(n-20))=\frac52\cos(0.1\pi n).
+\]
+
+\two 也可把原输入看成连续多个单频的叠加。由上面的积分式，正负频率配对后，输入为 $\frac4\pi\int_0^{0.3\pi}\cos(\omega n)\,d\omega$，输出为 $\frac{10}\pi\int_0^{0.25\pi}\cos(\omega(n-20))\,d\omega$。LTI 系统不混合不同频率，在响应连续的带内逐频比较，余弦放大 $10/4$ 倍并延迟一周期，得到同一结果。
+
+若换成 $0.27\pi$，输入曾激励该频率而输出没有，故新输出恒为零。换成 $0.4\pi$ 则原数据不足。

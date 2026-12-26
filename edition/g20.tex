@@ -1,0 +1,10 @@
+
+\figstart
+
+\foreach \i/\v in {0/0,1/1,2/0,3/1,4/1,5/1,6/1}{
+\node[draw,minimum size=.68cm]at(\i,1){$\v$};
+\ifnum\i=0\node[draw,fill=b!15,minimum size=.68cm]at(\i,0){$1$};\else\node[draw,minimum size=.68cm]at(\i,0){$\v$};\fi}
+\node[left]at(-.55,1){$47$};\node[left]at(-.55,0){$111$};
+\node[right]at(6.63,.5){低六位相同};
+
+\figend

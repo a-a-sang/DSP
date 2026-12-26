@@ -1,0 +1,24 @@
+DIF 的偶频已经能用一次半长 DFT 表示。奇频若继续分成 $4r+1$ 和 $4r+3$，就可把差序列再折半。令 $d[n]=x[n]-x[n+N/2]$，则
+\par \eq{X[4r+s]=\sum_{n=0}^{N/4-1}\big(d[n]+W_N^{sN/4}d[n+N/4]\big)W_N^{sn}W_{N/4}^{rn},\quad s=1,3.}
+\par 因为 $W_N^{N/4}=-j$，$W_N^{3N/4}=j$，内层只需换实虚部并加减。于是出现一个半长、两个四分之一长变换，构成分裂基递归。
+\par \one 分裂基DIF先分出偶频，再将奇频分成模4余1和余3两路。相隔四分之一周期的样本在这两路分别多乘$-j$与$j$。\par （1）记$M=N/2,Q=N/4,W_N=e^{-j2\pi/N}$。在$X[k]=\sum_{n=0}^{N-1}x[n]W_N^{nk}$中合并$n,n+M$，后者多乘$(-1)^k$。令$s_n=x[n]+x[n+M],d_n=x[n]-x[n+M]$，$0\le n<M$。
+\par \eq{X[2r]=\sum_{n=0}^{M-1}s_nW_M^{nr},\quad 0\le r<M.}
+\par 奇频用$d_n$，将$n+Q$项并到$n$项，因$W_N^{Q(4r+1)}=-j,\ W_N^{Q(4r+3)}=j$，对$0\le r<Q$得
+\par \eq{X[4r+1]=\sum_{n=0}^{Q-1}(d_n-jd_{n+Q})W_N^nW_Q^{nr},\quad X[4r+3]=\sum_{n=0}^{Q-1}(d_n+jd_{n+Q})W_N^{3n}W_Q^{nr}.}
+\par （2）八点时定义$B(a,b)=(a+b,a-b)$，下图各对按顺序接入$B$，记$X_k=X[k]$。
+\par \eq{(x[n],x[n+4])\xrightarrow{B}(s_n,d_n),\quad n=0,1,2,3.}
+\par \eq{B(s_0,s_2)=(a,b),\quad B(s_1,s_3)=(c,d),\quad B(a,c)=(X_0,X_4),\quad B(b,-jd)=(X_2,X_6).}
+\par \eq{B(d_0-jd_2,W_8(d_1-jd_3))=(X_1,X_5),\quad B(d_0+jd_2,W_8^3(d_1+jd_3))=(X_3,X_7).}
+\par （3）和差及乘$\pm j$不计，只有$W_8,W_8^3$各一次，共2次复乘。
+\two （1）设$Q=N/4,\ W_N=e^{-j2\pi/N}$。将DFT按$n$除以$Q$的余数改写。
+\par \eq{X[k]=\sum_{n=0}^{Q-1}W_N^{nk}\sum_{t=0}^3x[n+tQ](-j)^{tk}.}
+\par 依次记四个输入为$a,b,c,d$。取$k=2r$，内和为$(a+c)+(-1)^r(b+d)$，恰是半长DFT前后两项合并。令$s_n=a+c,s_{n+Q}=b+d$，得$X[2r]=\mathrm{DFT}_{2Q}(s)[r]$，$0\le r<2Q$。
+\par 取$k=4r+1,4r+3$，四个权分别为$(1,-j,-1,j)$及$(1,j,-1,-j)$。拆出$W_Q^{nr}$，故对$0\le n<Q$置
+\par \eq{u_n=(a-c-j(b-d))W_N^n,\qquad v_n=(a-c+j(b-d))W_N^{3n}.}
+\par 其$Q$点DFT分别给$X[4r+1],X[4r+3]$，$0\le r<Q$。
+\par （2）八点时按上式画两组四输入连线，$x_i=x[i],X_i=X[i]$。
+\par \eq{(x_0,x_2,x_4,x_6)\to(s_0,s_2,u_0,v_0),\quad(x_1,x_3,x_5,x_7)\to(s_1,s_3,u_1,v_1).}
+\par \eq{p=s_0+s_2,\ q=s_1+s_3,\ h=s_0-s_2,\ l=-j(s_1-s_3).}
+\par \eq{(X_0,X_4,X_2,X_6)=(p+q,p-q,h+l,h-l),}
+\par \eq{(X_1,X_5,X_3,X_7)=(u_0+u_1,u_0-u_1,v_0+v_1,v_0-v_1).}
+\par （3）第一组旋转均为1，第二组$u_1,v_1$各需一次非平凡旋转，其余只作加减或乘$-j$，共2次。

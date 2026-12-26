@@ -1,0 +1,12 @@
+
+\figstart
+
+\foreach \y/\u/\v/\t in {0/0/31/{0\le n\le31},1/0/7/{c[n+32]},1/29/31/{c[n-32]}}{
+\draw[thick,a](.35*\u,\y)rectangle(.35*\v+.35,\y+.46);
+\node[above]at(.175*\u+.175*\v+.175,\y+.46){$\t$};}
+\fill[b,opacity=.22](0,0)rectangle(2.8,.46);
+\fill[b,opacity=.22](10.15,0)rectangle(11.2,.46);
+\foreach \x/\n in {0/0,2.8/8,9.8/28,10.85/31}{\node[below]at(\x+.175,0){$\n$};}
+\node at(6.47,.22){不受折叠影响};
+
+\figend

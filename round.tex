@@ -1,0 +1,438 @@
+\documentclass[10pt]{article}
+\usepackage[paperwidth=510bp,paperheight=1300bp,margin=10bp]{geometry}
+\usepackage{fontspec,amsmath,amssymb,tikz,graphicx}
+\setmainfont{Noto Serif CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{3pt}
+\begin{document}
+\fontsize{10.5}{16.5}\selectfont
+\abovedisplayskip=5pt \belowdisplayskip=5pt \abovedisplayshortskip=4pt \belowdisplayshortskip=4pt
+\newcommand{\one}{\par\smallskip\textbf{法一}\quad}
+\newcommand{\two}{\par\smallskip\textbf{法二}\quad}
+\newcommand{\three}{\par\smallskip\textbf{法三}\quad}
+\newcommand{\citep}[1]{\hfill{\fontsize{8.5}{11}\selectfont\color{black!68}（#1）}\par}
+\newcommand{\figstart}{\par\begingroup\centering\begin{tikzpicture}[>=stealth,font=\small]}
+\newcommand{\figend}{\end{tikzpicture}\par\endgroup}
+\definecolor{a}{HTML}{175683}
+\definecolor{b}{HTML}{A54118}
+记 $W_{2N}=e^{-j2\pi/(2N)}$。按时间抽取时，偶、奇两路分别作 $N$ 点 DFT，再将奇路乘 $W_{2N}^k$ 作和差。相隔 $N$ 的两个频点共用这两路结果，因为 $W_{2N}^{k+N}=-W_{2N}^k$。\citep{课件 05，第 22–23 页}
+\one 题给了完整的 $Y[k]$，而两列样值只交换了奇偶位置。于是可以把最后一级蝶形倒过来算，恢复两路频谱后交换输入，再正向合成。记 $X_1,X_2$ 为两列的 $N$ 点 DFT。以下 $0\le k<N$。
+\[
+\begin{aligned}
+Y[k]&=\sum_{r=0}^{N-1}(x_1[r]W_{2N}^{2rk}+x_2[r]W_{2N}^{(2r+1)k})
+=X_1[k]+W_{2N}^kX_2[k],\\
+Y[k+N]&=X_1[k]-W_{2N}^kX_2[k].
+\end{aligned}
+\]
+相加消去奇路，相减消去偶路。后一式还须除去原来的旋转因子，故
+\[
+ X_1[k]=\frac{Y[k]+Y[k+N]}2,\qquad X_2[k]=W_{2N}^{-k}\frac{Y[k]-Y[k+N]}2.
+\]
+交换后，$x_2$ 在偶位置，$x_1$ 在奇位置。代回得
+\[
+\begin{aligned}
+ Z[k]&=\tfrac12 W_{2N}^{-k}(Y[k]-Y[k+N])+\tfrac12 W_{2N}^k(Y[k]+Y[k+N]),\\
+ Z[k+N]&=\tfrac12 W_{2N}^{-k}(Y[k]-Y[k+N])-\tfrac12 W_{2N}^k(Y[k]+Y[k+N]).
+\end{aligned}
+\]
+\figstart
+\foreach \y/\u/\v/\w in {1/{Y[k]}/{(Y[k]+Y[k+N])/2}/{W_{2N}^kX_1[k]},0/{Y[k+N]}/{(Y[k]-Y[k+N])/2}/{X_2[k]}}{
+\node[left]at(0,\y){$\u$};\draw[->](0,\y)--(1,\y);\node at (3,\y){$\v$};\draw[->](5,\y)--(6.6,\y);\node at(7.65,\y){$\w$};}
+\draw[->](0,1)--(1,0);\draw[->](0,0)--(1,1);
+\node[above]at(5.8,1){$\times W_{2N}^k$};\node[below]at(5.8,0){$\times W_{2N}^{-k}$};
+\draw[->,a](8.7,0)--(10.4,1)node[right]{$Z[k]$};\draw[->,a](8.7,1)--(10.4,0)node[right]{$Z[k+N]$};
+\draw[->](8.7,0)--(10.4,0);\draw[->](8.7,1)--(10.4,1);
+\node[above] at (10.4,1){和};\node[below] at (10.4,0){下减上};
+\figend
+\two
+从样值的去向看，每一对相邻点互换。偶位置的新值取右邻，奇位置的新值取左邻。按 $2N$ 循环编号，
+\[
+ z[n]=\tfrac12[1+(-1)^n]y[n+1]+\tfrac12[1-(-1)^n]y[n-1].
+\]
+左移一位乘 $W_{2N}^{-k}$，右移一位乘 $W_{2N}^k$。再乘 $(-1)^n$ 会将频谱移过 $N$ 格，而 $W_{2N}^{\pm(k+N)}=-W_{2N}^{\pm k}$。因此
+\[
+ Z[k]=\tfrac12(W_{2N}^{-k}+W_{2N}^{k})Y[k]
+ +\tfrac12(W_{2N}^{k}-W_{2N}^{-k})Y[((k+N))_{2N}].
+\]
+展开即为法一。两种写法都只在相隔 $N$ 的频点间运算，处理 $N$ 对即可，计算量为 $O(N)$。若误当成整体循环移位，就会漏掉第二项。
+
+若把题目改成只交换前后两个长度 $N$ 的整段，情形便不同。此时所有样值都循环移位 $N$ 点，直接得 $Z[k]=W_{2N}^{kN}Y[k]=(-1)^kY[k]$。判断这两种“交换”时，只要追踪相邻两个样值。原题中一个向右、一个向左；整段交换时两者都移动同样的距离。
+\newpage
+长为 $N$ 的记录在 $\omega_k=2\pi k/N$ 处取频谱样值。正变换的指数为负，逆变换的指数为正且系数为 $1/N$。相差 $2\pi$ 整数倍的数字频率对应同一序列。\citep{课件 04，第 52、54–55 页}
+\one （1）题目要求其他频点严格为零。把每个系数看成 $N$ 个等长向量的和，只有整周旋转才可能完全抵消。代入得
+\[
+ X[k]=e^{j\varphi_0}\sum_{n=0}^{N-1}e^{j2\pi n(T-k/N)}
+ =\begin{cases}
+ Ne^{j\varphi_0},&T-k/N\in\mathbb Z,\\[2pt]
+ e^{j\varphi_0}\dfrac{1-e^{j2\pi NT}}{1-e^{j2\pi(T-k/N)}},&T-k/N\notin\mathbb Z .
+ \end{cases}
+\]
+第二行的分子中 $e^{-j2\pi k}=1$。因此所有频点共用同一个分子，可以据此判断能否同时出现零值。
+
+（2）若 $NT$ 为整数，将它写为 $NT=qN+k_0$，$0\le k_0<N$。只有 $k=k_0$ 时公比等于 $1$，应直接把 $N$ 项相加。其余 $k$ 的分子为零，分母非零。故
+\[
+ k_0=((NT))_N,\qquad X[k_0]=Ne^{j\varphi_0},\qquad X[k]=0\quad(k\ne k_0).
+\]
+反之，若 $NT$ 不是整数，第一行不可能发生，第二行的分子也不为零，故 $N$ 个系数全非零。对 $N\ge2$，所求充要条件即 $NT\in\mathbb Z$。
+\figstart
+\foreach \s/\k/\t in {0/2/{k=2},5/1/{k=1},10/0/{k=0}}{
+\begin{scope}[shift={(\s,0)}]
+\draw[gray!55](0,0)circle(.77);
+\foreach \n in {0,...,7}{\draw[->,a,thick](0,0)--({45*(2-\k)*\n}:.76);}
+\node at (0,-1.13){$\t$};
+\end{scope}}
+\node[right]at(.84,0){$8$ 项同向};\node[right]at(5.8,0){相隔 $\pi/4$};\node[right]at(10.8,0){相隔 $\pi/2$};
+\figend
+图取 $N=8,T=1/4,\varphi_0=0$。在 $k=2$ 处向量重合，$k=1$ 时转一周，$k=0$ 时转两周，后两者的和都为零。
+\two 也可以从“只剩一个频点”反推样值。若非零值在 $k_0$，逆变换只剩
+\[
+ x[n]=\frac{X[k_0]}N e^{j2\pi k_0n/N}.
+\]
+取 $n=0$ 得 $X[k_0]=Ne^{j\varphi_0}$。再取相邻两项之比消掉初相，
+\[
+ \frac{x[1]}{x[0]}=e^{j2\pi T}=e^{j2\pi k_0/N}
+ \quad\Longleftrightarrow\quad NT=k_0+qN,\quad q\in\mathbb Z .
+\]
+反过来，满足此式时原序列正好等于上面单个系数的逆变换，充分性也成立。若 $N=1$，只有 $X[0]=e^{j\varphi_0}$，任意 $T>0$ 均可。
+
+若改成实余弦 $x[n]=\cos(2\pi nT+\varphi_0)$，即使 $NT$ 是整数，一般也有 $k_0$ 和 $N-k_0$ 两条谱线，系数分别为 $(N/2)e^{j\varphi_0}$ 与 $(N/2)e^{-j\varphi_0}$。只有两点重合，即 $k_0=0$ 或偶数长度时 $k_0=N/2$，才合为 $N\cos\varphi_0$。若该值也为零，就没有非零系数。这解释了为什么原题中特别写明“复单频”。
+\newpage
+频谱乘 $W_N^{kn_0}$ 对应时域循环右移 $n_0$ 点，$W_N=e^{-j2\pi/N}$。本题 $(-1)^k=e^{-j\pi k}=W_8^{4k}$，故按奇偶交替变号恰好对应循环移位四点。\citep{课件 04，第 52、70 页}
+\one 两问中第二问的系数只取 $+1,-1$，可以先求它。第一问只保留奇频，用原谱减去第二问的谱便能消掉偶频。
+\[
+ Z[k]=(-1)^kX[k],\qquad Y[k]=\frac{1-(-1)^k}{2}X[k]=\frac{X[k]-Z[k]}2 .
+\]
+由循环移位性质，
+\[
+ z[n]=x[((n-4))_8],\qquad y[n]=\frac{x[n]-x[((n-4))_8]}2 .
+\]
+沿每列计算，前四列把后半段移过来，后四列把前半段移过去。
+\[
+\renewcommand{\arraystretch}{1.27}
+\begin{array}{c|rrrr|rrrr}
+ n&0&1&2&3&4&5&6&7\\\hline
+ x[n]&1&2&3&4&5&6&7&8\\
+ z[n]&5&6&7&8&1&2&3&4\\
+ x[n]-z[n]&-4&-4&-4&-4&4&4&4&4\\
+ y[n]&-2&-2&-2&-2&2&2&2&2
+\end{array}
+\]
+\figstart
+\foreach \y/\t in {2.4/x,1.2/z,0/y}{
+\draw[->](-.5,\y)--(8.15,\y)node[right]{$n$};\node[left]at(-.65,\y){$\t[n]$};}
+\foreach \n in {0,...,7}{
+\draw[a,thick](\n,2.4)--++(0,{.11*(\n+1)})node[circle,fill,inner sep=1.35pt]{};
+\draw[b,thick](\n,1.2)--++(0,{.11*(mod(\n+4,8)+1)})node[circle,fill,inner sep=1.35pt]{};
+\draw[thick](\n,0)--++(0,{(\n<4 ? -.44 : .44)})node[circle,fill,inner sep=1.35pt]{};
+\node at (\n,-.77){$\n$};}
+\node[left]at(-.2,-.44){$-2$};\node[right]at(7.3,.44){$2$};
+\figend
+\two 从 IDFT 看，频点 $k$ 在 $n+4$ 处比在 $n$ 处多一个因子 $e^{j2\pi k4/8}=(-1)^k$。于是偶频部分在两处相同，奇频部分在两处相反。把两式相减，
+\[
+ x[n]-x[((n+4))_8]=\frac18\sum_{k=0}^7 X[k](1-(-1)^k)e^{j2\pi kn/8}
+ =\frac28\sum_{k\ {\rm odd}}X[k]e^{j2\pi kn/8}=2y[n].
+\]
+前四点的差都是 $-4$，后四点为 $4$，故（1）$y=\{-2,-2,-2,-2,2,2,2,2\}$。再由 $Z=X-2Y$ 得（2）$z=x-2y=\{5,6,7,8,1,2,3,4\}$。只保留奇频的序列必满足 $y[n+4]=-y[n]$，这一点也可用来判断下题组中的反半周期序列。
+\newpage
+两列作 $8$ 点循环卷积，时域按模 $8$ 取下标，频域对应 $8$ 点 DFT 逐点相乘。实序列满足 $Y[8-k]=Y^*[k]$（$1\le k<8$）。\citep{课件 04，第 52、76–77 页}
+\one 先在时域观察 $y$。在末尾补一个零后，仅 $0,2,4,6$ 四个位置有值。因此不必逐点列出八行乘加，把四个移位的余弦合起来即可。记卷积结果为 $c[n]$。因 $x[n]$ 在给定区间正好取满一周，下式中各下标均按模 $8$ 理解。
+\[
+ c[n]=x[n]+2x[n-2]-3x[n-4]+2x[n-6].
+\]
+余弦每移两点相位减少 $\pi/2$。将相隔四点的项放在一起，$x[n-4]=-x[n]$，$x[n-6]=-x[n-2]$。因此
+\[
+ c[n]=x[n]+3x[n]+2(x[n-2]-x[n-2])
+ =4\cos\left(\frac{\pi n}4+\frac\pi6\right),\qquad 0\le n<8 .
+\]
+\two 从频域看，$\pi/4=2\pi/8$ 正好是第一个频率格。余弦只有两条谱线，所以只需求 $Y[1]$ 和 $Y[7]$。展开余弦，
+\[
+ x[n]=\tfrac12e^{j\pi/6}e^{j2\pi n/8}+\tfrac12e^{-j\pi/6}e^{-j2\pi n/8}.
+\]
+由整周期指数和，$X[1]=4e^{j\pi/6}$，$X[7]=4e^{-j\pi/6}$，其余为零。再代入
+\[
+ Y[1]=1+2W_8^2-3W_8^4+2W_8^6=1-2j+3+2j=4,\quad Y[7]=Y^*[1]=4.
+\]
+\figstart
+\foreach \s/\t/\v in {0/X/4,7/C/16}{
+\begin{scope}[shift={(\s,0)},x=.6cm]
+\draw[->](-.5,0)--(8.3,0)node[right]{$k$};
+\node[left] at (-.45,.68){$|\t[k]|$};
+\foreach \k in {0,...,7}{\fill (\k,0)circle(1pt);\node[below]at(\k,0){$\k$};}
+\foreach \k in {1,7}{\draw[a,thick](\k,0)--(\k,1)node[circle,fill,inner sep=1.4pt]{}node[above]{$\v$};}
+\end{scope}}
+\node at(5.62,.72){$\xrightarrow{\times 4}$};
+\figend
+故 $C[1]=16e^{j\pi/6}$，$C[7]=16e^{-j\pi/6}$。由 $e^{j2\pi 7n/8}=e^{-j\pi n/4}$，
+\[
+ c[n]=\frac{16}{8}\left(e^{j(\pi n/4+\pi/6)}+e^{-j(\pi n/4+\pi/6)}\right)
+ =4\cos(\pi n/4+\pi/6).
+\]
+写成八个样值即
+\[
+ \{2\sqrt3,\sqrt6-\sqrt2,-2,-\sqrt6-\sqrt2,-2\sqrt3,\sqrt2-\sqrt6,2,\sqrt6+\sqrt2\}.
+\]
+两条谱线都乘了同一个正实数，故幅度变为四倍，初相保持不变。
+
+若将 $y[2]$ 从 $2$ 改为 $3$，不必从头计算。多出的一个单位冲激在 $n=2$，卷积中只多出一份 $x[n-2]$。令 $\theta=\pi n/4+\pi/6$，新结果为
+\[
+ 4\cos\theta+\cos(\theta-\pi/2)=4\cos\theta+\sin\theta
+ =\sqrt{17}\cos\big(\theta-\arctan(1/4)\big).
+\]
+从频域也能看出这个变化，$Y[1]$ 从 $4$ 变为 $4+W_8^2=4-j$，其模为 $\sqrt{17}$，相角为 $-\arctan(1/4)$。原题中相位不变依赖于两个移位项恰好抵消。
+\newpage
+基 2 按频率抽取（DIF）首先将 $x[n]$ 和 $x[n+N/2]$ 配对。和送入上支路，差乘 $W_N^n$ 后送入下支路，两路分别产生偶频、奇频。输入自然排列时，末端位置与频率下标互为倒位序。\citep{课件 05，第 25–26、34 页}
+\one （1）题目给的是输入样值的原序号。第一级尚未分组，蝶形跨度为 $128/2=64$，故与 $4$ 配对的是 $4+64=68$。两个分支的值分别是
+\[
+ x[4]+x[68],\qquad (x[4]-x[68])W_{128}^4 .
+\]
+（2）问的是末级最上方蝶形的两个输出。先按图上的位置自上向下编号，得到 $0,1$。因为 $128=2^7$，每个位置都要补足七位再倒排。
+\[
+\begin{array}{c|c|c|c}
+ \text{端子位置}&\text{七位二进制}&\text{倒排后}&\text{对应频点}\\\hline
+ 0&0000000&0000000&X[0]\\
+ 1&0000001&1000000&X[64]
+\end{array}
+\]
+\figstart
+\foreach \s/\u/\v/\w/\t in {0/{x[4]}/{x[68]}/{\text{和}}/{\text{差}\times W_{128}^4},7.5/{0}/{1}/{X[0]}/{X[64]}}{
+\begin{scope}[shift={(\s,0)}]
+\draw[->](0,1)node[left]{$\u$}--(3,1)node[right]{$\w$};
+\draw[->](0,0)node[left]{$\v$}--(3,0)node[right]{$\t$};
+\draw[a](.5,0)--(2.5,1)(.5,1)--(2.5,0);
+\end{scope}}
+\node at (1.5,1.52){第一级的输入配对};\node at (9,1.52){末级的端子位置与频点};
+\figend
+\two 不记倒位表也能从分组的意义推出答案。（1）若希望两项对所有偶频同相、对所有奇频反相，下标差 $d$ 须满足 $W_{128}^{kd}=(-1)^k$。取 $k=1$ 得 $e^{-j2\pi d/128}=-1$，最小正间隔为 $64$，因此另一个输入为 $68$。
+\par（2）每走一次上支路，就在当前子变换里选一次偶序号。沿最上方连续走六次，所剩的原频率下标依次为
+\[
+\begin{gathered} \{0,\ldots,127\}\to\{0,2,\ldots,126\}\to\{0,4,\ldots,124\}\\
+ \to\{0,8,\ldots,120\}\to\{0,16,\ldots,112\}\to\{0,32,64,96\}\to\{0,64\}.\end{gathered}
+\]
+最后一次二点蝶形把这两项分开，上端为 $X[0]$，下端为 $X[64]$。第一级分的是原频率下标的最低位，末级才分最高位，这正是输出呈倒位序的原因。
+
+若把“最上方第一个蝶形”改成“第二个蝶形”，位置是 $2,3$，并非频点 $2,3$。各自倒排七位，
+\[
+ 0000010\longrightarrow0100000=32,\qquad
+ 0000011\longrightarrow1100000=96 .
+\]
+这两个频率相差 $64$。更一般地，第 $p$ 对端子（从 $p=0$ 起）的位置为 $2p,2p+1$，只有最低位不同。倒排后只有最高位不同，因而同一个末级蝶形的两频点总相差 $64$。
+\newpage
+将 $N$ 点 DFT 的前、后半段配对，$W_N^{kN/2}=(-1)^k$。因此偶频取两段的和，奇频取两段的差，再乘 $W_N^n$。以下 $W_N=e^{-j2\pi/N}$。\citep{课件 05，第 25–26 页}
+\one （1）题中恰好给出了相隔 $N/2$ 的两项之间的关系。先按这个间隔拆和，比逐个计算 $X[k]$ 更直接。
+\[
+\begin{aligned}
+ X[k]&=\sum_{n=0}^{N/2-1}\big(x[n]+(-1)^kx[n+N/2]\big)W_N^{nk}\\
+ &=(1-(-1)^k)\sum_{n=0}^{N/2-1}x[n]W_N^{nk}.
+\end{aligned}
+\]
+当 $k=2r$，括号为 $0$，故 $X[2r]=0$，包括直流项。
+\par（2）当 $k=2r+1$，括号为 $2$。要让题给处理器直接计算，只须把指数拆成与 $r$ 无关的一项和 $N/2$ 点 DFT 的核，
+\[
+ X[2r+1]=\sum_{n=0}^{N/2-1}\underbrace{2x[n]W_N^n}_{y[n]}W_{N/2}^{nr}=Y[r].
+\]
+故 A 只取前半段，$y[n]=2x[n]W_N^n$；B 输出 $X[2r]=0,\ X[2r+1]=Y[r]$。其中 $0\le n,r<N/2$。
+\figstart
+\node at(0,0){$x[n]$};\node[draw] (a1) at (2.5,0){取前半段，乘 $2W_N^n$};
+\node[draw](d)at(6.2,0){$N/2$ 点 DFT};\node[draw](o)at(9.28,0){偶位补零};
+\draw[->](.46,0)--(a1);\draw[->](a1)--(d);\draw[->](d)--(o);\draw[->](o)--(11,0)node[right]{$X[k]$};
+\figend
+\two 也可以先把要算的奇频移到偶频。令 $v[n]=x[n]W_N^n$。由定义 $V[k]=X[((k+1))_N]$，而
+\[
+ v[n+N/2]=(-x[n])(-W_N^n)=v[n].
+\]
+现在两段完全相同，所以 $V[k]=(1+(-1)^k)\sum_{n=0}^{N/2-1}v[n]W_N^{nk}$。奇数 $k$ 时为零，对应原序列的偶频；偶数 $k=2r$ 时两段相加，得到
+\[
+ X[2r+1]=V[2r]=2\sum_{n=0}^{N/2-1}v[n]W_{N/2}^{nr}.
+\]
+故也可令 A 输出 $y[n]=x[n]W_N^n$，B 输出 $X[2r]=0,\ X[2r+1]=2Y[r]$。这里把倍数 $2$ 留到输出端，前后只应乘一次。下一题没有反半周期条件，就必须保留后半段参与求差。
+\newpage
+$W_N^{2nr}=W_{N/2}^{nr}$，$W_N^{(2r+1)N/2}=-1$。前一式把变换长度减半，后一式决定相隔半长的两项要相减。两式都不要求输入有对称性。\citep{课件 05，第 25–26 页}
+\one 所求的下标全为 $2r+1$。先把这个下标写进定义，观察后半段多出的相位，
+\[
+\begin{aligned}
+ X[2r+1]&=\sum_{n=0}^{N/2-1}x[n]W_N^{(2r+1)n}
+ +\sum_{n=0}^{N/2-1}x[n+N/2]W_N^{(2r+1)n}W_N^{(2r+1)N/2}\\
+ &=\sum_{n=0}^{N/2-1}(x[n]-x[n+N/2])W_N^nW_{N/2}^{rn}.
+\end{aligned}
+\]
+因此可以只用一次 $N/2$ 点 DFT。按 $n=0,1,\ldots,N/2-1$ 依次输入
+\[
+ y[n]=(x[n]-x[n+N/2])W_N^n.
+\]
+输出 $Y[r]=X[2r+1]$，$0\le r<N/2$。例如第一个输出是 $X[1]$，最后一个是 $X[N-1]$。前处理另需 $N/2$ 次复减和至多 $N/2$ 次复乘，不必产生偶频系数。
+\two 若先观察“只保留奇频”，可利用第 3-7 题的结论。原序列循环右移半长后，频谱乘 $(-1)^k$。用原序列减去移位序列再除以 $2$，就能只留下奇频，
+\[
+ v[n]=\tfrac12\{x[n]-x[((n-N/2))_N]\},\qquad V[k]=\tfrac12(1-(-1)^k)X[k].
+\]
+于是 $V[2r]=0,\ V[2r+1]=X[2r+1]$。更重要的是，无论 $x$ 怎样取值，$v$ 必满足 $v[n+N/2]=-v[n]$。这就回到了上一题。送入短 DFT 的序列为
+\[
+ 2v[n]W_N^n=2\cdot\frac{x[n]-x[n+N/2]}2W_N^n
+ =(x[n]-x[n+N/2])W_N^n.
+\]
+\figstart
+\foreach \i in {0,...,7}{
+\draw[gray!45](\i,0)--(\i,1.05);
+\node at(\i,1.35){$\i$};
+\ifodd\i\fill[a](\i,.85)circle(2pt);\draw[a,->](\i,.75)--({(\i-1)/2+2},-.54);
+\else\draw[gray](\i-.08,.02)--(\i+.08,.18)(\i-.08,.18)--(\i+.08,.02);\fi}
+\foreach \i in {0,...,3}{\node at(\i+2,-.83){$\i$};}
+\node[left]at(-.4,1.35){原序号 $k$};\node[left]at(1.45,-.83){短变换序号 $r$};
+\figend
+图以 $N=8$ 为例。若两半相同，差为零，全部奇频消失。若两半互为相反数，差才等于前半段的两倍。因此一般情形不能直接用 $2x[n]$。
+
+若改为只求偶频，$W_N^{2rN/2}=1$，而 $W_N^{2rn}=W_{N/2}^{rn}$，所以
+\[
+ X[2r]=\sum_{n=0}^{N/2-1}(x[n]+x[n+N/2])W_{N/2}^{rn}.
+\]
+这一路直接求和即可，无须旋转。两路都要求时，恰好构成第 4-4 题的第一级 DIF 蝶形。因而这三题可以从同一个蝶形读出，区别在于哪一路需要保留、哪一路由题设保证为零。
+\newpage
+$M$ 点 IDFT 的合成因子为 $W_M^{-rn}$，归一化系数为 $1/M$。对整数 $d$，$\frac1M\sum_{r=0}^{M-1}W_M^{rd}$ 在 $d$ 为 $M$ 的倍数时为 $1$，其余为 $0$。\citep{课件 04，第 52、55 页及课件 05，第 25–26 页}
+\one （1）题目给的是短 IDFT，直接从逆变换出发，能看清每个输出选中了原序列的哪几个样值。令 $M=N/2$，代入 $X_1[r]=X[2r+1]$，
+\[
+\begin{aligned}
+ x_1[n]&=\frac1M\sum_{r=0}^{M-1}X[2r+1]W_M^{-rn}\\
+ &=\frac1M\sum_{r=0}^{M-1}\sum_{l=0}^{N-1}x[l]W_N^{l}W_M^{rl}W_M^{-rn}\\
+ &=\sum_{l=0}^{N-1}x[l]W_N^l\left(\frac1M\sum_{r=0}^{M-1}W_M^{r(l-n)}\right).
+\end{aligned}
+\]
+由于 $0\le n<M$，而 $0\le l<2M$，使 $l-n$ 为 $M$ 的倍数的只有 $l=n,n+M$。注意 $W_N^{n+M}=-W_N^n$，所以
+\[
+ x_1[n]=x[n]W_N^n+x[n+M]W_N^{n+M}
+ =(x[n]-x[n+M])W_N^n,\quad 0\le n<M .
+\]
+（2）上式就是短 FFT 的输入。$N=8$ 时，先作四对差，再旋转。图中每个减法框均取上项减下项，右侧按自然序读出。
+\figstart
+\node[draw,minimum width=2.1cm,minimum height=3.65cm]at(6.1,-1.65){$4$ 点 FFT};
+\foreach \i/\j/\k/\w in {0/4/1/1,1/5/3/{W_8},2/6/5/{-j},3/7/7/{W_8^3}}{
+\begin{scope}[shift={(0,-1.1*\i)}]
+\draw[->](0,.22)node[left]{$x[\i]$}--(1,0);\draw[->](0,-.22)node[left]{$x[\j]$}--(1,0);
+\node[draw,fill=white]at(1.19,0){$-$};
+\draw[->](1.52,0)--(2.28,0);
+\node[draw,minimum width=1.1cm] at(2.86,0){$\times\w$};
+\draw[->](3.43,0)--(5.04,0)node[midway,above]{$x_1[\i]$};
+\draw[->](7.16,0)--(8.36,0)node[right]{$X_1[\i]=X[\k]$};
+\end{scope}}
+\figend
+\two 从正变换反认输入更快。将 $X[2r+1]$ 按前后半段合并，得
+\[
+ X_1[r]=\sum_{n=0}^{M-1}\underbrace{(x[n]-x[n+M])W_N^n}_{x_1[n]}W_M^{rn}.
+\]
+由 $M$ 点变换的唯一性，括号与旋转因子的乘积就是所求。这里的 $1/M$ 已与内层求和的 $M$ 抵消。若按第 3-7 题做 $N$ 点 IDFT 并将偶频补零，则归一化为 $1/N$，两者相差一倍，且短序列还含旋转因子。
+
+例如沿用第 3-7 题的 $\{1,2,\ldots,8\}$，四个差都等于 $-4$。本题得 $x_1[n]=-4W_8^n$，而该题 $y[n]$ 的前四项全为 $-2$。两种结果的准确关系为 $x_1[n]=2W_8^n y[n]$，$0\le n<4$。
+\newpage
+余弦 $\cos(2\pi ft)$ 采样后为 $\cos(2\pi fn/f_s)$。相差整数倍 $f_s$ 的频率采样后相同。$N$ 点 DFT 的频率间隔为 $f_s/N$，实序列在 $k$ 和 $N-k$ 两处幅度相同。\citep{课件 02，第 24 页及课件 06，第 32–33、44–48 页}
+\one 题中余弦写的是角频率，而采样率用 Hz 给出。先以 $2\pi$ 除各角频率，依次得 $120,160,210,360$ Hz。奈奎斯特频率为 $500/2=250$ Hz，只有最后一个分量越界。
+\[
+ \cos(720\pi n/500)=\cos(2\pi n-2\pi\cdot140n/500)=\cos(2\pi\cdot140n/500).
+\]
+正的 $360$ Hz 移到 $-140$ Hz，负的 $-360$ Hz 移到 $140$ Hz。下图只标谱线位置，同一对谱线用同一种颜色表示。
+\par{\centering\includegraphics[width=418bp]{fold.png}\par}
+频率间隔为 $\Delta f=500/64=125/16$ Hz。把采样后的正频率除以 $\Delta f$，得理论位置。再用 $64-k$ 找到另一侧的峰。
+\[
+\renewcommand{\arraystretch}{1.18}
+\begin{array}{c|c|c|c|c}
+\text{原分量}&\text{采样后正频率（Hz）}&64f/500&\text{左半图峰附近}&\text{对称位置}\\\hline
+ \cos(240\pi t)&120&15.36&15&49\\
+ \cos(720\pi t)&140&17.92&18&46\\
+ \cos(320\pi t)&160&20.48&20,\ 21&44,\ 43\\
+ \cos(420\pi t)&210&26.88&27&37
+\end{array}
+\]
+所以左半图从低到高对应原式第 $1,4,2,3$ 项。第 $20,21$ 格是同一分量附近的两个样值，不能由此多算一个余弦。至于哪一个样值更高，还要把其余分量的影响算进去。
+\newpage
+\two 也可以直接从图上的峰反推。对第 $18$ 格，其格点频率为 $18\times500/64=140.625$ Hz。原式没有这个频率附近的低频项，但 $500-140.625=359.375$ Hz 与 $360$ Hz 很接近。同样，$15,20,21,27$ 格对应 $117.1875,156.25,164.0625,210.9375$ Hz，与另外三项相符。
+\par 为了判断峰为什么偏离理论位置，先区分截窗和频率取样。截取 $64$ 点，相当于乘矩形窗。由等比级数，矩形窗的频谱为
+\[
+ W(e^{j\omega})=\sum_{n=0}^{63}e^{-j\omega n}
+ =e^{-j63\omega/2}\frac{\sin(32\omega)}{\sin(\omega/2)},\qquad W(e^{j0})=64 .
+\]
+每个余弦有正负两条谱线，截窗后变为两份移位的窗谱。展开余弦可得
+\[
+ X[k]=\frac12\sum_{f\in\{120,140,160,210\}}\sum_{s=\pm1}
+ W\!\left(e^{j2\pi(k/64-sf/500)}\right).
+\]
+\par{\centering\includegraphics[width=415bp]{window.png}\par}
+上图虚线标理论位置，连续曲线的旁瓣来自有限记录，称为频谱泄漏。下图只能在整数格读数，未必取到连续峰顶，这就是栅栏效应。把上式只取 $f=160$ 与取全部四项的结果并列如下。
+\par{\centering\includegraphics[width=395bp]{near.png}\par}
+单独计算时第 $20$ 格较高。加入其他三项后，要先将各窗谱的复数值相加再取模，第 $21$ 格反而略高。这与第 3-6 题的单频落格条件一致，记录内周期数不是整数就会泄漏。若将原记录补零至 $256$ 点，格距减为 $500/256$ Hz，但窗长仍为 $64$，无法消除泄漏，也无法区分已混叠的 $140$ Hz 与 $360$ Hz。
+
+如果允许重新选择实际记录长度，$120/500=6/25,\ 140/500=7/25,\ 160/500=8/25,\ 210/500=21/50$。要使四个周期数同时为整数，点数应为 $50$ 的倍数。比如实际采集 $100$ 点，四项便落在 $24,28,32,42$ 格，正频处幅度各为 $50$。把原来的 $64$ 点补零到 $100$ 点不会得到此结果，因为后 $36$ 点没有采到实际余弦。
+\newpage
+直接 II 型中，先判断每个乘法舍入误差从哪里进入，再求它到输出的系统函数 $G(z)$。若误差独立，输出功率为 $\sum_i\sigma_{e_i}^2 E_i$，其中 $E_i=\sum_n|g_i[n]|^2$。因果系统的极点均在单位圆内时稳定。\citep{课件 11，第 33、49、53–54 页}
+\par（1）把反馈项移到左边，取 $z$ 变换，
+\[
+ (1-0.64z^{-2})Y(z)=(1-z^{-1})X(z),\qquad
+ H(z)=\frac{1-z^{-1}}{1-0.64z^{-2}}=\frac{z(z-1)}{(z-0.8)(z+0.8)}.
+\]
+乘以 $z^2$ 后可以看出原点还有一个零点。零点为 $0,1$，极点为 $\pm0.8$，收敛域 $|z|>0.8$。
+\[
+ |H(e^{j\omega})|^2=\frac{2-2\cos\omega}{1+0.64^2-1.28\cos2\omega}
+ =\frac{4\sin^2(\omega/2)}{0.36^2+2.56\sin^2\omega}.
+\]
+在 $[0,\pi/2]$ 内分子递增且分母也递增。令 $u=\sin^2(\omega/2)$，则上式为 $4u/[0.36^2+10.24u(1-u)]$，对 $u$ 求导的分子为 $4(0.36^2+10.24u^2)>0$。因此整个 $[0,\pi]$ 上幅度单调递增，直流为零，$\omega=\pi$ 时达 $2/0.36=50/9$，为高通。
+\par{\centering
+\begin{tikzpicture}[scale=1.44,font=\small,>=stealth]
+\draw[->](-1.35,0)--(1.42,0)node[right]{$\Re z$};\draw[->](0,-1.15)--(0,1.25)node[above]{$\Im z$};
+\draw[dashed](0,0)circle(1);
+\foreach \x in {0,1}{\draw[thick,fill=white](\x,0)circle(.05)node[below=3pt]{$\x$};}
+\foreach \x in {-.8,.8}{\draw[thick](\x-.05,-.05)--(\x+.05,.05)(\x-.05,.05)--(\x+.05,-.05);}
+\node at (.67,.23){$0.8$};\node at (-.66,.23){$-0.8$};
+\end{tikzpicture}\hspace{36pt}
+\begin{tikzpicture}[x=3cm,y=.55cm,font=\small,>=stealth]
+\draw[->](-1.15,0)--(1.15,0)node[right]{$\omega$};\draw[->](0,-.2)--(0,6.34)node[above]{$|H(e^{j\omega})|$};
+\draw[dashed](-1,5.556)--(1,5.556)node[right]{$50/9$};
+\draw[thick,a,domain=-1:1,samples=181]plot(\x,{sqrt((2-2*cos(180*\x))/(1.4096-1.28*cos(360*\x)))});
+\foreach \x/\s in {-1/-\pi,0/0,1/\pi}{\node[below]at(\x,0){$\s$};}
+\end{tikzpicture}\par}
+\par（2）直接 II 型用同一组延时单元实现分母与分子。写成 $w[n]=x[n]+0.64w[n-2]$，$y[n]=w[n]-w[n-1]$。只有系数 $0.64$ 的乘法会引入噪声。
+\newpage
+\par{\centering\includegraphics[width=445bp]{no2.png}\par}
+令 $x[n]=0$，则 $w[n]=e_1[n]+0.64w[n-2]$。误差与输入进入同一个求和点，所以
+\[
+ G(z)=\frac{Y(z)}{E_1(z)}=\frac{1-z^{-1}}{1-0.64z^{-2}}=H(z).
+\]
+\one 本题没有一阶反馈项。对稳定实系数系统 $G(z)=K(b_0+b_1z^{-1})/(1+a_2z^{-2})$，可直接用能量公式
+\[
+ E=K^2\frac{b_0^2+b_1^2}{1-a_2^2}.
+\]
+对照分母的加号，取 $K=1,\ b_0=1,\ b_1=-1,\ a_2=-0.64=-16/25$。于是
+\[
+ E=\frac{1^2+(-1)^2}{1-(-16/25)^2}=\frac{2\times625}{625-256}=\frac{1250}{369},
+ \qquad N=\frac{2^{-2B}}{12}\frac{1250}{369}.
+\]
+\two 也能直接看出为什么两项的能量可以相加。分母只含两拍延迟，$1/(1-0.64z^{-2})$ 的冲激响应只在偶数点非零。乘上 $-z^{-1}$ 后的那一份只占奇数点，两者不会在同一时刻相乘。每一份按一阶能量公式均为 $1/(1-0.64^2)$，故总能量为 $2/(1-0.64^2)=1250/369$。这是同一个误差源的两条路径，不能再把噪声源个数乘二。
+\par（3）输入余弦振幅为 $2$，频率为 $\pi/6$。由（1），
+\[
+ |H(e^{j\pi/6})|^2
+ =\frac{2-2\cos(\pi/6)}{1+0.64^2-1.28\cos(\pi/3)}
+ =\frac{2-\sqrt3}{1+(16/25)^2-16/25}
+ =\frac{625(2-\sqrt3)}{481}.
+\]
+稳态余弦功率等于振幅平方的一半，故
+\[
+ \begin{aligned}
+ S&=\frac{2^2}{2}|H(e^{j\pi/6})|^2=\frac{1250(2-\sqrt3)}{481},\\
+ \frac SN&=\frac{1250(2-\sqrt3)}{481}\frac{12\times369}{1250}2^{2B}
+ =\frac{4428(2-\sqrt3)}{481}\,2^{2B},\\
+ 10\log_{10}\frac SN&=10\log_{10}\frac{4428(2-\sqrt3)}{481}
+ +20B\log_{10}2\approx(3.921+6.021B)\,\mathrm{dB}.
+ \end{aligned}
+\]
+与第 11-1 题相比，前馈由相加改成相减，零点从 $-1$ 移到 $1$，低通变成高通。反馈乘法也从两处变成一处。若只把本题的 $-1$ 改成 $+1$，噪声能量不变，但信号功率中的 $2-\sqrt3$ 就要换成 $2+\sqrt3$。
+
+若反馈再增加一条一拍延时支路，就不能沿用奇偶样点互不重叠的简式。对稳定实系数系统 $G(z)=K(b_0+b_1z^{-1})/(1+a_1z^{-1}+a_2z^{-2})$，用
+\[
+ E=K^2\frac{(b_0^2+b_1^2)(1+a_2)-2a_1b_0b_1}
+ {(1-a_2)(1-a_1+a_2)(1+a_1+a_2)}.
+\]
+例如第 11-1 题取 $K=b_0=b_1=1,\ a_1=-0.9,\ a_2=0.18$，立即得到
+\[
+ E=\frac{2(1+0.18)+1.8}{(1-0.18)(1+0.9+0.18)(1-0.9+0.18)}
+ =\frac{2500}{287},\qquad N=2\cdot\frac{2^{-2B}}{12}\cdot\frac{2500}{287}.
+\]
+这里的 $2$ 来自两个独立舍入点。令通式中 $a_1=0$，约去 $1+a_2$ 就得到本题所用的简式。
+\end{document}

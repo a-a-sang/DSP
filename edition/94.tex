@@ -1,0 +1,24 @@
+理想希尔伯特变换在正、负频带分别乘 $-j$ 和 $j$，因此频率不变，幅度不变，两个复指数相位分别减、加 $\pi/2$。对实正弦，初相体现为一对共轭常系数。只要 $0<\omega_0<\pi$，改变初相就不会改变两条谱线的频率符号。设 $\theta=\omega_0n+\varphi$，由
+\[
+ \sin\theta=\frac{e^{j\varphi}e^{j\omega_0 n}-e^{-j\varphi}e^{-j\omega_0 n}}{2j}
+\]
+可见两条谱线的系数已有一个相反的符号，变换后应当相加形成余弦。
+
+\textbf{法一}\quad 直接保留初相，令 $\theta=0.15\pi n+\pi/4$。把两侧增益分别乘入得
+\[
+ \widehat x[n]=\sqrt2\,\frac{-je^{j\theta}-je^{-j\theta}}{2j}
+ =-\sqrt2\cos(0.15\pi n+\pi/4).
+\]
+由于 $-\cos\theta=\sin(\theta-\pi/2)$，也可写成 $\sqrt2\sin(0.15\pi n-\pi/4)$。这是以正弦为基准读出的新初相。
+
+\textbf{法二}\quad 看到 $\sqrt2$ 与 $\pi/4$ 可先作同频正交分解。令 $a=0.15\pi n$，用和角公式得
+\[
+ x[n]=\sqrt2(\sin a\cos(\pi/4)+\cos a\sin(\pi/4))=\sin a+\cos a.
+\]
+由 $\cos a\mapsto\sin a,\ \sin a\mapsto-\cos a$，输出为 $\sin a-\cos a$。把实、虚两路合成，
+\[
+ x[n]+j\widehat x[n]=(1-j)e^{ja}=\sqrt2e^{j(a-\pi/4)}.
+\]
+其模为 $\sqrt2$，只有正频率。零时刻实部为一、虚部为负一，借此能辨别漏写初相造成的错误。
+
+若初相改成 $-\pi/4$，原实信号为 $\sin a-\cos a$，变换后为 $-\cos a-\sin a$。若题目同时把正频率增益改成 $+j$，则整个变换输出反号，构造正频解析信号也要把加 $j$ 改为减 $j$。

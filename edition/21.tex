@@ -1,0 +1,13 @@
+若 $v[n]=x[((n-d))_N]$，将求和下标改为 $r=((n-d))_N$，则 $W_N^{kn}=W_N^{kr}W_N^{kd}$，故 $V[k]=W_N^{kd}X[k]$。因此循环移位只改相位，所有幅度均不变。
+\par \eq{|V[k]|=|X[k]|,\qquad W_N^{kN/2}=e^{-j\pi k}=(-1)^k.}
+\par 第 3-5 题交换的是相邻奇偶样值，两个方向不同。这里交换两个半区，正负半个周期在模 $N$ 意义下完全相同。
+\par \one 交换两半时，所有样本在模$N$意义下移动同样的距离。也可追踪两段在DFT求和中各自带的相位。\par 令$M=N/2$，将$x[n]$按周期$N$延拓。对$0\le n<M$，有$(n-M)\bmod N=n+M$，对$M\le n<N$则余数为$n-M$。两段合起来恰是循环右移$M$点。
+\par \eq{ \widehat x[n]=x[(n-M)\bmod N].}
+\par 按DFT循环移位定理，右移$M$点使第$k$个系数乘以$e^{-j2\pi kM/N}$，所以
+\par \eq{\widehat X[k]=e^{-j2\pi k(N/2)/N}X[k]=(-1)^kX[k],\qquad 0\le k<N.}
+\par 即偶数频点原值不变，奇数频点变号。
+\two 记$W_N=e^{-j2\pi/N}$。在原变换与交换后的变换中，都把后半段下标改写成$n+N/2$。因$W_N^{kN/2}=(-1)^k$，有
+\par \eq{X[k]=\sum_{n=0}^{N/2-1}\bigl(x[n]+(-1)^kx[n+N/2]\bigr)W_N^{nk},}
+\par \eq{\widehat X[k]=\sum_{n=0}^{N/2-1}\bigl(x[n+N/2]+(-1)^kx[n]\bigr)W_N^{nk}.}
+\par 取$k=2r$，两括号都是两项之和。取$k=2r+1$，两括号为次序相反的差。因而对$0\le r<N/2$，
+\par \eq{\widehat X[2r]=X[2r],\qquad \widehat X[2r+1]=-X[2r+1].}

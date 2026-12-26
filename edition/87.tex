@@ -1,0 +1,23 @@
+\textbf{复习}\quad Butterworth 模拟低通原型具有最大平坦幅度特性。这里采用通常的 $N$ 阶全极点低通，分子为非零常数，分母为 $N$ 次多项式。幅度增益的分贝值为 $L(\Omega)=20\log_{10}|H(j\Omega)|$，等价于对幅平方取十倍常用对数。横轴若取 $\log_{10}(\Omega/\Omega_c)$，频率乘十就向右移动一个单位，因此应比较两处的分贝差。
+
+\one 观察高频时各次幂的相对大小。设 $H(s)=K/D(s)$，其中 $D(s)=a_Ns^N+\cdots+a_0$，$a_N\ne0$。提出最高次项，
+\[
+ \frac{D(j\Omega)}{a_N(j\Omega)^N}
+ =1+\sum_{k=0}^{N-1}\frac{a_k}{a_N}(j\Omega)^{k-N}
+ \longrightarrow1.
+\]
+低次项均含负幂，而比较两频率时分子常数约掉，故
+\[
+ \frac{|H(j10\Omega)|}{|H(j\Omega)|}
+ =\left|\frac{D(j\Omega)}{D(j10\Omega)}\right|\longrightarrow10^{-N}.
+\]
+取分贝得 $L(10\Omega)-L(\Omega)\to20\log_{10}(10^{-N})=-20N\,\mathrm{dB}$，即每十倍频程下降约 $20N\,\mathrm{dB}$。
+
+\two 若从标准 Butterworth 幅平方入手，令 $x=\Omega/\Omega_c$，直流增益为 $G$，则
+\[
+ |H(j\Omega)|^2=\frac{G^2}{1+x^{2N}},\qquad
+ L=20\log_{10}G-20N\log_{10}x-10\log_{10}(1+x^{-2N}).
+\]
+当 $x\gg1$ 时末项趋零，直线斜率即 $-20N$。在 $x=1$，末项仍为 $-10\log_{10}2$，故不能把渐近线当成截止点的准确响应。
+
+若分子改为 $m$ 次且 $m<N$，按法一同时提出分子最高次项，斜率改为 $-20(N-m)$ 分贝每十倍频程。可见高频斜率取决于分母比分子高出的次数，最大平坦性主要约束通带形状。

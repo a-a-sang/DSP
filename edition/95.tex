@@ -1,0 +1,25 @@
+对实序列，DTFT 满足 $X(e^{-j\omega})=X^*(e^{j\omega})$。因此 $X_R$ 为实偶函数，$X_I$ 为实奇函数。用时域反折对应频率反号可得
+\[
+ x_e[n]=\frac{x[n]+x[-n]}2\ \longleftrightarrow\ X_R,\qquad
+ x_o[n]=\frac{x[n]-x[-n]}2\ \longleftrightarrow\ jX_I.
+\]
+若再有因果性，则 $n>0$ 时 $x[-n]=0$，可由 $x_e[n]$ 加倍恢复 $x[n]$。原点不与其他下标配对，须保留 $x[0]=x_e[0]$。这就是实因果序列由频谱实部决定虚部的依据。
+
+\textbf{法一}\quad 从正变换直接读系数。按题给的负指数定义，因果序列展开为
+\[
+ X_R=x[0]+\sum_{k=1}^{\infty}x[k]\cos k\omega,\qquad
+ X_I=-\sum_{k=1}^{\infty}x[k]\sin k\omega .
+\]
+利用一个周期上余弦正交，常数项为零，仅一次、二次的系数为一，所以 $x[0]=0,\ x[1]=x[2]=1$，其余全零。代回同下标的正弦级数得
+\[
+ X_I(e^{j\omega})=-\sin\omega-\sin2\omega.
+\]
+负号来自 $e^{-jk\omega}$，与时域余弦通过希尔伯特变换器得到正弦的规则要区分。
+
+\textbf{法二}\quad 实部逆变换中每个余弦产生一对半幅冲激，
+\[
+ x_e[n]=\frac12\sum_{k=1}^2\big(\delta[n-k]+\delta[n+k]\big).
+\]
+删去负下标并将正下标加倍，得 $x[n]=\delta[n-1]+\delta[n-2]$，故 $X=e^{-j\omega}+e^{-2j\omega}$，取虚部即得答案。直流为二，$\pi$ 处两项相消。
+
+若实部另加常数 $c$，时域仅增加 $c\delta[n]$，虚部不变。若撤去因果性，把两冲激都移到相反下标，实部保持而虚部反号，说明单靠实值条件不能唯一恢复。

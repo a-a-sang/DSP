@@ -1,0 +1,34 @@
+复序列的时域实部 $x_r=(x+x^*)/2$ 和虚部 $x_i=(x-x^*)/(2j)$ 各自都是实序列。用共轭的 DTFT 性质，简记 $X(\omega)=X(e^{j\omega})$，则
+\[
+ X_r(\omega)=\frac{X(\omega)+X^*(-\omega)}2,\qquad
+ X_i(\omega)=\frac{X(\omega)-X^*(-\omega)}{2j}.
+\]
+这里 $X_r$ 表示实部序列的频谱，一般并不等于 $X$ 的实部。若负频率为零，无额外端点冲激，则正频率上 $X=2X_r$，且 $X_i=-jX_r$，负频率上由共轭对称得 $X_i=jX_r$。
+
+\textbf{（1）}观察实部是理想低通核，因为
+\[
+ \frac1{2\pi}\int_{-\pi/3}^{\pi/3}e^{j\omega n}\,d\omega
+ =\begin{cases}\sin(\pi n/3)/(\pi n),&n\ne0,\\1/3,&n=0.\end{cases}
+\]
+故 $X_r$ 为高度一的双边矩形，$X$ 只在 $0<\omega<\pi/3$ 为二，其他开区间为零，按 $2\pi$ 周期延拓。跳点可取左右极限平均值，不影响逆变换。
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+\draw[->](-3.6,0)--(3.8,0) node[right]{$\omega$};
+\draw[->](0,-.2)--(0,1.7) node[above]{$X(e^{j\omega})$};
+\draw[thick](-3,0)--(0,0)--(0,1.25)--(1,1.25)--(1,0)--(3,0);
+\node[left] at (0,1.25){$2$};
+\foreach \x/\lab in {-3/{-\pi},0/0,1/{\pi/3},3/\pi}
+ \draw (\x,0)--(\x,-.08) node[below]{$\lab$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{（2）法一}\quad 直接对单边谱积分。对 $n\ne0$，
+\[
+ x[n]=\frac1\pi\int_0^{\pi/3}e^{j\omega n}\,d\omega
+ =\frac{\sin(\pi n/3)+j[1-\cos(\pi n/3)]}{\pi n}.
+\]
+故 $x_i[n]=(1-\cos(\pi n/3))/(\pi n)$。原点用矩形面积除以 $2\pi$ 得 $x[0]=1/3$，于是 $x_i[0]=0$。
+
+\textbf{法二}\quad 只逆变换 $X_i$，正负两段的余弦项抵消，正弦项相加，得到 $x_i[n]=\pi^{-1}\int_0^{\pi/3}\sin(n\omega)\,d\omega$，直接看出它为奇序列。若改为正频率全零，实部相同，所需虚部整体反号。
+
+上述结论按普通频谱函数理解。若允许端点上另有冲激，仅规定负频开区间为零还不能排除给 $x[n]$ 叠加 $jC+jD(-1)^n$，其中 $C,D$ 为实数。这两项只改变虚部以及直流、半采样率处的谱线。取通常的希尔伯特解析信号时，虚部不含这两项。

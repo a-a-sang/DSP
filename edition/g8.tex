@@ -1,0 +1,14 @@
+
+\figstart
+
+\foreach \y/\u in {3.35/{x[n-2]},1.65/{x[-n-2]},0/{y[n]}}{
+\draw[->](-3.6,\y)--(3.65,\y)node[right]{$n$};
+\node[left]at(-3.75,\y){$\u$};}
+\foreach \n/\x/\z in {-3/0/-2,-2/0/-1,-1/1/1,0/2/2,1/1/1,2/-1/0,3/-2/0}{
+\draw[a,thick](\n,3.35)--++(0,{.32*\x})node[circle,fill,inner sep=1.3pt]{};
+\draw[b,thick](\n,1.65)--++(0,{.32*\z})node[circle,fill,inner sep=1.3pt]{};
+\draw[thick](\n,0)--++(0,{.16*(\x+\z)})node[circle,fill,inner sep=1.3pt]{};
+\node at(\n,-.69){$\n$};}
+\node[right]at(4.2,.14){逐列取平均};
+
+\figend

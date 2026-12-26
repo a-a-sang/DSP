@@ -1,0 +1,10 @@
+
+\figstart
+
+\foreach \n/\v in {0/2,1/{1+j},2/0,3/{1-j}}{
+\node at(2*\n,0){$X[\n]$};\node at(2*\n,-.6){$\v$};}
+\draw[a,<->] (2,.26) to[bend left=26] (6,.26);
+\node[above] at (4,.8){共轭};
+\foreach \n in {0,4}{\node[below]at(\n,-.94){自配对};}
+
+\figend

@@ -1,0 +1,12 @@
+
+\figstart
+
+\foreach \y/\t in {2/{末尾补零},1/{中间插零},0/{相邻重复}}{
+\node[left]at(-.55,\y){\t};
+\foreach \i in {0,...,7}{\draw[gray](\i-.46,\y-.31)rectangle(\i+.46,\y+.31);}}
+\foreach \i/\t in {0/a,1/b,2/c,3/d}{
+\node at(\i,2){$\t$};\node[gray]at(\i+4,2){$0$};
+\node at(2*\i,1){$\t$};\node[gray]at(2*\i+1,1){$0$};
+\node at(2*\i,0){$\t$};\node[a]at(2*\i+1,0){$\t$};}
+
+\figend

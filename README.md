@@ -1,4 +1,5 @@
 # DSP 数字信号处理 · 135 题
+[彩印开卷答案册 · 252 页](DSP-openbook.pdf)　[查阅与重建说明](OPENBOOK.md)
 
 [开卷资料全套（24 个文件）](archive/open-book-252/) · [答案册（252 页）](archive/open-book-252/DSP-开卷答案册-252页.pdf) · [纯题版（90 页）](archive/open-book-252/DSP_纯题目版_修订.pdf)
 

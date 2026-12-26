@@ -1,0 +1,73 @@
+{\large\bfseries 舍入噪声通路的能量　　一阶与二阶}
+
+令 $t=z^{-1}$。以下系数均为实数，分母常数项已归一为一，全极点部分因果稳定。白误差 $e[n]$ 均值为零，方差为 $q$，由乘法器舍入端循信号方向到输出的传递函数为 $G$。展开卷积平方，不同下标的误差不相关，故
+\[
+ E_G=\sum_{n=0}^{\infty}g^2[n],\qquad
+ \mathrm E\!\left[\left(\sum_k g[k]e[n-k]\right)^2\right]=qE_G,\qquad
+ q=\frac{2^{-2B}}{12}\quad\text{（舍入至 $B$ 位小数）}.
+\]
+同一误差沿多条支路到达输出，先合并 $G$ 再求能量。各误差源互不相关时才可直接相加各项 $q_iE_{G_i}$。纯延迟不改能量，常数增益 $K$ 使能量乘 $K^2$。
+
+\textbf{一阶}\quad 由 $\ell[n]=(-a_1)^nu[n]$ 得 $\sum_n\ell^2[n]=1/(1-a_1^2)$，相邻项的内积为 $-a_1/(1-a_1^2)$。将 $g[n]=K(b_0\ell[n]+b_1\ell[n-1])$ 平方求和得
+\[
+ G=K\frac{b_0+b_1t}{1+a_1t},\qquad
+ E_G=K^2\frac{b_0^2+b_1^2-2a_1b_0b_1}{1-a_1^2}.
+\]
+
+\textbf{二阶}\quad 对 $D=1+a_1t+a_2t^2$，令 $\ell$ 为 $1/D$ 的冲激响应，$R_k=\sum_n\ell[n]\ell[n-k]$。将 $\ell[n]+a_1\ell[n-1]+a_2\ell[n-2]=\delta[n]$ 分别乘 $\ell[n-k]$ 后求和。由 $R_{-k}=R_k$，且 $\ell[0]=1$、负下标为零，得
+\[
+ (1+a_2)R_1=-a_1R_0,\quad R_2=-a_1R_1-a_2R_0,\quad
+ R_0+a_1R_1+a_2R_2=1.
+\]
+解得 $R_0=(1+a_2)/P$，$R_1=-a_1/P$，$R_2=(a_1^2-a_2-a_2^2)/P$，其中 $P=(1-a_2)(1-a_1+a_2)(1+a_1+a_2)$。按分子抽头相隔的拍数合并交叉项，
+\[
+ G=K\frac{b_0+b_1t}{D},\qquad
+ E_G=K^2\frac{(1+a_2)(b_0^2+b_1^2)-2a_1b_0b_1}{P}.
+\]
+\[
+ G=K\frac{b_0+b_1t+b_2t^2}{D},\quad
+ E_G=K^2\big[(b_0^2+b_1^2+b_2^2)R_0+2b_1(b_0+b_2)R_1+2b_0b_2R_2\big].
+\]
+
+\textbf{符号核对}\quad 若图中反馈支路乘 $p_i$ 后送入加法器，移到左边便是 $a_i=-p_i$。按分母加号记法，交叉项须取 $-2a_1b_0b_1$，不能沿用以反馈增益为变量的正号。令 $b_2=0$、$a_2=0$ 即退回一阶式。
+\[
+ G=\frac{1+t}{1-0.9t+0.18t^2},\quad E_G=\frac{2500}{287};
+ \qquad G=\frac{1-t}{1-0.64t^2},\quad E_G=\frac{1250}{369}.
+\]
+\newpage
+{\large\bfseries 舍入噪声通路的能量　　三阶与任意分子}
+
+取 $t=z^{-1}$，$D=1+a_1t+a_2t^2+a_3t^3$。以下要求实系数、因果且 $1/D$ 稳定。只要分母相同，各条误差通路就可以共用一组数。先算
+\[
+ \begin{aligned}
+ r_0&=1,\qquad r_1=\frac{a_2a_3-a_1}{1+a_2-a_3(a_1+a_3)},\\
+ r_2&=-(a_1+a_3)r_1-a_2,\qquad r_3=-a_1r_2-a_2r_1-a_3,\\
+ U&=1+a_1r_1+a_2r_2+a_3r_3 .
+ \end{aligned}
+\]
+\textbf{直接代入}\quad $r_k$ 是相隔 $k$ 拍的归一化内积，$1/U$ 是全极点能量。各行均从实际舍入点开始计增益，遗漏的抽头按零代入。
+\[
+ \begin{aligned}
+ G&=\frac{K}{D},&
+ E_G&=\frac{K^2}{U},\\[3pt]
+ G&=K\frac{b_0+b_1t}{D},&
+ E_G&=\frac{K^2}{U}(b_0^2+b_1^2+2b_0b_1r_1),\\[3pt]
+ G&=K\frac{b_0+b_1t+b_2t^2+b_3t^3}{D},&
+ E_G&=\frac{K^2}{U}(C_0+2C_1r_1+2C_2r_2+2C_3r_3).
+ \end{aligned}
+\]
+\[
+ C_0=b_0^2+b_1^2+b_2^2+b_3^2,\quad C_1=b_0b_1+b_1b_2+b_2b_3,\quad
+ C_2=b_0b_2+b_1b_3,\quad C_3=b_0b_3.
+\]
+\textbf{推导}\quad 设 $\ell$ 为 $1/D$ 的冲激响应，$R_k=\sum_n\ell[n]\ell[n-k]$，$r_k=R_k/R_0$。将递推式 $\ell[n]+\sum_{i=1}^3a_i\ell[n-i]=\delta[n]$ 乘 $\ell[n-k]$，对所有整数 $n$ 求和，右端为 $\ell[-k]$。依次取 $k=1,2$ 并利用 $R_{-k}=R_k$，
+\[
+ (1+a_2)r_1+a_3r_2=-a_1,\qquad (a_1+a_3)r_1+r_2=-a_2.
+\]
+消去 $r_2$ 得首式。取 $k=3$ 得 $r_3$，取 $k=0$ 得 $R_0U=1$。对任意 $m$ 次分子，把 $g[n]=K\sum_{i=0}^{m}b_i\ell[n-i]$ 平方后按下标差分组。主对角项只出现一次，其余项成对出现，故
+\[
+ C_k=\sum_{i=0}^{m-k}b_i b_{i+k},\qquad
+ E_G=\frac{K^2}{U}\left(C_0+2\sum_{k=1}^m C_kr_k\right),\qquad
+ r_k=-\sum_{i=1}^3a_i r_{k-i}\quad(k>3).
+\]
+

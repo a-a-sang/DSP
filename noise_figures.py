@@ -22,7 +22,7 @@ def fig(i,co):
 \node[delay] at (3,1.96*\h){$z^{-1}$};}'''
     else:
         s+=r'''\node[sum](w) at (0,0){$+$};
-\draw[a,->](-4,0)node[left]{$x$}--(w);
+\draw[a,->](-5,0)node[left]{$x$}--(w);
 \draw[a,->](w)--(2,0) node[above]{$w[n]$}--(7,0) node[midway,above]{$\times B0$};
 \node[sum](y) at (7,0){$+$};\draw[a,->](y)--(8,0)node[right]{$y$};
 '''.replace('B0',co[2]+(r'\ {\color{purple}+e_{f0}}' if co[2]!='1' else ''))
@@ -31,7 +31,7 @@ def fig(i,co):
             s+=rf'''\draw[a,->](2,{1-j})--(2,{-j});\node[delay] at (2,{.5-j}){{$z^{{-1}}$}};
 '''
             if v:
-                s+=rf'''\draw[b,->](2,{-j})--({-2*j},{-j}) node[pos=.59,above,fill=white,inner sep=1pt]{{$\times({v})\ {{\color{{purple}}+e_{{b{j}}}}}$}} --({-2*j},0);
+                s+=rf'''\draw[b,->](2,{-j})--({-2*j},{-j}) node[pos=.59,above,fill=white,inner sep=1pt]{{$\times({v})\ {{\color{{purple}}+e_{{b{j}}}}}$}} --({-2*j},-.22);\node[sum] at ({-2*j},0){{$+$}};
 '''
         if co[3]:
             s+=r'''\draw[teal!80!black,->](2,-1)--(7,-1)node[midway,above]{$\times(B1)$}--(y);'''.replace('B1)',co[3]+(')' if co[3] in ('1','-1') else r')\ {\color{purple}+e_{f1}}'))

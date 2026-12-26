@@ -50,17 +50,37 @@ def build(data):
     original,boxes=questions()
     correction=typeset('answer53',[Path('edition/53.tex').read_text()],height=1050)
     extra={}
-    for name in ('angles3','angles4','focus','patterns','energy'):
+    for name in ('angles3','angles4','focus','patterns','shortblocks','tails','energy','views'):
         pages=Path(name+'.tex').read_text().split(r'\newpage')
         pdf=typeset(name,pages,height=780)
         for i,src in enumerate(pages):
             if name=='patterns': key,title='4','分块卷积与运算量'
+            elif name=='shortblocks':key,title='4',['重叠相加逐点计算','重叠保留逐点计算'][i]
+            elif name=='tails':key,title='4','4-13 与 4-17 的末块对照'
+            elif name=='views':key,title='3','DFT 多视角解题 '+str(i+1)
             elif name=='energy': key,title='11',['一阶与二阶能量','三阶能量'][i]
             else:
                 title=re.search(r'textbf\{([^}]+)',src)[1]
                 key=title.split()[0]
             extra.setdefault(key,[]).append((pdf,i,title))
+    deep={k:v for f in Path('.').glob('deep*.json') for k,v in json.loads(f.read_text()).items()}
+    for part in re.split(r'\n(?=\d+-\d+\|)',Path('depth.txt').read_text()):
+        key,v=part.split('|',1)
+        deep[key]=v
+    assert set(deep)=={t.split()[0] for t in titles}
+    discussions=typeset('discussions',[r'{\color{b}\textbf{进一步讨论　'+key+r'}}\quad '+v for key,v in deep.items()],height=470)
     def add(key,level):
+        if key in deep:
+            i=list(deep).index(key)
+            page=out[-1]
+            pix=page.get_pixmap(colorspace=fitz.csGRAY)
+            end=np.where(np.frombuffer(pix.samples,np.uint8).reshape(pix.height,-1).min(axis=1)<245)[0][-1]+12
+            bottom=max(b[3] for b in discussions[i].get_text('blocks'))+6
+            if end+bottom>812:
+                page=out.new_page(width=W,height=H)
+                end=36
+            page.show_pdf_page(fitz.Rect(42.64,end,552.64,end+bottom),discussions,i,clip=fitz.Rect(0,0,510,bottom))
+
         for pdf,i,title in extra.get(key,[]):
             toc.append([level,title,len(out)+1])
             page=out.new_page(width=W,height=H)
@@ -75,7 +95,6 @@ def build(data):
             pix=images[i].get_pixmap(colorspace=fitz.csGRAY)
             ys=np.where(np.frombuffer(pix.samples,np.uint8).reshape(pix.height,-1).min(axis=1)<250)[0]
             charts[key]=(images,i,fitz.Rect(0,max(0,ys[0]-4),510,ys[-1]+5))
-    out=fitz.open()
     out=fitz.open()
     for _ in range(3):out.new_page(width=W,height=H)
     toc=[[1,'逐题速查',1]]

@@ -1,7 +1,7 @@
 \par{\color{second}\textbf{法一}\par}\nobreak 从频谱跟踪第 12-17 题的恢复过程。下图用三角形代表原谱，峰值归一为一。抽取后谱宽变为三倍，插零后多出两侧镜像，最后只选中央副本并恢复高度。
 \begin{center}
 \begin{tikzpicture}[x=1.08cm,y=1.45cm,font=\small]
-\foreach \i/\lab in {0/原谱,1/抽三,2/插三,3/低通后}{
+\foreach \i/\lab in {0/原谱,1/三倍抽取,2/三倍插零,3/低通后}{
 \begin{scope}[shift={({3.7*\i},0)}]
 \draw[->] (-1.3,0)--(1.3,0);
 \draw[gray] (0,0)--(0,1.12);

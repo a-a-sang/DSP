@@ -1,6 +1,6 @@
 \par{\color{second}\textbf{法一}\par}\nobreak 第 1-3 题的正频带是 $[3,5]$，以下频率均以 kHz 计。带宽为 $2$，所以 $2m\le3$，只要试 $m=0,1$。前者要求 $f_s\ge10$，后者要求 $f_s/2\le3$ 且 $f_s\ge5$。允许端点相接时，
 \eq{f_s\in[5,6]\cup[10,\infty),\qquad f_{s,\min}=5\ \mathrm{kHz}.}
-为什么把采样率从 $5.5$ 提到 $7$ 反而出错？盯住原正带（蓝），只画负带（橙）向右搬移一倍和两倍采样率后的支撑。两行共用同一横轴。
+为什么把采样率从 $5.5$ 提到 $7$ 反而出错？考察原正频带（蓝），只画负带（橙）向右搬移一倍和两倍采样率后的支撑。两行共用同一横轴。
 \par{\centering
 \begin{tikzpicture}[x=.99cm,y=.69cm,font=\small]
 \foreach \s/\h in {5.5/2,7/0}{

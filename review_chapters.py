@@ -16,7 +16,7 @@ tex = [r"""\documentclass[a4paper]{article}
 \XeTeXlinebreakskip=0pt plus 1pt
 \pagestyle{empty}
 \setlength\parindent{0pt}
-\definecolor{sea}{HTML}{175683}
+\definecolor{extra}{HTML}{603C80}\definecolor{sea}{HTML}{175683}
 \definecolor{second}{HTML}{006A62}\definecolor{rust}{HTML}{A54118}
 \begin{document}
 \fontsize{10.5}{16.5}\selectfont
@@ -35,7 +35,7 @@ def heading(title):
 
 def example(filename, title):
     heading(title)
-    tex.append(r'\input{supplements/' + filename + '.tex}')
+    tex.append(r'{\color{extra}\input{supplements/' + filename + r'.tex}\par}')
 
 for line in Path('lessons.txt').read_text().splitlines():
     if not line.startswith('#') and n <= 3:

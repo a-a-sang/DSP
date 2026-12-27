@@ -30,3 +30,24 @@ for level,t,n in d.get_toc():
     if level==1 and t[:2].isdigit():
         assert max(s['size'] for b in d[n-1].get_text('dict',flags=0)['blocks'] for line in b['lines'] for s in line['spans'] if s['bbox'][1]<75)>20
 print('All folios, chapter titles and method sequences OK',thirds)
+
+# Test the final folios. Ignore invisible text outside the cropped question
+# by checking the method's own PDF line and the next visible body line.
+hints = methods = 0
+for pg in d:
+    lines = [line for block in pg.get_text('dict', flags=0)['blocks']
+             for line in block['lines'] if line['bbox'][1] < 810]
+    for line in lines:
+        spans = [s for s in line['spans'] if s['text'].strip()]
+        if not spans:
+            continue
+        title = spans[0]['text'].strip()
+        if title == '提示' and spans[0]['color'] == 0x175683:
+            hints += 1
+        if title not in {'解','法一','法一：快解','法二','法三'}:
+            continue
+        assert len(spans) == 1 and spans[0]['color'] == 0x006A62, (pg.number+1, title)
+        assert any(l['bbox'][1] > line['bbox'][3] for l in lines), (pg.number+1, title)
+        methods += 1
+assert hints == 135, hints
+print('Standalone headings and hints:', methods, hints)

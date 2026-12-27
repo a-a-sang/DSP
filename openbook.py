@@ -84,9 +84,15 @@ def build(data):
     for part in re.split(r'\n(?=\d+-\d+\|)',Path('variant_steps.tex').read_text().strip()):
         key,v=part.split('|',1)
         variants[key]+=r'\par '+v
+    from worked import load
+    _,worked=load()
+    assert worked.keys()==deep.keys()
+    # These cases expand the same change already present in the short note.
+    expanded=set('2-6 3-7 4-17 4-19 4-25 5-1 7-10 7-14 11-1 11-2 11-11 11-12 11-13 12-16'.split())
     for k in deep:
-        gap='105' if k=='9-7' else '30' if k in {'1-2','2-5','4-4','4-12','4-13','4-16','4-22','4-29','5-1','6-16','7-1','10-1','11-10','11-13','12-5','12-12'} else '52'
-        deep[k]+=r'\par\Needspace{'+gap+r'bp}{\color{variant}\textbf{变式　'+k+r'}}\quad '+variants[k]
+        if k not in expanded:
+            deep[k]+=r'\par\Needspace{62bp}{\color{variant}\textbf{条件对照}}\quad '+variants[k]
+        deep[k]+=r'\par\Needspace{100bp}{\color{variant}\textbf{变式　'+k+r'}\par}\nobreak '+worked[k]
     def add(key,level):
         for pdf,i,title in extra.get(key,[]):
             toc.append([level,title,len(out)+1])

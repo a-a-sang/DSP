@@ -54,12 +54,17 @@ def render(chapters,tmp,boxes,knowledge,charts,deep):
 \newsavebox{\tempbox}
 \newcommand{\eq}[1]{\par\smallskip\begingroup\setbox\tempbox=\hbox{$\displaystyle #1$}\centering
 \ifdim\wd\tempbox>488bp\resizebox{488bp}{!}{\usebox{\tempbox}}\else\usebox{\tempbox}\fi\par\endgroup\smallskip}
-\newcommand{\methodroom}{35bp}
-\newcommand{\solved}{\par\Needspace{\methodroom}{\color{second}\bfseries 解}\quad}
-\renewcommand{\one}{\par\Needspace{\methodroom}{\color{second}\bfseries 法一：快解}\quad}
-\renewcommand{\two}{\par\Needspace{\methodroom}{\color{second}\bfseries 法二}\quad}
-\renewcommand{\three}{\par\Needspace{\methodroom}{\color{third}\bfseries 法三}\quad}
+\newcommand{\method}[1]{\par\Needspace{67bp}{\color{second}\bfseries #1\par}\nobreak\ignorespaces}
+\newcommand{\solved}{\method{解}}
+\renewcommand{\one}{\method{法一：快解}}
+\renewcommand{\two}{\method{法二}}
+\renewcommand{\three}{\method{法三}}
 '''
+    from worked import load
+    explanations,_=load()
+    bridges=dict(row.split('|',1) for row in Path('worked/bridges.tex').read_text().splitlines())
+    assert bridges.keys() <= explanations.keys()
+    shortcuts={k:v for k,_,v in (row.split('|',2) for row in Path('shortcuts.txt').read_text().splitlines())}
     images=artwork(chapters,tmp)
     windows={}
     for row in results():windows[row[0]]=windows.get(row[0],'')+r'\par '+tidy(wt(row))
@@ -75,7 +80,14 @@ def render(chapters,tmp,boxes,knowledge,charts,deep):
         code=title.split()[0]
         h=boxes[code][1].height*493/boxes[code][1].width
         s=arrange(i,Path(f'edition/{i}.tex').read_text())
-        s=re.sub(r'\\textbf\{\\color\{a\}(（\d）)\}\\one ',lambda m:r'\par\Needspace{65bp}\textbf{\color{a}'+m[1]+r'}\quad{\color{second}\bfseries 法一：快解}\quad ',s)
+        # Keep subquestion numbers with the method, without sharing the first line of reasoning.
+        s=re.sub(r'\\textbf\{\\color\{a\}(（\d）)\}\\one\b',r'\\one \\textbf{\\color{a}\1}\\quad ',s)
+        mark=r'\one' if r'\two' in s else r'\solved'
+        tip=explanations[code]
+        formula=bridges.get(code,shortcuts[code])
+        if '$' in formula and formula not in tip:
+            tip+=r'\par '+formula
+        s=s.replace(mark,mark+r' {\color{a}\textbf{提示}}\quad '+tip+r'\par ',1)
         # Keep the solution sequence together, with diagrams and extensions after it.
         if code in thirds:
             s+='\n'+thirds[code]
@@ -84,34 +96,8 @@ def render(chapters,tmp,boxes,knowledge,charts,deep):
                 s=s.replace(r'\two ','\n'+images[i]+'\n'+r'\two ',1)
             else:
                 s+='\n'+images[i]+'\n'
-        # Tighten only paragraph and display gaps where a few lines spill over.
-        compact={2,4,8,10,12,13,15,18,19,23,31,32,33,35,36,37,67,68,91,113,118,123,126}
-
-        reserve=(r'\fontsize{10.5}{14.5}\selectfont\parskip=1pt\abovedisplayskip=3pt\belowdisplayskip=3pt\abovedisplayshortskip=2pt\belowdisplayshortskip=2pt' if i in compact else '')
-        if i in (2,12,31,32,33,35,123,126):
-            reserve+=r'\fontsize{10.5}{14}\selectfont\parskip=0pt\enlargethispage{6bp}'
-        if i in (12,32,123,126):
-            reserve+=r'\let\smallskip\relax\abovedisplayskip=2pt\belowdisplayskip=2pt'
-
-        if i in {10,15,18,21,48,78,113,120,122}:
-            reserve+=r'\fontsize{10.5}{14.2}\selectfont\parskip=1pt\abovedisplayskip=3pt\belowdisplayskip=3pt\abovedisplayshortskip=2pt\belowdisplayshortskip=2pt\let\smallskip\relax'
-        if i in {15,18,120,122}:
-            reserve+=r'\parskip=0pt\abovedisplayskip=2pt\belowdisplayskip=2pt\enlargethispage{5bp}'
-        if i in {27,109,117,131}:
-            reserve+=r'\renewcommand{\methodroom}{96bp}'
-        if i in {2,8,23,31,32,35,41,48,67,68,105,115,118,130}:
-            reserve+=r'\fontsize{10.5}{14.3}\selectfont\parskip=.7pt\abovedisplayskip=2pt\belowdisplayskip=2pt\abovedisplayshortskip=1pt\belowdisplayshortskip=1pt'
+        reserve=''
         s=re.sub(r'第(\d{2,3})题',lambda m:'第 '+titles[int(m[1])-1].split()[0]+' 题',s)
-        if i in (31,32,35):
-            reserve+=r'\let\smallskip\relax\parskip=0pt'
-        if i in (116,118):
-            reserve+=r'\fontsize{10.5}{14.6}\selectfont\parskip=1pt\abovedisplayskip=3pt\belowdisplayskip=3pt'
-        if i in (123,126):
-            s=s.replace(r'\two ',r'\par\Needspace{275bp}\two ',1)
-        if i==116:
-            s=s.replace(r'\textbf{\color{a}（4）}',r'\par\Needspace{410bp}\textbf{\color{a}（4）}',1)
-        if i==118:
-            deep[code]=deep[code].replace(r'\par\Needspace{30bp}',r'\par\Needspace{80bp}')
         parts.extend([r'\clearpage\begingroup\label{q'+str(i)+r'}\vspace*{'+str(h+1)+'bp}',reserve,r'\par '+knowledge[i-1],r'\par '+charts.get(code,''),r'\par '+s,windows.get(i,''),r'\par\Needspace{'+('230' if i==118 else '240' if i==113 else '44')+r'bp}{\color{note}\textbf{进一步讨论　'+code+r'}}\quad '+deep[code],r'\par\endgroup'])
     parts.append(r'\end{document}')
     (tmp/'body.tex').write_text('\n'.join(parts))

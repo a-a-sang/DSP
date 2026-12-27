@@ -16,7 +16,7 @@ python study/test_layout.py
 python study/test_exam.py
 ```
 
-openbook.py 读取 edition 下的十二分册底稿、DSP-review.pdf 和修订题本，生成 DSP-openbook.pdf 与 DSP-chapters.zip。layout.py 直接重排 edition/1.tex 至 135.tex，原分册底稿只用于题名及提取配图。window_details.py 生成窗函数的计算过程。解法顺序以逐题 TeX 为准。单解题使用一个 one 标记，排版为“解”。多解题依次使用 one、two、three。shortcuts.txt 只供索引使用，不再向法一插入提示。更新题目后检查 layout.py 的分页预留。
+openbook.py 读取 edition 下的十二分册底稿、DSP-review.pdf 和修订题本，生成 DSP-openbook.pdf 与 DSP-chapters.zip。layout.py 直接重排 edition/1.tex 至 135.tex，原分册底稿只用于题名及提取配图。window_details.py 生成窗函数的计算过程。解法顺序以逐题 TeX 为准。单解题使用一个 one 标记，排版为“解”。多解题依次使用 one、two、three。worked 目录的 txt 文件每行按题号、提示、变式分列。提示优先配合 worked/bridges.tex 的中间推导，其余题从 shortcuts.txt 补入含公式的提示。更新题目后检查 layout.py 的分页预留。
 
 - recap*.json 存放原有知识总结，derivations.tex 补充十题推导，shortcuts.txt 按题号指定快解提示。
 - diagrams*.json 存放图稿，deep*.json 和 depth.txt 存放进一步讨论。energy.tex 按分母加号约定推导噪声能量。

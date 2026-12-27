@@ -14,7 +14,7 @@
 \begin{document}
 \fontsize{10.5}{16}\selectfont
 \topic{滑动 DFT 与半长 FFT}
-\q{5-1　法三}\textbf{（第 1 问）} 每加入一个样值，就要丢掉最旧的一个。若一次移动 $M$ 点不好判断旋转方向，可先只移一次。用 $X_r[k]$ 表示从 $x[r]$ 开始的 $N$ 点变换，$W_N=e^{-j2\pi/N}$。
+\q{5-1　法三}\par\nobreak \textbf{（第 1 问）} 每加入一个样值，就要丢掉最旧的一个。若一次移动 $M$ 点不好判断旋转方向，可先只移一次。用 $X_r[k]$ 表示从 $x[r]$ 开始的 $N$ 点变换，$W_N=e^{-j2\pi/N}$。
 \begin{center}
 \begin{tikzpicture}[x=2.2cm,y=.95cm]
 \foreach \i/\v in {0/0,1/1,2/2,3/3,4/4,5/5}{
@@ -148,7 +148,7 @@ II &169&170&0.9665&0.9343\\\bottomrule
 12-10 & $\pi/2$ & $\pi/3$ & $\pi/3$ & 2 & 输出延迟两个样值\\\bottomrule
 \end{tabular}
 \end{center}
-\q{法三　（第 2、3 问）}从最终需要保留的时刻反推。输出第 $n$ 点只读中间的第 $3n$ 点。卷积中第 $j$ 个抽头要乘插零序列的第 $3n-j$ 点，只有 $3n-j$ 是 $L$ 的整数倍时才可能非零。将 $3n$ 除以 $L$ 得商 $q$、余数 $r$，就只用 $j=Lm+r$ 这组抽头，
+\q{法三　（第 2、3 问）}\par\nobreak 从最终需要保留的时刻反推。输出第 $n$ 点只读中间的第 $3n$ 点。卷积中第 $j$ 个抽头要乘插零序列的第 $3n-j$ 点，只有 $3n-j$ 是 $L$ 的整数倍时才可能非零。将 $3n$ 除以 $L$ 得商 $q$、余数 $r$，就只用 $j=Lm+r$ 这组抽头，
 \[
  3n=Lq+r,\quad 0\le r<L,\qquad
  y[n]=\sum_{m\in\mathbb Z}h[Lm+r]\,x[q-m]

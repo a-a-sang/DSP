@@ -1,0 +1,230 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=18mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,tikz,booktabs,array,hyperref}
+\hypersetup{hidelinks,pdftitle={DSP 考前对照与推导}}
+\setmainfont{Noto Serif CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\pagestyle{empty}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\definecolor{a}{HTML}{155877}\definecolor{b}{HTML}{A04416}
+\newcommand{\topic}[1]{\pdfbookmark[1]{#1}{p\thepage}{\color{a}\bfseries\fontsize{15}{21}\selectfont #1}\par}
+\newcommand{\q}[1]{\par{\bfseries\color{a}#1}\quad}
+\renewcommand{\arraystretch}{1.32}
+\begin{document}
+\fontsize{10.5}{16}\selectfont
+\topic{滑动 DFT 与半长 FFT}
+\q{5-1　法三}\textbf{（第 1 问）} 每加入一个样值，就要丢掉最旧的一个。若一次移动 $M$ 点不好判断旋转方向，可先只移一次。用 $X_r[k]$ 表示从 $x[r]$ 开始的 $N$ 点变换，$W_N=e^{-j2\pi/N}$。
+\begin{center}
+\begin{tikzpicture}[x=2.2cm,y=.95cm]
+\foreach \i/\v in {0/0,1/1,2/2,3/3,4/4,5/5}{
+\node[draw=a,minimum width=2.07cm] at (\i,1){$x[\v]$};
+\node[draw=b,minimum width=2.07cm] at (\i,0){$x[\the\numexpr\v+1\relax]$};}
+\foreach \i in {1,...,5}\draw[->,a] (\i,.7)--(\i-1,.29);
+\node[b] at (0,1.55){移出};\node[b] at (5,-.55){移入};
+\end{tikzpicture}
+\end{center}
+图取 $N=6$。原来排在第 $l$ 格的样值变成第 $l-1$ 格，故乘数由 $W_N^{kl}$ 变成 $W_N^{kl}W_N^{-k}$。新来的样值放在末格，其权重 $W_N^{k(N-1)}$ 也等于 $W_N^{-k}$。因此
+\[
+ X_{r+1}[k]=W_N^{-k}\bigl(X_r[k]-x[r]+x[N+r]\bigr).
+\]
+最先换入的一对差值经历 $M$ 次旋转，最后一对只经历一次。按各自经历的次数展开，
+\[
+\begin{aligned}
+X^{(2)}[k]&=W_N^{-kM}X^{(1)}[k]+\sum_{r=0}^{M-1}W_N^{-k(M-r)}(x[N+r]-x[r])\\
+&=W_N^{-kM}\left[X^{(1)}[k]+\sum_{r=0}^{M-1}(x[N+r]-x[r])W_N^{kr}\right].
+\end{aligned}
+\]
+令 $k=0$，上式就是原总和减去移出值再加移入值。若只跟踪一个频点，每移动一拍只需一次旋转。若要更新全谱，递推 $M$ 遍要计 $NM$ 次复乘，不能把这个数当作分组 FFT 的代价。
+\q{5-1　（第 2 问）}令 $k=q+sN/M$，其中 $0\le q<N/M$，$0\le s<M$。于是 $W_N^{kr}=W_N^{qr}W_M^{sr}$。每个 $q$ 把差值调制后作一次 $M$ 点 FFT，输出再旋转。若连平凡因子也计入，$N=2^L,M=2^m$ 时总复乘数为
+\[
+ N+\frac NM\frac M2 m+N=\frac N2(m+4).
+\]
+与 $NL/2$ 比较，只有 $N/M>16$ 时才更省。若题目另给计数规则，要按题设扣除平凡乘法。
+\q{4-5、4-6}只要奇频时先将相隔 $N/2$ 的两项配对。奇频的后半段权重多一个负号，于是
+\[
+ X[2r+1]=\sum_{n=0}^{N/2-1}\bigl(x[n]-x[n+N/2]\bigr)W_N^nW_{N/2}^{nr}.
+\]
+4-6 要保留整个差。4-5 还给了反半周期条件，差才化为 $2x[n]$，偶频也才必为零。若问偶频，把差改成和并去掉 $W_N^n$。
+\newpage
+\topic{收敛域、等幅反射与谱因子}
+\q{6-7、6-14}先固定有理式。对单因子 $1/(1-pz^{-1})$，当 $|z|>|p|$ 时，展开为 $\sum_{n=0}^\infty p^nz^{-n}$。当 $|z|<|p|$ 时，改写为 $-(z/p)/(1-z/p)$，得到 $-p^nu[-n-1]$。选择收敛域等于给每一项选择延伸方向。
+\[
+ H(z)=\frac{1-4z^{-1}}{(1-0.9z^{-1})(1-2z^{-1})}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.78]
+\foreach \x/\lab in {0/{|z|<0.9},6/{0.9<|z|<2},12/{|z|>2}}{
+\begin{scope}[xshift=\x cm]
+\ifnum\x=0 \fill[a!20](0,0)circle(.9);\fi
+\ifnum\x=6 \fill[even odd rule,a!20](0,0)circle(2)(0,0)circle(.9);\fi
+\ifnum\x=12 \fill[even odd rule,a!20](-2.45,-2.25)rectangle(2.45,2.25)(0,0)circle(2);\fi
+\draw[gray,->](-2.3,0)--(2.4,0);\draw[gray,->](0,-2.2)--(0,2.3);
+\draw[a](0,0)circle(.9)(0,0)circle(2);\draw[dashed,b,thick](0,0)circle(1);
+\foreach \p in {.9,2}\node at (\p,0){$\times$};
+\node at (0,-2.75){$\lab$};
+\end{scope}}
+\end{tikzpicture}
+
+蓝色区域为收敛域，虚线为单位圆，叉号为极点。右图阴影向外无限延伸。
+
+\begin{tabular}{cccc}
+\toprule 收敛域 & 两项的方向 & 因果 & 稳定\\\midrule
+$|z|<0.9$ & 左、左 & 否 & 否\\
+$0.9<|z|<2$ & 右、左 & 否 & 是\\
+$|z|>2$ & 右、右 & 是 & 否\\\bottomrule
+\end{tabular}
+\end{center}
+若只准改收敛域，没有一行能同时满足两项。第（2）问只限制单位圆上的模，才允许反射圆外根。由 $|1-pe^{-j\omega}|=|p|\,|1-(1/p^*)e^{-j\omega}|$，分子补 $4$，分母补 $2$，得
+\[
+ H_{\min}(z)=2\frac{1-\tfrac14z^{-1}}{(1-0.9z^{-1})(1-\tfrac12z^{-1})},\qquad |z|>0.9 .
+\]
+其逆也因果稳定。其他等幅因果稳定实现可多出全通因子，增加非负群延迟。
+\q{10-1}若只求一组实两抽头解，单位白噪声使 $P_y=|H|^2$。观察到 $P_y=5/4-\cos\omega$ 只有常数和一次余弦，试 $H=a+bz^{-1}$。在零频与 $\pi$ 处，两个抽头恰好分别相加、相减，
+\[
+ |a+b|=\sqrt{P_y(0)}=\frac12,\qquad |a-b|=\sqrt{P_y(\pi)}=\frac32 .
+\]
+首项取正且 $|a|>|b|$ 时两式内部都为正，解得 $a=1,b=-1/2$。此时 $|H|^2=5/4-\cos\omega$ 对全频成立。两点法在这里有效，是因为只有两个待定谱系数。若还含 $\cos2\omega$，两个端点不足以定谱。
+\newpage
+\topic{线性相位 FIR 与 Kaiser 窗}
+\q{7-1 至 7-10}先数抽头长度 $M+1$，再判断对称性。令 $h[M-n]=s\,h[n]$，配对得 $H(z)=s z^{-M}H(z^{-1})$。将 $z=1,-1$ 代入，只要右边的系数为 $-1$，就只能有 $H(z)=0$。
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule 类型 & 长度 & 对称性 & 必有零点 & 群延迟（非零频响处）\\\midrule
+I & 奇 & 对称 & 无强制端点 & 整数\\
+II & 偶 & 对称 & $-1$ & 半整数\\
+III & 奇 & 反对称 & $1,-1$ & 整数\\
+IV & 偶 & 反对称 & $1$ & 半整数\\\bottomrule
+\end{tabular}
+\end{center}
+实系数还要求共轭配对。一般非零复根产生 $z_0,z_0^*,1/z_0,1/z_0^*$。实根或单位圆上的根有重合，不能机械地补成四个不同的根。低通要保留直流，可选 I、II 型。
+\q{7-13 与 12-17}同样给 $\pi/3$ 和 $0.05\pi$，先划出过渡带。下图横轴为 $\omega/\pi$，只放大带边附近，斜线表示过渡区位置。
+\begin{center}
+\begin{tikzpicture}[x=1.45cm,y=.95cm]
+\foreach \y/\c/\t in {2.6/3/{7-13},0/4/{12-17}}{
+\begin{scope}[yshift=\y cm]
+\draw[->](0,0)--(8.3,0);\node[left] at (0,.6){\t};
+\fill[a!12](\c-1,0)rectangle(\c+1,1.18);
+\draw[a,thick](0,1.18)--(\c-1,1.18)--(\c+1,0)--(8,0);
+\draw[b,dashed](3,-.12)--(3,1.45);
+\foreach \x/\l in {-1/p,0/c,1/s}{\node[below] at (\c+\x,0){$\omega_{\l}$};}
+\node[above,b] at (3,1.38){$1/3$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+7-13 给的是过渡带中心，故 $\omega_p=37\pi/120,\ \omega_c=\pi/3,\ \omega_s=43\pi/120$。12-17 给的是通带边缘，故 $\omega_p=\pi/3,\ \omega_c=43\pi/120,\ \omega_s=23\pi/60$。若把后者的中心也放在 $\pi/3$，该处幅度会接近通带增益的一半，无法保证损失小于 $1\%$。
+\q{7-13　（第 2 问）}由 $\delta=10^{-3}$ 得 $A=60$ dB，$\beta=0.1102(A-8.7)=5.65326$。经验阶数为 $\lceil52/(2.285\cdot0.05\pi)\rceil=145$。取 I 型时从偶阶 146 开始。若选 II 型，可直接从奇阶 145 开始。令 $t=n-M/2$，两型均用
+\[
+ h[n]=\frac{\sin(\pi t/3)}{\pi t}\frac{I_0(\beta\sqrt{1-(2t/M)^2})}{I_0(\beta)},\quad 0\le n\le M .
+\]
+窗外取零，$t=0$ 取 $1/3$。逐次增两阶，重新生成系数并扫描两闭区间。表中误差均以 $10^{-3}$ 为单位。
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule 类型 & 阶数 & 长度 & 最大通带误差 & 最大阻带幅度\\\midrule
+I &146&147&1.0583&0.9704\\
+I &168&169&0.9510&0.9931\\
+II &145&146&1.0239&0.9856\\
+II &169&170&0.9665&0.9343\\\bottomrule
+\end{tabular}
+\end{center}
+两种设计都能达标。这里固定了窗参数和理想截止频率，未证明全局最短。
+\newpage
+\topic{有理倍采样率转换与多相计算}
+\q{12-9、12-10}把变换比约为 $L/3$。中间时钟为输入的 $L$ 倍，插零后的镜像限制为 $\pi/L$，抽三前的带宽限制为 $\pi/3$。两条约束同时成立，取较小者。恒定输入插零后平均值缩为原来的 $1/L$，故理想低通增益为 $L$。
+\begin{center}
+\begin{tikzpicture}[x=2cm]
+\node (a) at (0,0){$x[k]$};
+\node[draw] (u) at (1.5,0){$\uparrow L$};
+\node[draw] (h) at (3.3,0){$H(z)$};
+\node[draw] (d) at (5,0){$\downarrow 3$};
+\node (z) at (6.5,0){$y[n]$};
+\draw[->](a)--node[above]{$F$}(u);\draw[->](u)--node[above]{$LF$}(h);
+\draw[->](h)--node[above]{$LF$}(d);\draw[->](d)--node[above]{$LF/3$}(z);
+\end{tikzpicture}
+
+\begin{tabular}{cccccc}
+\toprule 题号 & 去镜像 & 防混叠 & 取值 $\omega_c$ & 增益 & 输入延迟三拍\\\midrule
+12-9 & $\pi/4$ & $\pi/3$ & $\pi/4$ & 4 & 输出延迟四拍\\
+12-10 & $\pi/2$ & $\pi/3$ & $\pi/3$ & 2 & 输出延迟两拍\\\bottomrule
+\end{tabular}
+\end{center}
+\q{法三　（第 2、3 问）}从最终需要保留的时刻反推。输出第 $n$ 点只读中间的第 $3n$ 点。卷积中第 $j$ 个抽头要乘插零序列的第 $3n-j$ 点，只有 $3n-j$ 是 $L$ 的整数倍时才可能非零。将 $3n$ 除以 $L$ 得商 $q$、余数 $r$，就只用 $j=Lm+r$ 这组抽头，
+\[
+ 3n=Lq+r,\quad 0\le r<L,\qquad
+ y[n]=\sum_{m\in\mathbb Z}h[Lm+r]\,x[q-m]
+     =\sum_{k\in\mathbb Z}x[k]h[3n-Lk].
+\]
+\begin{center}
+\begin{tabular}{c|rrrrrrrr}
+\toprule 输出 $n$ &0&1&2&3&4&5&6&7\\
+中间时刻 $3n$ &0&3&6&9&12&15&18&21\\\midrule
+$L=4$，支路 $r$ &0&3&2&1&0&3&2&1\\
+输入下标 $q$ &0&0&1&2&3&3&4&5\\\midrule
+$L=2$，支路 $r$ &0&1&0&1&0&1&0&1\\
+输入下标 $q$ &0&1&3&4&6&7&9&10\\\bottomrule
+\end{tabular}
+\end{center}
+例如 12-9 在 $n=2$ 时，$6=4\cdot1+2$，故 $y[2]=\sum_m h[4m+2]x[1-m]$。到 $n=6$ 时仍读第 2 支路，输入下标却由 1 变为 4。一般地，$n$ 增加 $L$ 时余数不变，商增加 3，故输入延迟三拍恰使输出延迟 $L$ 拍。
+ 
+若问通常的单位时移不变性，取 $x[k]=\delta[k]$，输出为 $h[3n]$。把输入延迟一拍后，在 $n=1$ 读到 $h[3-L]$，而把原输出延迟一拍读到 $h[0]$。两题中前者都是 $h[\pm1]$ 之一。理想低通满足
+\[
+ h[0]=\frac{L\omega_c}{\pi},\qquad h[\pm1]=\frac{L\sin\omega_c}{\pi}<h[0].
+\]
+因此两题都不满足通常的单位时移不变性。上表的周期性则解释了为什么按正确的拍数成组移动时仍能对齐。
+\newpage
+\topic{四类 FIR 能不能实现给定指标}
+限定实系数、因果、严格线性相位 FIR，阶数为 $M$，长度为 $M+1$。以下讨论有过渡带的逼近。有限长响应连续，四型都不能精确产生有跳变的理想砖墙响应。
+\[
+ e^{j\omega M/2}H(e^{j\omega})=\sum_{n=0}^M h[n]e^{j\omega(M/2-n)} .
+\]
+同一对抽头与中心的距离为 $d=M/2-n>0$。若对称，配对后是 $2h[n]\cos(d\omega)$；若反对称，配对后是 $2jh[n]\sin(d\omega)$。有中心抽头时，对称型另加中心值，反对称型中心必为零。当 $M$ 为奇数，$d$ 为半整数，故 $\cos(d\pi)=0$；当 $M$ 为偶数，$d$ 为整数，故 $\sin(d\pi)=0$。
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule 仅考察幅度及强制零点 & I & II & III & IV\\\midrule
+低通，直流须通过 & 可 & 可 & 否 & 否\\
+高通，$\pi$ 须通过 & 可 & 否 & 否 & 可\\
+带通，两端均为阻带 & 可 & 可 & 可 & 可\\
+带阻，两端均为通带 & 可 & 否 & 否 & 否\\\bottomrule
+\end{tabular}
+\end{center}
+“可”只表示没有端点冲突，还需核对延迟、相位与误差。强制为零的端点若在阻带，恰好满足该点的要求。没有强制零点也能主动设计出零点。
+\begin{center}
+\begin{tabular}{lll}
+\toprule 去掉线性延迟后的要求 & 可选类型 & 理由\\\midrule
+普通实幅低通 & I、II & 保留直流，允许 $\pi$ 为零\\
+普通实幅高通 & I & II 型在 $\pi$ 必为零\\
+普通实幅带通 & I、II & 两端都是阻带，要求余弦配对\\
+普通实幅带阻 & I & 直流与 $\pi$ 均非零\\
+带通 Hilbert，避开两端 & III、IV & 需要纯虚奇响应\\
+高通 Hilbert，通带逼近 $\pi$ & IV & III 型在 $\pi$ 附近必衰减到零\\
+微分器，幅度一直升至 $\pi$ 附近 & IV & 去延迟后目标为 $j\omega$\\\bottomrule
+\end{tabular}
+\end{center}
+\q{为何 IV 型也能有高通幅度}取 $h=[1,-1]$，则
+\[
+ H(e^{j\omega})=1-e^{-j\omega}=2j e^{-j\omega/2}\sin(\omega/2).
+\]
+它在直流为零、在 $\pi$ 模为二，去掉延迟后却是纯虚数。若题设只要求高通幅度，不应仅凭反对称就排除。若要求实幅高通，必须排除它。
+\q{为何 9-8 不能因为端点取零而选 III 型}单个频点的赋值不改变逆变换积分，但连续 FIR 若在 $\pi$ 为零，则任意靠近 $\pi$ 处的幅度也趋于零。通带若要求一直到 $\pi$ 左侧都接近一，III 型必然失败。若另留一段高频过渡带，则可重新考虑 III 型。
+\newpage
+\topic{十二章题干中值得先圈出的条件}
+\q{1-2　模拟谱超出奈奎斯特频率}先把每个折点的横坐标换成 $\omega=2\pi F/f_s$，按 $2\pi$ 平移到主周期。保留每份副本，在同一横坐标相加后再连线。若题图给的是连续傅里叶变换，别漏采样因子 $1/T$。
+\q{2-1、2-3、2-6　积分跨整周期}导数积分取端点差，模平方积分为 $2\pi\sum_n n^2|x[n]|^2$。两谱直接相乘取平均是 $\sum_n x[n]y[-n]$，有共轭才改成内积。
+\q{3-9、3-10　循环卷积}先把两段支撑的左右端点分别相加。只问哪些点可靠，就排除 $n\pm N$ 仍落在支撑内的点。给出具体序列，就把相差整倍 $N$ 的结果带符号相加。负序号从末尾折入。
+\q{4-13、4-17　问逆变换次数}先算每块可推进 $128-49+1=80$ 点，再看需要覆盖什么。
+\begin{center}
+\begin{tabular}{cccc}
+\toprule 方法 & 分块对象 & 次数 & 最后一次\\\midrule
+重叠相加 & 2000 个输入 & 25 & 从 1920 叠加到 2047\\
+重叠保留 & 2048 个输出 & 26 & 局部下标 48 至 95，共 48 点\\\bottomrule
+\end{tabular}
+\end{center}
+\q{5-1　窗口滑动}先标出最早移出的样点，再看原第 1 格变成第 0 格，旋转因子直接读作 $W_N^{-k}$。全谱运算量需写清平凡乘法是否计入。
+\q{6-8、6-14　相同幅频响应}分子圆外根反射后乘原模长，分母反射后除以原模长。只允许改变收敛域时不能移动极点。若给的是相同复频响，等模变换通常不保相位。
+\q{7-12、7-14　指定类型或自行选择}7-12 已指定 I 型，故必须调成偶阶。7-14 先回答 I、II 型均可，再选一种设计。若系数对称且取偶长度，移位量为半整数，不应人为添加中心抽头。
+\q{8-4、8-5　题目给的是哪一个域的频率}冲激响应不变法用 $z=e^{sT}$，频率按 $2\pi$ 折回。双线性变换按 $\Omega=(2/T)\tan(\omega/2)$ 逐个预畸变。切勿把数字带宽直接代入正切替代两个边频之差。
+\q{9-3、9-10　正频增益的正负号}常用正频 $-j$ 时，$\cos\theta$ 变 $\sin\theta$，$\sin\theta$ 变 $-\cos\theta$，这里 $\theta$ 含初相且频率在 $(0,\pi)$。若题给正频 $+j$，两式一起反号。
+\q{10-1　已知自相关}白噪声方差为一时先令 $P_y=|H|^2$。谱只确定模，必须另看是否指定最小相位。乘稳定因果全通因子仍可得到同一输出谱。
+\q{11-1、11-2　哪些地方真的舍入}每个独立误差先找至输出的完整通路。相同误差分流先合并传递函数，不同独立源才相加方差。若只剩一个非平凡乘法，不要因为有两个延迟就乘二。
+\q{12-1、12-17　缺失样值}前者由谱的 $\pi$ 周期性推出奇数位本来为零。后者由带限推出可插值，缺失位通常非零。前者只需插零，后者插零后还需增益三的低通。
+\end{document}

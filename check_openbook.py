@@ -23,3 +23,35 @@ with zipfile.ZipFile('DSP-chapters.zip') as z:
     assert len(z.namelist())==12 and not z.testzip()
     assert sum(len(fitz.open(stream=z.read(n),filetype='pdf')) for n in z.namelist())==len(doc)-3
 print(len(doc),len(links),'OK')
+
+# Compare against the full source width, independently of the crop under test.
+assert codes==sorted(boxes,key=lambda k:tuple(map(int,k.split("-"))))
+for code,n in zip(codes,links):
+    k,r=boxes[code]
+    page=original[k]
+    full=fitz.Rect(0,r.y0,page.rect.width,r.y1)
+    assert norm(page.get_text(clip=full))==norm(text[n].split('知识总结')[0]),code
+    px=page.get_pixmap(clip=full,matrix=fitz.Matrix(2,2),colorspace=fitz.csGRAY)
+    ys,xs=np.where(np.frombuffer(px.samples,np.uint8).reshape(px.height,-1)<230)
+    assert xs.min()>2*r.x0 and xs.max()<2*r.x1-1 and ys.min()>0 and ys.max()<px.height-1,code
+for phrase in ['另解','解题入口','代入与检查','怎么想']:
+    assert phrase not in ''.join(text),phrase
+print('Full-width questions and layout checks passed')
+
+# Spot-check 4-19 from the sampled cosines and 11-1/2 from impulse responses.
+from scipy.signal import lfilter, freqz
+from fractions import Fraction
+n=np.arange(64)
+terms=np.cos(2*np.pi*np.outer([120,160,210,360],n)/500)
+assert np.allclose(terms[-1],np.cos(2*np.pi*140*n/500))
+for x,values in [(terms[1],[7.18,21.48,19.26,6.41]),(terms.sum(axis=0),[5.59,19.90,20.51,7.35])]:
+    np.testing.assert_allclose(abs(np.fft.fft(x))[19:23],values,atol=.005)
+for b,a,e in [([1,1],[1,-.9,.18],2500/287),([1,-1],[1,0,-.64],1250/369),([1,-1],[1,-.9,.18],625/533)]:
+    h=lfilter(b,a,np.r_[1.,np.zeros(512)])
+    assert np.isclose(h@h,e,rtol=1e-12)
+ps=abs(freqz([1,1],[1,-.9,.18],worN=[np.pi/3])[1][0])**2/18
+assert np.isclose(ps,1250/4503)
+assert Fraction(1250,4503)*12*2**16/(2*Fraction(2500,287))==Fraction(18808832,1501)
+ps=2*abs(freqz([1,-1],[1,0,-.64],worN=[np.pi/6])[1][0])**2
+assert np.isclose(ps*12*369/1250,4428*(2-np.sqrt(3))/481)
+print('4-19, 11-1, 11-2 numerical checks passed')

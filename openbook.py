@@ -16,7 +16,7 @@ def typeset(name, pages, width=510, height=260):
     pre = pre.replace('510bp',f'{width}bp').replace('1300bp',f'{height}bp')
     src = pre + r'\sloppy\emergencystretch=55pt ' + '\n\\newpage\n'.join(pages) + r'\end{document}'
     (tmp/f'{name}.tex').write_text(src)
-    subprocess.run(['xelatex','-halt-on-error','-interaction=nonstopmode',name+'.tex'],
+    subprocess.run(['xelatex','-no-shell-escape','-halt-on-error','-interaction=nonstopmode',name+'.tex'],
                    cwd=tmp, stdout=subprocess.DEVNULL, check=True)
     log = (tmp/f'{name}.log').read_text(errors='replace')
     errors = re.findall(r'(?:Missing character|Overfull).*',log)
@@ -45,7 +45,26 @@ def outline_index(out, entries):
 
 def build(data):
     assert set(data)==set(map(str,range(1,136)))
-    snippets=typeset('knowledge',[r'{\color{a}\textbf{知识总结　'+t.split()[0]+r'}}\quad '+data[str(i)] for i,t in enumerate(titles,1)])
+    for part in re.split(r'\n(?=\d+-\d+\|)',Path('derivations.tex').read_text()):
+        key,detail=part.strip().split('|',1)
+        idx=next(i for i,t in enumerate(titles,1) if t.split()[0]==key)
+        if key=="4-5": data[str(idx)]=""  # The expanded pairing derivation covers the short recap.
+        data[str(idx)]+=r'\par '+detail
+    fast={}
+    for line in Path('shortcuts.txt').read_text().splitlines():
+        key,method,tip=line.split('|',2)
+        assert key not in fast
+        fast[key]=(method,tip)
+    assert fast.keys() <= {t.split()[0] for t in titles}
+    knowledge=[]
+    for i,t in enumerate(titles,1):
+        key=t.split()[0]
+        label=r'{\color{a}\textbf{知识总结　'+key+r'}}\quad '
+        if key in fast:
+            method,tip=fast[key]
+            label+=r'{\color{b}\textbf{快解·'+method+r'}}\quad '+tip+r'\par '
+        knowledge.append(label+data[str(i)])
+    snippets=typeset('knowledge',knowledge)
     from revised import questions
     original,boxes=questions()
     correction=typeset('answer53',[Path('edition/53.tex').read_text()],height=1050)

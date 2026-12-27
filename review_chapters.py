@@ -31,7 +31,7 @@ titles = []
 
 def heading(title):
     titles.append(title)
-    tex.append(r'\clearpage{\bfseries\color{sea}' + title + r'}\par\medskip')
+    tex.append(r'\clearpage{\fontsize{21}{28}\selectfont\bfseries\color{sea}' + title + r'\par}\medskip')
 
 def example(filename, title):
     heading(title)
@@ -78,4 +78,6 @@ doc = fitz.open(cache/'chapters.pdf')
 assert len(doc) == len(titles), [p.get_text()[:18] for p in doc]
 doc.set_toc([[1,t,i] for i,t in enumerate(titles,1)])
 doc.set_metadata({'title':'数字信号处理 · 十二章复习与推导'})
+from study.folios import number
+number(doc)
 doc.save('DSP-review.pdf',garbage=4,deflate=True)

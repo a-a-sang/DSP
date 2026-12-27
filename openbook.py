@@ -8,6 +8,8 @@ tmp.mkdir(exist_ok=True, parents=True)
 os.environ['XDG_CACHE_HOME'] = str(tmp)
 chapters = [fitz.open(f'edition/DSP-{i:02}.pdf') for i in range(1,13)]
 review = fitz.open('DSP-review.pdf')
+from study.folios import unnumber
+unnumber(review)
 titles = [t for d in chapters for _,t,_ in d.get_toc()]
 W,H = 595.28,841.89
 
@@ -35,7 +37,7 @@ def outline_index(out, entries):
         pages.append(r'\setlength\parskip{0pt}'+'\n'.join(rows))
     pdf=typeset('directory',pages,510,810)
     for i,p in enumerate(pdf):
-        page=out[i]
+        page=out[i+1]
         page.show_pdf_page(fitz.Rect(42.64,16,552.64,826),pdf,i)
         lines=[b for b in p.get_text('words') if b[0]<15 and re.fullmatch(r'\d+-\d+',b[4].replace('‑','-'))]
         assert len(lines)==45,len(lines)
@@ -66,18 +68,14 @@ def build(data):
     from revised import questions
     original,boxes=questions()
     extra={}
-    for name in ('angles3','angles4','focus','patterns','shortblocks','tails','energy','views'):
+    for name in ('patterns','shortblocks','tails','energy'):
         pages=Path(name+'.tex').read_text().split(r'\newpage')
         pdf=typeset(name,pages,height=780)
         for i,src in enumerate(pages):
             if name=='patterns': key,title='4','分块卷积与运算量'
             elif name=='shortblocks':key,title='4',['重叠相加逐点计算','重叠保留逐点计算'][i]
             elif name=='tails':key,title='4','4-13 与 4-17 的末块对照'
-            elif name=='views':key,title='3','DFT 多视角解题 '+str(i+1)
             elif name=='energy': key,title='11',['一阶与二阶能量','三阶能量'][i]
-            else:
-                title=re.search(r'textbf\{([^}]+)',src)[1]
-                key=title.split()[0]
             extra.setdefault(key,[]).append((pdf,i,title))
     deep={k:v for f in Path('.').glob('deep*.json') for k,v in json.loads(f.read_text()).items()}
     for part in re.split(r'\n(?=\d+-\d+\|)',Path('depth.txt').read_text()):
@@ -90,7 +88,8 @@ def build(data):
         key,v=part.split('|',1)
         variants[key]+=r'\par '+v
     for k in deep:
-        deep[k]+=r'\par\Needspace{52bp}{\color{variant}\textbf{变式　'+k+r'}}\quad '+variants[k]
+        gap='30' if k in {'4-13','5-1','12-5'} else '52'
+        deep[k]+=r'\par\Needspace{'+gap+r'bp}{\color{variant}\textbf{变式　'+k+r'}}\quad '+variants[k]
     def add(key,level):
         for pdf,i,title in extra.get(key,[]):
             toc.append([level,title,len(out)+1])
@@ -103,8 +102,10 @@ def build(data):
     from layout import render
     body,offsets=render(chapters,tmp,boxes,knowledge,charts,deep,fast)
     out=fitz.open()
+    cover=typeset('cover',[Path('cover.tex').read_text()],W,H)
+    out.insert_pdf(cover)
     for _ in range(3):out.new_page(width=W,height=H)
-    toc=[[1,'逐题速查',1]]
+    toc=[[1,'逐题速查',2]]
     entries=[]
     for c,d in enumerate(chapters,1):
         first=len(out)
@@ -126,7 +127,7 @@ def build(data):
     outline_index(out,entries)
     out.set_toc(toc,collapse=1)
     out.set_metadata({'title':'数字信号处理 · 开卷速查与逐题详解'})
-    out.save('DSP-openbook.pdf',garbage=4,deflate=True)
+    from study.folios import number
     import zipfile
     boundaries=[n-1 for level,title,n in toc if level==1][1:]+[len(out)]
     with zipfile.ZipFile('DSP-chapters.zip','w') as archive:
@@ -134,7 +135,10 @@ def build(data):
             part=fitz.open()
             part.insert_pdf(out,from_page=a,to_page=b-1)
             part.set_toc([[level,title,n-a] for level,title,n in toc if a<n<=b])
+            number(part)
             archive.writestr(f'DSP-{c:02}.pdf',part.tobytes(garbage=4,deflate=True))
+    number(out,1)
+    out.save('DSP-openbook.pdf',garbage=4,deflate=True)
     print(len(out),len(entries))
 
 if __name__=='__main__':

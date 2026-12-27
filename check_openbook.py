@@ -3,7 +3,7 @@ import fitz, zipfile, numpy as np
 from revised import questions
 doc=fitz.open('DSP-openbook.pdf')
 original,boxes=questions()
-links=[l['page'] for i in range(3) for l in doc[i].get_links()]
+links=[l['page'] for i in range(1,4) for l in doc[i].get_links()]
 assert len(links)==len(set(links))==135
 codes=[t.split()[0] for level,t,n in doc.get_toc() if n-1 in links and level==2 and t.split()[0] in boxes]
 assert set(codes)==set(boxes)
@@ -22,7 +22,7 @@ for p in doc:
     assert len(ys) and min(ys)>4 and min(xs)>4 and max(xs)<pix.width-4 and max(ys)<pix.height-4,p.number
 with zipfile.ZipFile('DSP-chapters.zip') as z:
     assert len(z.namelist())==12 and not z.testzip()
-    assert sum(len(fitz.open(stream=z.read(n),filetype='pdf')) for n in z.namelist())==len(doc)-3
+    assert sum(len(fitz.open(stream=z.read(n),filetype='pdf')) for n in z.namelist())==len(doc)-4
 print(len(doc),len(links),'OK')
 
 # Compare against the full source width, independently of the crop under test.

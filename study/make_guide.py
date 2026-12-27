@@ -26,8 +26,11 @@ for a,b,num in groups:
     r=next(r for r in p.search_for(f'{a}‑{b}') if r.x0<165 and (not ys or r.y0>ys[-1]+14))
     ys.append(r.y0)
     goto(p,fitz.Rect(52,r.y0-4,543,r.y1+4),num)
-d.save('study/methods.pdf',garbage=3,deflate=True)
 short=fitz.open()
 short.insert_pdf(d,from_page=len(d)-6)
 short.set_toc([[1,t,n-len(d)+6] for _,t,n in d.get_toc()[-6:]])
+from folios import number
+number(d)
+number(short)
+d.save('study/methods.pdf',garbage=3,deflate=True)
 short.save('study/guide.pdf',garbage=3,deflate=True)

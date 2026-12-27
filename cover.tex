@@ -1,0 +1,17 @@
+\begin{tikzpicture}[overlay,x=1bp,y=1bp]
+\definecolor{navy}{HTML}{152F47}
+\definecolor{teal}{HTML}{127974}
+\begin{scope}[shift={(287.64,-399)}]
+\node[text=navy,font=\fontsize{40}{50}\selectfont\bfseries] at (0,114) {数字信号处理};
+\node[text=navy,font=\fontsize{30}{39}\selectfont] at (0,49) {考题分类整理};
+\begin{scope}[yshift=-76bp]
+\draw[navy!32,line width=.5bp] (-178,0)--(178,0);
+\foreach \k in {-14,...,14}{
+ \pgfmathsetmacro{\v}{53*exp(-(\k/7)^2)*cos(52*\k)}
+ \draw[teal!65,line width=.75bp] (12*\k,0)--(12*\k,\v);
+ \fill[teal] (12*\k,\v) circle[radius=1.9bp];
+}
+\draw[navy,line width=1.15bp] plot[domain=-14.8:14.8,samples=320] ({12*\x},{53*exp(-(\x/7)^2)*cos(52*\x)});
+\end{scope}
+\end{scope}
+\end{tikzpicture}

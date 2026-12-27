@@ -27,7 +27,7 @@ def artwork(chapters,tmp):
     assert all(i in images for i in [28,29,30,67,68,90,91,119,122,123,125,127,128,129,130,131,133,134,135])
     return images
 
-def arrange(i,s,method,tip,fig):
+def arrange(i,s,method,tip):
     s=tidy(s)
     s=re.sub(r'\\textbf\{(（\d）)?法([一二])\}(?:\\quad)?',lambda m:(r'\textbf{'+m[1]+'}' if m[1] else '')+('\\one ' if m[2]=='一' else '\\two '),s)
     if r'\one' not in s:s=s.replace(r'\textbf{解}',r'\one ')
@@ -64,13 +64,9 @@ def arrange(i,s,method,tip,fig):
 \]
 各点能量与上表相同，故所选比例不变。
 \textbf{（3）}''')
-    if fig:
-        k=s.find(r'\two ')
-        if k<0:k=len(s)
-        s=s[:k]+'\n'+fig+'\n'+s[k:]
     assert s.count(r'\one ')==1,(i,s[:60])
     s=s.replace(r'\textbf{（',r'\textbf{\color{a}（')
-    return s.replace(r'\one ',r'\one '+tip+r'\par ',1)
+    return s.replace(r'\one ',r'\one '+tip+r' ',1)
 
 def render(chapters,tmp,boxes,knowledge,charts,deep,fast):
     pre=Path('round.tex').read_text().split('记 $W_{2N}')[0]
@@ -90,23 +86,45 @@ def render(chapters,tmp,boxes,knowledge,charts,deep,fast):
 \newsavebox{\tempbox}
 \newcommand{\eq}[1]{\par\smallskip\begingroup\setbox\tempbox=\hbox{$\displaystyle #1$}\centering
 \ifdim\wd\tempbox>488bp\resizebox{488bp}{!}{\usebox{\tempbox}}\else\usebox{\tempbox}\fi\par\endgroup\smallskip}
-\renewcommand{\one}{\par\Needspace{49bp}{\color{second}\bfseries 法一：快解}\quad}
-\renewcommand{\two}{\par\Needspace{49bp}{\color{second}\bfseries 法二}\quad}
-\renewcommand{\three}{\par\Needspace{49bp}{\color{third}\bfseries 法三}\quad}
+\renewcommand{\one}{\par\Needspace{35bp}{\color{second}\bfseries 法一：快解}\quad}
+\renewcommand{\two}{\par\Needspace{35bp}{\color{second}\bfseries 法二}\quad}
+\renewcommand{\three}{\par\Needspace{35bp}{\color{third}\bfseries 法三}\quad}
 '''
     images=artwork(chapters,tmp)
     windows={}
     for row in results():windows[row[0]]=windows.get(row[0],'')+r'\par '+tidy(wt(row))
-    parts=[pre]
+    thirds={}
+    for f in ('angles3','angles4','focus','views'):
+        for block in re.split(r'\\(?:newpage|medskip)',Path(f+'.tex').read_text()):
+            m=re.match(r'\\textbf\{(\d+-\d+)　法三　([^}]+)\}',block.strip())
+            thirds[m[1]]=r'\three \textbf{'+m[2]+r'}\quad '+block.strip()[m.end():].strip()
+    assert len(thirds)==15
+    parts=[pre+r'\setlength\parskip{1.8pt}\fontsize{10.5}{15.6}\selectfont']
     for i,title in enumerate([t for d in chapters for _,t,n in d.get_toc()],1):
         code=title.split()[0]
         h=boxes[code][1].height*493/boxes[code][1].width
-        s=arrange(i,Path(f'edition/{i}.tex').read_text(),*fast[code],images.get(i,''))
+        s=arrange(i,Path(f'edition/{i}.tex').read_text(),*fast[code])
         s=re.sub(r'\\textbf\{\\color\{a\}(（\d）)\}\\one ',lambda m:r'\one \textbf{'+m[1]+'}',s)
-        # Reserve space so a short continuation keeps the discussion with its variant.
-        split={2,4,5,8,10,11,13,14,17,19,23,25,31,33,35,36,37,48,67,68,91,105,116,118,122,123,124,126,131,132}
-        reserve=r'\enlargethispage{-190bp}' if i in split else ''
-        parts.extend([r'\clearpage\begingroup\label{q'+str(i)+r'}\vspace*{'+str(h+1)+'bp}',reserve,r'\par '+knowledge[i-1],r'\par '+charts.get(code,''),r'\par '+s,windows.get(i,''),r'\par\Needspace{65bp}{\color{note}\textbf{进一步讨论　'+code+r'}}\quad '+deep[code],r'\par\endgroup'])
+        # Keep the solution sequence together, with diagrams and extensions after it.
+        if code in thirds:
+            s+='\n'+thirds[code]
+        if i in images:
+            if i==28: # The first solution explicitly introduces the matrix diagram.
+                s=s.replace(r'\two ','\n'+images[i]+'\n'+r'\two ',1)
+            else:
+                s+='\n'+images[i]+'\n'
+        # Tighten only paragraph and display gaps where a few lines spill over.
+        compact={2,4,8,10,12,13,15,18,19,23,31,32,33,35,36,37,51,67,68,91,113,118,123,126}
+
+        reserve=(r'\fontsize{10.5}{14.5}\selectfont\parskip=1pt\abovedisplayskip=3pt\belowdisplayskip=3pt\abovedisplayshortskip=2pt\belowdisplayshortskip=2pt' if i in compact else '')
+        if i in (2,12,31,32,33,35,51,123,126):
+            reserve+=r'\fontsize{10.5}{14}\selectfont\parskip=0pt\enlargethispage{6bp}'
+        if i in (12,32,51,123,126):
+            reserve+=r'\let\smallskip\relax\abovedisplayskip=2pt\belowdisplayskip=2pt'
+            if i==51:
+                reserve+=r'\jot=1pt'
+                s=s.replace(r'\par ', ' ')
+        parts.extend([r'\clearpage\begingroup\label{q'+str(i)+r'}\vspace*{'+str(h+1)+'bp}',reserve,r'\par '+knowledge[i-1],r'\par '+charts.get(code,''),r'\par '+s,windows.get(i,''),r'\par\Needspace{44bp}{\color{note}\textbf{进一步讨论　'+code+r'}}\quad '+deep[code],r'\par\endgroup'])
     parts.append(r'\end{document}')
     (tmp/'body.tex').write_text('\n'.join(parts))
     subprocess.run(['xelatex','-no-shell-escape','-interaction=nonstopmode','-halt-on-error','body.tex'],cwd=tmp,stdout=subprocess.DEVNULL,check=True)

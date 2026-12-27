@@ -8,7 +8,7 @@ tips={k:(method,s) for k,method,s in (row.split('|',2) for row in Path('shortcut
 rows=['# 135 题检索','', '页码为当前合订本的 PDF 页码。快解栏说明优先看的方法或补充提示，仅适用于所列条件。点击合订本中的知识总结即可跳到相应专题。','']
 entries=[]
 for level,t,n in d.get_toc():
-    if level==1 and n>1:
+    if level==1 and n>2:
         rows+=['','## '+t,'','题号 | 页 | 专题页 | 题目 | 快解','---|---:|---:|---|---']
     if level!=2 or not re.match(r'^\d+-\d+　',t):continue
     k,title=t.split('　',1)
@@ -30,6 +30,8 @@ Path('study/INDEX.md').write_text('\n'.join(rows)+'\n')
 
 # Keep the printed answer page numbers unchanged by appending the guide.
 guide=fitz.open('study/methods.pdf')
+from folios import unnumber
+unnumber(guide)
 assert len(guide)==len(guide.get_toc())==39
 base=len(d)
 toc=d.get_toc()
@@ -52,10 +54,12 @@ for i in range(base+1,len(d)):
                 k=match[0].replace('‑','-')
                 if k in positions:
                     goto(p,fitz.Rect(chars[match.start()]['bbox'])|fitz.Rect(chars[match.end()-1]['bbox']),positions[k])
+from folios import number
+number(d,base)
 d.save('study/DSP-print.pdf',garbage=3,deflate=True)
 final=fitz.open('study/DSP-print.pdf')
 assert len(final)==base+len(guide)
-assert len({link['page'] for p in range(3) for link in final[p].get_links()})==135
+assert len({link['page'] for p in range(1,4) for link in final[p].get_links()})==135
 
 assert all(any(l.get("page")==base+dest(k)-1 for l in final[n-1].get_links()) for k,n in entries)
 print(len(final),sum(len(final[i].get_links()) for i in range(base+1,len(final))))
@@ -72,6 +76,7 @@ for a,b in [(20,23),(31,33)]:
     offset=len(fixed)+1-a
     fixed.insert_pdf(guide,from_page=a-1,to_page=b-1)
     ftoc.extend([2,t,n+offset] for _,t,n in guide.get_toc() if a<=n<=b)
+number(fixed,len(fixed)-7)
 fixed.set_toc(ftoc)
 fixed.save('study/DSP-fixed.pdf',garbage=4,deflate=True)
 print('fixed',len(fixed))

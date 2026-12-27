@@ -23,3 +23,5 @@ openbook.py 读取 edition 下的十二分册底稿、DSP-review.pdf 和修订�
 旧稿与重建前的版本均保留在 Git 历史中。若仅恢复原始源码，可下载 archive/DSP-openbook.bundle 后执行 `git clone -b dsp-openbook DSP-openbook.bundle DSP`。原始分支仍使用同级 attachments 目录。
 
 variant_steps.tex 补充变式推演。study/fixed_examples.tex 为定点例题。study/index.py 同时输出 study/DSP-fixed.pdf。
+
+cover.tex 绘制封面。layout.py 将 angles3.tex、angles4.tex、focus.tex 和 views.tex 中的 15 个法三合入相应题目。study/folios.py 在独立成册后编号，合订前移除分册页码。全部生成后运行 `python study/test_layout.py` 检查封面、章标题字号、方法顺序及页码。目录在第 2 至 4 页。

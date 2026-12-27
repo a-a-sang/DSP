@@ -62,14 +62,9 @@ def build(data):
         if key=='7-4':
             data[str(i)]+=r'以下八根解沿用支撑为 $0$ 至 $8$ 且首尾非零的约定。若允许前面存在纯延迟，还应考虑七阶反对称核再延迟一拍，见题后变式。'
         label=r'{\color{a}\textbf{知识总结　'+key+r'}}\quad '
-        if key in fast:
-            method,tip=fast[key]
-            label+=r'{\color{b}\textbf{快解·'+method+r'}}\quad '+tip+r'\par '
         knowledge.append(label+data[str(i)])
-    snippets=typeset('knowledge',knowledge)
     from revised import questions
     original,boxes=questions()
-    correction=typeset('answer53',[Path('edition/53.tex').read_text()],height=1050)
     extra={}
     for name in ('angles3','angles4','focus','patterns','shortblocks','tails','energy','views'):
         pages=Path(name+'.tex').read_text().split(r'\newpage')
@@ -91,21 +86,12 @@ def build(data):
     assert set(deep)=={t.split()[0] for t in titles}
     variants=dict(row.split('|',1) for row in Path('variants.txt').read_text().splitlines() if row)
     assert set(variants)==set(deep)
+    for part in re.split(r'\n(?=\d+-\d+\|)',Path('variant_steps.tex').read_text().strip()):
+        key,v=part.split('|',1)
+        variants[key]+=r'\par '+v
     for k in deep:
-        deep[k]+=r'\par\smallskip{\color{a}\textbf{变式　'+k+r'}}\quad '+variants[k]
-    discussions=typeset('discussions',[r'{\color{b}\textbf{进一步讨论　'+key+r'}}\quad '+v for key,v in deep.items()],height=700)
+        deep[k]+=r'\par\Needspace{52bp}{\color{variant}\textbf{变式　'+k+r'}}\quad '+variants[k]
     def add(key,level):
-        if key in deep:
-            i=list(deep).index(key)
-            page=out[-1]
-            pix=page.get_pixmap(colorspace=fitz.csGRAY)
-            end=np.where(np.frombuffer(pix.samples,np.uint8).reshape(pix.height,-1).min(axis=1)<245)[0][-1]+12
-            bottom=max(b[3] for b in discussions[i].get_text('blocks'))+6
-            if end+bottom>812:
-                page=out.new_page(width=W,height=H)
-                end=36
-            page.show_pdf_page(fitz.Rect(42.64,end,552.64,end+bottom),discussions,i,clip=fitz.Rect(0,0,510,bottom))
-
         for pdf,i,title in extra.get(key,[]):
             toc.append([level,title,len(out)+1])
             page=out.new_page(width=W,height=H)
@@ -114,12 +100,8 @@ def build(data):
     charts={}
     for f in sorted(Path('.').glob('diagrams*.json')):
         charts.update(json.loads(f.read_text()))
-    if charts:
-        images=typeset('charts',list(charts.values()),height=390)
-        for i,key in enumerate(charts):
-            pix=images[i].get_pixmap(colorspace=fitz.csGRAY)
-            ys=np.where(np.frombuffer(pix.samples,np.uint8).reshape(pix.height,-1).min(axis=1)<250)[0]
-            charts[key]=(images,i,fitz.Rect(0,max(0,ys[0]-4),510,ys[-1]+5))
+    from layout import render
+    body,offsets=render(chapters,tmp,boxes,knowledge,charts,deep,fast)
     out=fitz.open()
     for _ in range(3):out.new_page(width=W,height=H)
     toc=[[1,'逐题速查',1]]
@@ -131,52 +113,16 @@ def build(data):
             toc.append([1 if len(out)==first else 2,title,len(out)+1])
             out.insert_pdf(review,from_page=n-1,to_page=n-1,final=int(n==len(review)))
         add(str(c),2)
-        starts={n-1:title for _,title,n in d.get_toc()}
-        for j,p in enumerate(d):
-            if j in starts and j>0:add(code,3)
-            if j not in starts:
-                out.insert_pdf(d,from_page=j,to_page=j,final=0)
-                continue
-            code=starts[j].split()[0]
+        for _,title,_ in d.get_toc():
+            code=title.split()[0]
             idx=len(entries)
-            entries.append((starts[j],len(out)+1))
-            toc.append([2,*entries[-1]])
-            q,a=[fitz.Rect(x[3])*p.transformation_matrix for x in p.get_xobjects() if not x[2]]
-            s=snippets[idx]
-            clip=fitz.Rect(0,4,510,max(r[3] for r in s.get_text('blocks'))+3)
-            k,box=boxes[starts[j].split()[0]]
-            last=(d,j,a)
-            if idx==52:
-                last=(correction,0,fitz.Rect(0,4,510,max(b[3] for b in correction[0].get_text('blocks'))+3))
-            parts=[(original,k,box),(snippets,idx,clip),last]
-            def factor(doc):
-                return 493/box.width if doc is original else 1
-            height=sum(r.height*factor(doc) for doc,_,r in parts)+18
-            if code in charts:
-                chart=charts[code]
-                if height+chart[2].height+9<859:
-                    parts.insert(2,chart)
-                    height+=chart[2].height+9
-                else:
-                    parts=[*parts[:2],chart]
-                    height=height-last[2].height+chart[2].height
-            if height>855 and parts[-1] is last:
-                parts.pop()
-                height-=last[2].height+9
-            scale=min(1,795/height)
-            assert scale>.91,(idx,scale)
-            page=out.new_page(width=W,height=H)
-            y=min(39,(H-height*scale)/2)
-            for doc,k,r in parts:
-                z=scale*factor(doc)
-                x=(W-r.width*z)/2
-                page.show_pdf_page(fitz.Rect(x,y,W-x,y+r.height*z),doc,k,clip=r)
-                y+=r.height*z+9*scale
-            if parts[-1] is not last:
-                doc,k,r=last
-                page=out.new_page(width=W,height=H)
-                page.show_pdf_page(fitz.Rect(42.64,39,552.64,39+r.height),doc,k,clip=r)
-        add(code,3)
+            entries.append((title,len(out)+1))
+            toc.append([2,title,len(out)+1])
+            k,box=boxes[code]
+            out.insert_pdf(body,from_page=offsets[idx],to_page=offsets[idx+1]-1,final=int(idx==134))
+            page=out[entries[-1][1]-1]
+            page.show_pdf_page(fitz.Rect(51.14,39,544.14,39+493*box.height/box.width),original,k,clip=box,overlay=False)
+            add(code,3)
     outline_index(out,entries)
     out.set_toc(toc,collapse=1)
     out.set_metadata({'title':'数字信号处理 · 开卷速查与逐题详解'})

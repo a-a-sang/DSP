@@ -38,15 +38,43 @@
 \[
  E_H=\frac4{1-1/4}+\frac1{1-1/16}-\frac4{1-1/8}=\frac{64}{35}.
 \]
-反馈部分和的传递函数为 $H-1$，仅去掉首项，能量为 $29/35$。延迟不改能量，故 $\beta=5\sqrt{E_H}=40/\sqrt{35}$。
+记 $P=w$、$Q=P-X$ ，逐一检查各点。令 $t=z^{-1}$。反馈和的响应是 $l_P[n]-\delta[n]$，恰删去 $l_P[0]=1$。两条反馈虽都来自状态，却不能把乘积能量相加当作 Q 的能量。
+\[
+\begin{array}{l|c|c|c}
+\text{位置}&L_i(z)&E_i&\sqrt{E_i}\\\hline
+ P\text{ 及延迟}&H,\ tH,\ t^2H&64/35&8/\sqrt{35}\\
+ \text{反馈一}&3tH/4&(3/4)^2(64/35)=36/35&6/\sqrt{35}\\
+ \text{反馈二}&-t^2H/8&(1/8)^2(64/35)=1/35&1/\sqrt{35}\\
+ Q&H-1&64/35-1=29/35&\sqrt{29}/\sqrt{35}
+\end{array}
+\]
+其中 $P$ 也是输出。按题意将最大二范数再乘五，故
+\[
+ \beta=5\max_i\sqrt{E_i}=40/\sqrt{35},\qquad 1/\beta=\sqrt{35}/40 .
+\]
 
 \textbf{法二}\quad 无须求出响应序列。将全极点分母系数 $a_1=-3/4,a_2=1/8$ 代入二阶能量式，直接得
 \[
  E_H=\frac{9/8}{(7/8)(15/8)(3/8)}=\frac{64}{35}.
 \]
-输入乘 $1/\beta$，反馈系数不变，输出再乘 $\beta$。各误差加在乘积之后，输入缩放和两反馈共三项均须经过恢复增益，最后一次舍入直接进入输出，
+输入乘 $1/\beta$，反馈系数不变，输出再乘 $\beta$。\figstart
+\tikzset{sum/.style={circle,draw,inner sep=1pt},del/.style={draw=a,fill=a!5,inner sep=2pt}}
+\node[sum](A)at(0,0){$+$};\node[above]at(0,.26){$P$};
+\node[sum](Q)at(-1,-1.6){$+$};\node[left]at(-1.24,-1.6){$Q$};
+\draw[->](-4,0)node[left]{$x$}--node[above]{$1/\beta\ {\color{b}+e_{0}}$}(A);
+\draw[->](Q)--(-1,-.42)--(0,-.42)--(A);
+\draw[->](A)--(2,0)node[above]{$\widetilde w$};
+\node[del](d) at (2,-.8){$z^{-1}$};\node[del](e) at (2,-2.4){$z^{-1}$};
+\draw[->](2,0)--(d);\draw[->](d)--(e);\draw(e)--(2,-3.2);
+\fill(2,0)circle(1.4pt);\fill(2,-1.6)circle(1.4pt);
+\draw[->](2,-1.6)--(Q);
+\node[above] at (.55,-1.6){$0.75\ {\color{b}+e_{1}}$};
+\draw[->](2,-3.2)--node[above]{$-0.125\ {\color{b}+e_{2}}$}(-1,-3.2)--(Q);
+\draw[->](2,0)--node[above]{$\beta\ {\color{b}+e_{R}}$}(6,0)node[right]{$y$};
+\figend
+各误差加在乘积之后，输入缩放和两反馈共三项均须经过恢复增益，最后一次舍入直接进入输出，
 \[
- G_{1,2,3}=\beta H,\quad E_{1,2,3}=\beta^2E_H;\qquad G_4=1,\quad E_4=1.
+ G_{0,1,2}=\beta H,\quad E_{0,1,2}=\beta^2E_H;\qquad G_R=1,\quad E_R=1.
 \]
 独立白噪声各乘通路能量再相加，得
 \[

@@ -26,44 +26,81 @@
 \end{tikzpicture}
 \end{center}
 
-\textbf{（2）法一}\quad 分别对 $1/D,H$ 展开，非负下标上 $l_w[n]=-3(0.3)^n+4(0.4)^n$，$h[n]=-13(0.3)^n+14(0.4)^n$。两项平方的交叉项公比均为 $0.12$，
+\textbf{（2）法一}\quad 先在原图标 A 为状态 $w$，Q 为两反馈乘积之和，C 为前馈求和输出。令 $t=z^{-1}$，$D=1-0.7t+0.12t^2$。从输入到 A 的通路是 $1/D$。纯延迟不改能量，乘常数后能量乘该常数的平方。用二阶公式得
 \[
- \begin{aligned}
- E_w&=\frac9{0.91}+\frac{16}{0.84}-\frac{24}{0.88}=\frac{5000}{3003},&
- \beta_w&=5\sqrt{E_w}\approx6.451747,\\
- E_H&=\frac{169}{0.91}+\frac{196}{0.84}-\frac{364}{0.88}=\frac{1250}{231},&
- \beta_y&=5\sqrt{E_H}\approx11.630850.
- \end{aligned}
+ E_w=\frac{1+a_2}{(1-a_2)[(1+a_2)^2-a_1^2]}=5000/3003,\qquad
+ E_C=E_w\left(b_0^2+b_1^2-\frac{2a_1b_0b_1}{1+a_2}\right)=1250/231.
 \]
-反馈和去掉状态首项，能量更小。一次性方案输入除以 $\beta_y$，输出乘 $\beta_y$，中间系数不变。
+Q 的响应由状态响应减去首项 $\delta[n]$ 得到。C 的两支路来自同一输入，故上式保留交叉项。
+\[
+\begin{array}{l|c|c|c}
+\text{原图位置}&L_i(z)=V_i(z)/X(z)&E_i=\sum_n |l_i[n]|^2&5\sqrt{E_i}\\\hline
+ A,\ \text{两级延迟}&1/D,\ t/D,\ t^2/D&5000/3003 & 6.4517\\
+ \text{反馈一}&0.7 t/D&(0.7)^2E_w&4.5162\\
+ \text{反馈二}&-0.12 t^2/D&(-0.12)^2E_w&0.7742\\
+ Q&1/D-1&E_w-1&4.0774\\
+ \text{直通乘积}&1/D&(1)^2E_w&6.4517\\
+ \text{延迟前馈}&t/D&(1)^2E_w&6.4517\\
+ C&(1 +1 t)/D&1250/231&11.6311
+\end{array}
+\]
+一次性压缩取全表最大值 $\beta=\beta_y=5\sqrt{1250/231}$。输入除以它，输出乘回它。\figstart
+\tikzset{sum/.style={circle,draw,inner sep=1pt},del/.style={draw=a,fill=a!5,inner sep=2pt}}
+\node[sum](A)at(0,0){$+$};\node[above]at(0,.26){$A$};
+\node[sum](Q)at(-1,-1.6){$+$};\node[left]at(-1.24,-1.6){$Q$};
+\draw[->](-4,0)node[left]{$x$}--node[above]{$1/\beta\ {\color{b}+e_{0}}$}(A);
+\draw[->](Q)--(-1,-.42)--(0,-.42)--(A);
+\draw[->](A)--(2,0)node[above]{$\widetilde w$};
+\node[del](d) at (2,-.8){$z^{-1}$};\node[del](e) at (2,-2.4){$z^{-1}$};
+\draw[->](2,0)--(d);\draw[->](d)--(e);\draw(e)--(2,-3.2);
+\fill(2,0)circle(1.4pt);\fill(2,-1.6)circle(1.4pt);
+\draw[->](2,-1.6)--(Q);
+\node[above] at (.55,-1.6){$0.7\ {\color{b}+e_{1}}$};
+\draw[->](2,-3.2)--node[above]{$-0.12\ {\color{b}+e_{2}}$}(-1,-3.2)--(Q);
+\node[sum](C) at(7,0){$+$};\node[above]at(7,.26){$C$};
+\draw[->](2,0)--node[above]{$1$}(C);
+\draw[->](2,-1.6)--node[above]{$1$}(7,-1.6)--(C);
+\draw[->](C)--node[above]{$\beta\ {\color{b}+e_{R}}$}(10,0)node[right]{$y$};
+\figend
+逐节点时，状态支路只需 $\beta_w=5\sqrt{5000/3003}$，输出仍需 $\beta_y$。两者的比决定跨节点的乘法系数。
 
 \textbf{法二}\quad 观察两前馈相等，令 $R_1=\sum_n l_w[n]l_w[n-1]$。由递推式有 $R_1=0.7E_w-0.12R_1$，故 $E_H=2(E_w+R_1)=13E_w/4$。逐节点方案两前馈都应乘 $r=\beta_w/\beta_y=2/\sqrt{13}$。
-\begin{center}
-\begin{tikzpicture}[>=stealth]
-\node[draw,circle,inner sep=1pt](a) at (0,0){$+$};
-\node[draw,circle,inner sep=1pt](b) at (5,0){$+$};
-\draw[->](-2,0) node[left]{$x$}--node[above]{$1/\beta_w$}(a);
-\draw[->](a)--(2.5,0) node[above]{$\widetilde w$}--node[above]{$r$}(b);
-\draw[->](b)--node[above]{$\beta_y$}(7,0) node[right]{$y$};
-\draw[->](2.5,0)--node[right]{$z^{-1}$}(2.5,-1);
-\draw[->](2.5,-1)--node[right]{$z^{-1}$}(2.5,-2);
-\draw[->](2.5,-1)--node[above]{$0.7$}(0,-1)--(a);
-\draw[->](2.5,-2)--node[above]{$-0.12$}(-.8,-2)--(a);
-\draw[->](2.5,-1)--node[above]{$r$}(5,-1)--(b);
-\end{tikzpicture}
-\end{center}
 
-\textbf{（3）}令 $q=2^{-2B}/12$。独立源的输出方差为各通路能量乘 $q$ 之和。一次性方案输入缩放和两反馈误差同路，末端恢复另计，
+
+这里 $r=\beta_w/\beta_y$，橙色误差加在乘积之后。
+\figstart
+\tikzset{sum/.style={circle,draw,inner sep=1pt},del/.style={draw=a,fill=a!5,inner sep=2pt}}
+\node[sum](A)at(0,0){$+$};\node[above]at(0,.26){$A$};
+\node[sum](Q)at(-1,-1.6){$+$};\node[left]at(-1.24,-1.6){$Q$};
+\draw[->](-4,0)node[left]{$x$}--node[above]{$1/\beta_w\ {\color{b}+e_{0}}$}(A);
+\draw[->](Q)--(-1,-.42)--(0,-.42)--(A);
+\draw[->](A)--(2,0)node[above]{$\widetilde w$};
+\node[del](d) at (2,-.8){$z^{-1}$};\node[del](e) at (2,-2.4){$z^{-1}$};
+\draw[->](2,0)--(d);\draw[->](d)--(e);\draw(e)--(2,-3.2);
+\fill(2,0)circle(1.4pt);\fill(2,-1.6)circle(1.4pt);
+\draw[->](2,-1.6)--(Q);
+\node[above] at (.55,-1.6){$0.7\ {\color{b}+e_{1}}$};
+\draw[->](2,-3.2)--node[above]{$-0.12\ {\color{b}+e_{2}}$}(-1,-3.2)--(Q);
+\node[sum](C) at(7,0){$+$};\node[above]at(7,.26){$C$};
+\draw[->](2,0)--node[above]{$r\ {\color{b}+e_{3}}$}(C);
+\draw[->](2,-1.6)--node[above]{$r\ {\color{b}+e_{4}}$}(7,-1.6)--(C);
+\draw[->](C)--node[above]{$\beta_y\ {\color{b}+e_{R}}$}(10,0)node[right]{$y$};
+\figend
+\textbf{（3）}每个独立源方差为 $\frac{2^{-2B}}{12}$，分别乘以各自的通路能量后相加。一次性方案输入缩放和两反馈误差同路，末端恢复另计，
 \[
- G_{1,2,3}=\beta_yH,\quad E_{1,2,3}=\beta_y^2E_H;\qquad G_4=1,\quad E_4=1.
+ G_{0,1,2}=\beta_yH,\quad E_{0,1,2}=\beta_y^2E_H;\qquad G_R=1,\quad E_R=1.
 \]
 逐节点时 $r\beta_y=\beta_w$，两前馈不再是单位增益，
 \[
- G_{1,2,3}=\beta_wH,\quad E_{1,2,3}=\beta_w^2E_H;\quad
- G_{4,5}=\beta_y,\quad E_{4,5}=\beta_y^2;\quad G_6=1,\quad E_6=1.
+ G_{0,1,2}=\beta_wH,\quad E_{0,1,2}=\beta_w^2E_H;\quad
+ G_{3,4}=\beta_y,\quad E_{3,4}=\beta_y^2;\quad G_R=1,\quad E_R=1.
 \]
 \[
- \sigma_{\rm once}^2=(3\beta_y^2E_H+1)q,\qquad
- \sigma_{\rm dist}^2=(3\beta_w^2E_H+2\beta_y^2+1)q.
+ \begin{aligned}
+ \sigma_{\rm once}^2&=\left[3\cdot25\left(\frac{1250}{231}\right)^2+1\right]\frac{2^{-2B}}{12}
+ \approx2197.1264\,\frac{2^{-2B}}{12},\\
+ \sigma_{\rm dist}^2&=\left[3\cdot25\frac{5000}{3003}\frac{1250}{231}+50\frac{1250}{231}+1\right]\frac{2^{-2B}}{12}
+ \approx947.2940\,\frac{2^{-2B}}{12}.
+ \end{aligned}
 \]
 因 $3(E_H-E_w)>2$，逐节点方案减少的状态噪声超过新增的前馈噪声，故总方差更低。

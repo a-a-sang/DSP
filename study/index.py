@@ -16,17 +16,21 @@ for level,t,n in d.get_toc():
     v='—'
     if k in tips:
         method,tip=tips[k]
-        assert '快解·'+method in d[n-1].get_text(),k
-        v='**'+method+'**　'+tip
+        assert '知识总结' in d[n-1].get_text(),k
+        v='**法一：快解**　'+tip
     rows.append(f'{k} | {n} | {len(d)+dest(k)} | {title} | {v}')
 assert len(entries)==135 and set(tips)<=dict(entries).keys()
-assert sum(p.get_text().count('快解·') for p in d)==len(tips)
+for j,(key,start) in enumerate(entries):
+    stop=entries[j+1][1] if j+1<len(entries) else len(d)+1
+    body=''.join(d[n-1].get_text() for n in range(start,stop)).split('进一步讨论')[0]
+    assert body.count('法一：快解')==1 and '快解·' not in body,key
+    if '法二' in body:assert body.index('法二')>body.index('法一：快解'),key
 print(len(d),len(entries),Counter(m for m,s in tips.values()))
 Path('study/INDEX.md').write_text('\n'.join(rows)+'\n')
 
 # Keep the printed answer page numbers unchanged by appending the guide.
 guide=fitz.open('study/methods.pdf')
-assert len(guide)==len(guide.get_toc())==36
+assert len(guide)==len(guide.get_toc())==39
 base=len(d)
 toc=d.get_toc()
 d.insert_pdf(guide)
@@ -58,3 +62,16 @@ print(len(final),sum(len(final[i].get_links()) for i in range(base+1,len(final))
 
 assert sum(len(final[i].get_links()) for i in range(base+1,len(final)))>80
 assert {n-1 for k,n in entries} == {l['page'] for i in range(base+1,len(final)) for l in final[i].get_links()}
+
+# The chapter printout includes the original question pages and seven worked sheets.
+import zipfile
+with zipfile.ZipFile('DSP-chapters.zip') as z:
+    fixed=fitz.open(stream=z.read('DSP-11.pdf'),filetype='pdf')
+ftoc=fixed.get_toc()
+for a,b in [(20,23),(31,33)]:
+    offset=len(fixed)+1-a
+    fixed.insert_pdf(guide,from_page=a-1,to_page=b-1)
+    ftoc.extend([2,t,n+offset] for _,t,n in guide.get_toc() if a<=n<=b)
+fixed.set_toc(ftoc)
+fixed.save('study/DSP-fixed.pdf',garbage=4,deflate=True)
+print('fixed',len(fixed))

@@ -42,27 +42,43 @@
 \]
 七位约为 $44.61\,\mathrm{dB}$，八位约为 $50.63\,\mathrm{dB}$，故 $B_{\min}=8$，含符号位共九位。
 
-\textbf{法二及（4）}\quad 同分母的不同节点可共用二阶能量式，
+\textbf{（4）}先在原图标 A 为状态 $w$，Q 为两反馈乘积之和，C 为前馈求和输出。令 $t=z^{-1}$，$D=1-0.5t+0.04t^2$。从输入到 A 的通路是 $1/D$。纯延迟不改能量，乘常数后能量乘该常数的平方。用二阶公式得
 \[
- G=\frac{b_0+b_1t}{D},\qquad
- E=\frac{1.04(b_0^2+b_1^2)+b_0b_1}{0.96\cdot1.54\cdot0.54}.
+ E_w=\frac{1+a_2}{(1-a_2)[(1+a_2)^2-a_1^2]}=8125/6237,\qquad
+ E_C=E_w\left(b_0^2+b_1^2-\frac{2a_1b_0b_1}{1+a_2}\right)=3125/1386.
 \]
-代 $(1,0.5)$ 得 $E_H$，代 $(1,0)$ 得 $E_w$。由卷积内积界取五倍二范数，反馈和少掉状态首项，故
+Q 的响应由状态响应减去首项 $\delta[n]$ 得到。C 的两支路来自同一输入，故上式保留交叉项。
 \[
- \beta=\max(5\sqrt{E_w},5\sqrt{E_H})\approx\max(5.7068,7.5078)=7.5078.
+\begin{array}{l|c|c|c}
+\text{原图位置}&L_i(z)=V_i(z)/X(z)&E_i=\sum_n |l_i[n]|^2&5\sqrt{E_i}\\\hline
+ A,\ \text{两级延迟}&1/D,\ t/D,\ t^2/D&8125/6237 & 5.7068\\
+ \text{反馈一}&0.5 t/D&(0.5)^2E_w&2.8534\\
+ \text{反馈二}&-0.04 t^2/D&(-0.04)^2E_w&0.2283\\
+ Q&1/D-1&E_w-1&2.7509\\
+ \text{直通乘积}&1/D&(1)^2E_w&5.7068\\
+ \text{延迟前馈}&0.5 t/D&(0.5)^2E_w&2.8534\\
+ C&(1 +0.5 t)/D&3125/1386&7.5078
+\end{array}
 \]
-输入改为 $X/\beta$，原反馈、前馈不变，末端乘 $\beta$。若再问此时噪声，输入缩放也舍入，故原系数 $2E_H+1$ 变为 $3\beta^2E_H+\beta^2+1$。
-\begin{center}
-\begin{tikzpicture}[>=stealth]
-\node[draw,circle,inner sep=1pt](a) at (0,0){$+$};
-\node[draw,circle,inner sep=1pt](b) at (5,0){$+$};
-\draw[->](-2,0) node[left]{$x$}--node[above]{$1/\beta$}(a);
-\draw[->](a)--(2.5,0) node[above]{$\widetilde w$}--node[above]{$1$}(b);
-\draw[->](b)--node[above]{$\beta$}(7,0) node[right]{$y$};
-\draw[->](2.5,0)--node[right]{$z^{-1}$}(2.5,-1);
-\draw[->](2.5,-1)--node[right]{$z^{-1}$}(2.5,-2);
-\draw[->](2.5,-1)--node[above]{$0.5$}(0,-1)--(a);
-\draw[->](2.5,-2)--node[above]{$-0.04$}(-.8,-2)--(a);
-\draw[->](2.5,-1)--node[above]{$0.5$}(5,-1)--(b);
-\end{tikzpicture}
-\end{center}
+C 的能量最大，故 $\beta=5\sqrt{3125/1386}\approx7.5078$。
+输入改为 $X/\beta$，原反馈、前馈不变，末端乘 $\beta$。若再问此时噪声，输入缩放也舍入，三源经过 $\beta H$，前馈误差经过 $\beta$，末端误差直达输出，故
+\[\sigma_f^2=(3\beta^2 E_H+\beta^2+1)\frac{2^{-2B}}{12}.\]
+
+\figstart
+\tikzset{sum/.style={circle,draw,inner sep=1pt},del/.style={draw=a,fill=a!5,inner sep=2pt}}
+\node[sum](A)at(0,0){$+$};\node[above]at(0,.26){$A$};
+\node[sum](Q)at(-1,-1.6){$+$};\node[left]at(-1.24,-1.6){$Q$};
+\draw[->](-4,0)node[left]{$x$}--node[above]{$1/\beta\ {\color{b}+e_{0}}$}(A);
+\draw[->](Q)--(-1,-.42)--(0,-.42)--(A);
+\draw[->](A)--(2,0)node[above]{$\widetilde w$};
+\node[del](d) at (2,-.8){$z^{-1}$};\node[del](e) at (2,-2.4){$z^{-1}$};
+\draw[->](2,0)--(d);\draw[->](d)--(e);\draw(e)--(2,-3.2);
+\fill(2,0)circle(1.4pt);\fill(2,-1.6)circle(1.4pt);
+\draw[->](2,-1.6)--(Q);
+\node[above] at (.55,-1.6){$0.5\ {\color{b}+e_{1}}$};
+\draw[->](2,-3.2)--node[above]{$-0.04\ {\color{b}+e_{2}}$}(-1,-3.2)--(Q);
+\node[sum](C) at(7,0){$+$};\node[above]at(7,.26){$C$};
+\draw[->](2,0)--node[above]{$1$}(C);
+\draw[->](2,-1.6)--node[above]{$0.5\ {\color{b}+e_{4}}$}(7,-1.6)--(C);
+\draw[->](C)--node[above]{$\beta\ {\color{b}+e_{R}}$}(10,0)node[right]{$y$};
+\figend

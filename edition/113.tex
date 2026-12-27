@@ -42,7 +42,7 @@ $W=X-0.75tW-0.125t^2W,\ Y=7W+2.75tW$ 连接。
  G_{3,4}=1,\quad E_{3,4}=1,\qquad
  \sigma_f^2=(2E_H+2)\frac{2^{-2B}}{12}.
 \]
-其中 $2^{-2B}/12$ 是一步宽的均匀舍入误差方差。暂按题设不计大系数编码与溢出。稳态余弦功率为峰值平方的一半，取 $c=1/2$，
+其中 $\frac{2^{-2B}}{12}$ 是一步宽的均匀舍入误差方差。暂按题设不计大系数编码与溢出。稳态余弦功率为峰值平方的一半，取 $c=1/2$，
 \[
  P_s=\frac{75.8125}{2(1.3125)(1.75)}\approx16.50340136,\quad
  B\ge\frac12\log_2\frac{10^6(2E_H+2)}{12P_s}.
@@ -56,23 +56,45 @@ $B=9,10$ 对应功率比分别约 $4.51\times10^5,1.81\times10^6$，故最少十
 \]
 依次代 $(7,2.75),(1,0)$ 得输出能量 $E_H$ 和状态能量 $64/35$。
 
-\textbf{（3）}由卷积的柯西界 $|v[n]|\le\|l\|_2\|x\|_2$，按题意取五倍二范数。反馈和只少状态首项，延迟不改范数，
+\textbf{（3）}先在原图标 A 为状态 $w$，Q 为两反馈乘积之和，C 为前馈求和输出。令 $t=z^{-1}$，$D=1+0.75t+0.125t^2$。从输入到 A 的通路是 $1/D$。纯延迟不改能量，乘常数后能量乘该常数的平方。用二阶公式得
 \[
- \beta_w=5\sqrt{64/35}\approx6.7612,\qquad
- \beta_y=5\sqrt{5932/105}\approx37.5817.
+ E_w=\frac{1+a_2}{(1-a_2)[(1+a_2)^2-a_1^2]}=64/35,\qquad
+ E_C=E_w\left(b_0^2+b_1^2-\frac{2a_1b_0b_1}{1+a_2}\right)=5932/105.
 \]
-统一取 $\beta=\beta_y$，令 $\widetilde W=X/\beta-0.75t\widetilde W-0.125t^2\widetilde W$，输出为 $\beta(7+2.75t)\widetilde W$。若改为逐节点缩放，输入除以 $\beta_w$，两前馈系数都乘 $\beta_w/\beta_y$，输出仍乘 $\beta_y$。
-\begin{center}
-\begin{tikzpicture}[>=stealth]
-\node[draw,circle,inner sep=1pt](a) at (0,0){$+$};
-\node[draw,circle,inner sep=1pt](b) at (5,0){$+$};
-\draw[->](-2,0) node[left]{$x$}--node[above]{$1/\beta$}(a);
-\draw[->](a)--(2.5,0) node[above]{$\widetilde w$}--node[above]{$7$}(b);
-\draw[->](b)--node[above]{$\beta$}(7,0) node[right]{$y$};
-\draw[->](2.5,0)--node[right]{$z^{-1}$}(2.5,-1);
-\draw[->](2.5,-1)--node[right]{$z^{-1}$}(2.5,-2);
-\draw[->](2.5,-1)--node[above]{$-0.75$}(0,-1)--(a);
-\draw[->](2.5,-2)--node[above]{$-0.125$}(-.8,-2)--(a);
-\draw[->](2.5,-1)--node[above]{$2.75$}(5,-1)--(b);
-\end{tikzpicture}
-\end{center}
+Q 的响应由状态响应减去首项 $\delta[n]$ 得到。C 的两支路来自同一输入，故上式保留交叉项。
+\[
+\begin{array}{l|c|c|c}
+\text{原图位置}&L_i(z)=V_i(z)/X(z)&E_i=\sum_n |l_i[n]|^2&5\sqrt{E_i}\\\hline
+ A,\ \text{两级延迟}&1/D,\ t/D,\ t^2/D&64/35 & 6.7612\\
+ \text{反馈一}&-0.75 t/D&(-0.75)^2E_w&5.0709\\
+ \text{反馈二}&-0.125 t^2/D&(-0.125)^2E_w&0.8452\\
+ Q&1/D-1&E_w-1&4.5513\\
+ \text{直通乘积}&7/D&(7)^2E_w&47.3286\\
+ \text{延迟前馈}&2.75 t/D&(2.75)^2E_w&18.5934\\
+ C&(7 +2.75 t)/D&5932/105&37.5817
+\end{array}
+\]
+两个前馈增益均大于一。$7w[n]$ 与 $2.75w[n-1]$ 在输出相加时有抵消，因此最大值出现在求和之前。按各乘积也须落在给定字长内的实现，
+\[
+ \beta=5\sqrt{\max(448/5,484/35,5932/105)}=8\sqrt{35}\approx47.3286.
+\]
+分母反馈不变，输入除以 $\beta$，求和后再恢复 $\beta$。若两乘积一直保留扩展位，仅在加法器输出处缩回原字长，才可只比较 A、Q、C，得 $5\sqrt{5932/105}\approx37.5817$。这两种硬件条件须分开。
+
+\figstart
+\tikzset{sum/.style={circle,draw,inner sep=1pt},del/.style={draw=a,fill=a!5,inner sep=2pt}}
+\node[sum](A)at(0,0){$+$};\node[above]at(0,.26){$A$};
+\node[sum](Q)at(-1,-1.6){$+$};\node[left]at(-1.24,-1.6){$Q$};
+\draw[->](-4,0)node[left]{$x$}--node[above]{$1/\beta\ {\color{b}+e_{0}}$}(A);
+\draw[->](Q)--(-1,-.42)--(0,-.42)--(A);
+\draw[->](A)--(2,0)node[above]{$\widetilde w$};
+\node[del](d) at (2,-.8){$z^{-1}$};\node[del](e) at (2,-2.4){$z^{-1}$};
+\draw[->](2,0)--(d);\draw[->](d)--(e);\draw(e)--(2,-3.2);
+\fill(2,0)circle(1.4pt);\fill(2,-1.6)circle(1.4pt);
+\draw[->](2,-1.6)--(Q);
+\node[above] at (.55,-1.6){$-0.75\ {\color{b}+e_{1}}$};
+\draw[->](2,-3.2)--node[above]{$-0.125\ {\color{b}+e_{2}}$}(-1,-3.2)--(Q);
+\node[sum](C) at(7,0){$+$};\node[above]at(7,.26){$C$};
+\draw[->](2,0)--node[above]{$7\ {\color{b}+e_{3}}$}(C);
+\draw[->](2,-1.6)--node[above]{$2.75\ {\color{b}+e_{4}}$}(7,-1.6)--(C);
+\draw[->](C)--node[above]{$\beta\ {\color{b}+e_{R}}$}(10,0)node[right]{$y$};
+\figend

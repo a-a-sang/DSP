@@ -1,0 +1,116 @@
+\topic{全通系统　同一个频响，两种误差通路}
+\q{11-1、11-2}令 $t=z^{-1}$，$a=re^{j\theta}$，$0<r<1$。把共轭因子配成实系数，写 $c=2r\cos\theta$，
+\[
+ H=\frac{(t-a)(t-a^*)}{(1-at)(1-a^*t)}
+ =\frac{r^2-ct+t^2}{1-ct+r^2t^2}=\frac{N}{D}.
+\]
+在单位圆上 $N=t^2D^*$，所以 $|H|=1$。只考虑四个非平凡实乘，均在相加前舍入一次。每个误差方差为 $\frac{2^{-2B}}{12}$，彼此独立。若某个系数恰为零或单位增益，须按实际乘法重数。
+\begin{center}
+\begin{tikzpicture}[>=stealth,x=1cm,y=1cm]
+\tikzset{box/.style={draw=a,minimum width=1cm,minimum height=.65cm},sum/.style={circle,draw,inner sep=1pt}}
+\node[left] at (0,0){直接 I 型};
+\node[box](n)at(2,0){$N$};\node[sum](s)at(4,0){$+$};
+\node[box](d)at(6,0){$1/D$};
+\draw[->](0,0)node[above]{$x$}--(n);\draw[->](n)--(s);\draw[->](s)--(d);\draw[->](d)--(8,0)node[right]{$y$};
+\draw[->,b](4,1)node[above]{$e_1+e_2+e_3+e_4$}--(s);
+\node[left] at (0,-2.3){直接 II 型};
+\node[sum](u)at(1,-2.3){$+$};\node[box](v)at(3,-2.3){$1/D$};
+\node[box](w)at(5,-2.3){$N$};\node[sum](k)at(7,-2.3){$+$};
+\draw[->](0,-2.3)node[above]{$x$}--(u);\draw[->](u)--(v);\draw[->](v)--node[above]{$A$}(w);\draw[->](w)--(k);\draw[->](k)--(8,-2.3)node[right]{$y$};
+\draw[b,->](1,-1.2)node[above]{$e_1+e_2$}--(u);
+\draw[b,->](7,-1.2)node[above]{$e_3+e_4$}--(k);
+\end{tikzpicture}
+\end{center}
+图中把到输出的通路相同的误差移到同一个加法器。直接 I 型中，$Dy=Nx+e_1+e_2+e_3+e_4$。直接 II 型则有 $Dw=x+e_1+e_2$，$y=Nw+e_3+e_4$。关键区别在于后两项是否还要经过反馈。
+\[
+ E_{1/D}=\frac{1+r^2}{(1-r^2)[(1+r^2)^2-c^2]}
+ =\frac{1+r^2}{(1-r^2)(1-2r^2\cos2\theta+r^4)},\qquad E_H=1 .
+\]
+直接 I 型的四源同走 $1/D$，直接 II 型的两源走 $H$、两源直达。于是
+\[
+ \sigma_{\mathrm I}^2=4E_{1/D}\frac{2^{-2B}}{12},\qquad
+ \sigma_{\mathrm {II}}^2=(2E_H+2)\frac{2^{-2B}}{12}=4\frac{2^{-2B}}{12}.
+\]
+当 $r$ 趋近一，全极点部分在极点角附近放大噪声，直接 II 型的反馈误差却同时经过分子，输出噪声功率与 $r$ 无关。
+\q{若再问直接 II 型的压缩}输入到 A 和两级延迟的能量为 $E_{1/D}$，两反馈乘积为 $c^2E_{1/D},r^4E_{1/D}$，反馈和为 $E_{1/D}-1$。三条前馈分别为 $r^4E_{1/D},c^2E_{1/D},E_{1/D}$，输出为一。若求和用宽累加器，只检查各乘积和最终和，五倍准则给 $\beta=5\sqrt{\max(1,c^2)E_{1/D}}$。当 $|c|>1$，不能只看状态和输出。
+\newpage
+\topic{直接 II 型、级联和并联　压缩与噪声分别比较}
+\q{11-7、11-8、11-11}取 $t=z^{-1}$，题给 $H=(1-t)/(1-0.3t-0.4t^2)$。因 $D=(1-0.8t)(1+0.5t)$，有
+\[
+ \frac1D=\frac{8/13}{1-0.8t}+\frac{5/13}{1+0.5t},\qquad
+ H=\frac{-2/13}{1-0.8t}+\frac{15/13}{1+0.5t}.
+\]
+两路来自同一输入。分别用 $(u,v)=(8/13,5/13),(-2/13,15/13)$ 代入
+\[
+ \sum_{n\ge0}[u(0.8)^n+v(-0.5)^n]^2
+ =\frac{u^2}{0.36}+\frac{v^2}{0.75}+\frac{2uv}{1.4}
+\]
+恰得 $E_{1/D}=E_H=100/63$。下面设 $F=1/(1+0.5t)$，$J=1/(1-0.8t)$，$K=(1-t)J$。各行均由输入起算，延迟前后能量相等。
+\begin{center}
+\begin{tabular}{llcc}
+\toprule 结构与位置 & $L_i(z)$ & $E_i$ & $\sqrt{E_i}$\\\midrule
+直接 II 型 A 状态 & $1/D$ & $100/63$ & $10/\sqrt{63}$\\
+反馈乘积及反馈和 & $0.3t/D,0.4t^2/D,1/D-1$ & $9/63,16/63,37/63$ & 均小于一\\
+B 输出 & $H$ & $100/63$ & $10/\sqrt{63}$\\\midrule
+级联 A 第一级 & $F$ & $4/3$ & $2/\sqrt3$\\
+B 第二级状态 & $FJ$ & $100/63$ & $10/\sqrt{63}$\\
+C 输出 & $FK=H$ & $100/63$ & $10/\sqrt{63}$\\\midrule
+并联 A 上路先反馈 & $J$ & $25/9$ & $5/3$\\
+上路加权后 & $-2J/13$ & $100/1521$ & $10/39$\\
+下路先乘常数 & $15/13$ & $225/169$ & $15/13$\\
+B 下路反馈后 & $15F/13$ & $300/169$ & $30/(13\sqrt3)$\\
+C 输出 & $H$ & $100/63$ & $10/\sqrt{63}$\\\bottomrule
+\end{tabular}
+\end{center}
+级联、并联的反馈乘积系数模均小于一，能量为各自状态能量乘 $0.25$ 或 $0.64$。比较每组最大值，纯二范数下三者依次取 $10/\sqrt{63},10/\sqrt{63},5/3$。若题给五倍裕量，则分别取 $50/\sqrt{63},50/\sqrt{63},25/3$。输入乘倒数，末端恢复。
+\q{回到未缩放图}直接型两反馈误差都走 $H$。级联第一级误差走 $H$，第二级误差走 $K$，其中 $E_K=1+0.2^2/0.36=10/9$。并联上路的反馈误差走 $-2J/13$、后乘误差直达，下路两个误差均走 $F$。故
+\[
+\begin{aligned}
+ \sigma_{\rm II}^2&=2\cdot\frac{100}{63}\frac{2^{-2B}}{12},&
+ \sigma_{\text{串}}^2&=\left(\frac{100}{63}+\frac{10}{9}\right)\frac{2^{-2B}}{12},\\
+ \sigma_{\text{并}}^2&=\left(\frac{100}{1521}+1+2\cdot\frac43\right)\frac{2^{-2B}}{12}.
+\end{aligned}
+\]
+常数 $k$ 放在一阶反馈前时，两个误差都走 $1/(1-pt)$。放在后面时，两条通路分别为 $k/(1-pt)$ 与一。比较 $2/(1-p^2)$ 和 $k^2/(1-p^2)+1$，当 $k^2>1+p^2$ 时前置噪声较小。
+\newpage
+\topic{A/D 接线　按位权画出两种缩放}
+\q{11-5、11-6}六位补码接八位补码，输入为 $[-a,a]$ 上的均匀白信号，方差为三，A/D 满量程为 $\pm1$。由 $a^2/3=3$ 得 $a=3$。模拟放大倍数最大为 $1/3$，此时有用信号功率为 $3/9=1/3$。六位含符号位，故
+\[
+ \sigma_{AD}^2=\frac{2^{-2\cdot5}}{12},\qquad
+ 10\log_{10}\frac{1/3}{2^{-10}/12}=10\log_{10}4096\approx36.12\ {\rm dB}.
+\]
+对 $H=1/(1-0.75z^{-1})$，状态就是输出。延迟不改范数，反馈乘积的两范数均为状态的 $0.75$ 倍。冲激响应为 $(0.75)^nu[n]$，故
+\[
+ \|h\|_1=4,\quad E_H=\frac1{1-0.75^2}=\frac{16}7,\quad
+ \|h\|_2=\frac4{\sqrt7}.
+\]
+保证满幅输入不过载取 $\beta=4$。若另按纯二范数归一化，向上取可移位的二次幂得 $\beta=2$，它不保证任意满幅输入都安全。
+\begin{center}
+\begin{tikzpicture}[x=.98cm,y=1cm,>=stealth]
+\foreach \offset/\shift/\div in {0/0/4,8.9/1/2}{
+\begin{scope}[xshift=\offset cm]
+\node at (3.5,2.65){输入乘 $1/\div$};
+\foreach \i in {0,...,7}{\node[draw,minimum width=.91cm,inner sep=1pt,minimum height=.58cm](d\i)at(\i,0){$c_{\i}$};}
+\foreach \i in {0,...,5}{\node[draw=a,minimum width=.91cm,inner sep=1pt,minimum height=.58cm](u\i)at(\i+\shift,1.8){$b_{\i}$};}
+\foreach \i in {0,...,4}{\pgfmathtruncatemacro{\k}{\i+\shift}\draw[->,a](u\i)--(d\k);}
+\pgfmathtruncatemacro{\k}{5+\shift}
+\draw[b](u5)--(\k,.9)--(7,.9);
+\foreach \i in {\k,...,7}{\fill[b](\i,.9)circle(1.5pt);\draw[b,->](\i,.9)--(d\i);}
+\ifnum\shift=1\draw[->,b](0,1.15)node[above]{$0$}--(d0);\fi
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+左图 $b_0$ 的位权由 $2^{-5}$ 降至 $2^{-7}$，正好接 $c_0$。右图降至 $2^{-6}$，应接 $c_1$，$c_0$ 补零。两图中 $b_5$ 都要接到最高位 $c_7$ 并复制到所有空余高位。以 $100000$ 为例，左图得到 $11100000$，右图得到 $11000000$。
+\q{从误差点算到输出}接线精确时，A/D 误差经过 $H/\beta$，反馈乘积误差经过 $H$。信号与 A/D 误差一起缩小，后产生的舍入误差不缩小。
+\[
+ P_s=\frac1{3\beta^2}\frac{16}7,\qquad
+ P_N=\left(\frac1{\beta^2}\frac{2^{-10}}{12}+\frac{2^{-14}}{12}\right)\frac{16}7 .
+\]
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule $\beta$ & $P_s$ & $P_N$ & $P_s/P_N$ & 分贝\\\midrule
+$4$ & $1/21$ & $1/43008$ & $2048$ & $33.11$\\
+$2$ & $4/21$ & $5/86016$ & $3276.8$ & $35.15$\\\bottomrule
+\end{tabular}
+\end{center}
+同理，十二位接十六位并除以八，最低位应接 $D_{15-11-3}=D_1$。若下标算出负数，表示有低位会被舍去，须另外说明截断或舍入。

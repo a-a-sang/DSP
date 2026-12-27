@@ -4,14 +4,16 @@
 
 ```sh
 python -m pip install -r requirements.txt
+python review_chapters.py
 python openbook.py
 python check_openbook.py
 python study/make_guide.py
 python study/test_examples.py
+python study/test_fixed.py
 python study/index.py
 ```
 
-openbook.py 读取 edition 下的十二分册底稿、DSP-review.pdf 和修订题本，生成 DSP-openbook.pdf 与 DSP-chapters.zip。6-2 由 edition/53.tex 单独重排。其余旧答案 TeX 修改后，需要先更新相应的分册底稿。不能直接把 edition 下的 PDF 当作当前打印版。
+openbook.py 读取 edition 下的十二分册底稿、DSP-review.pdf 和修订题本，生成 DSP-openbook.pdf 与 DSP-chapters.zip。layout.py 直接重排 edition/1.tex 至 135.tex，原分册底稿只用于题名及提取配图。window_details.py 生成窗函数的计算过程。shortcuts.txt 中的方法号对应旧稿，排版时把选中的方法移至最前。更新题目后检查 layout.py 的分页预留。
 
 - recap*.json 存放原有知识总结，derivations.tex 补充十题推导，shortcuts.txt 按题号指定快解提示。
 - diagrams*.json 存放图稿，deep*.json 和 depth.txt 存放进一步讨论。energy.tex 按分母加号约定推导噪声能量。
@@ -19,3 +21,5 @@ openbook.py 读取 edition 下的十二分册底稿、DSP-review.pdf 和修订�
 - check_openbook.py 对照题本全宽文字、墨迹和跳转，核验分章并抽算频谱和噪声。study/test_examples.py 检验递推、多相和 Kaiser 数值。范围见 [复核说明](study/REVIEW.md)。
 
 旧稿与重建前的版本均保留在 Git 历史中。若仅恢复原始源码，可下载 archive/DSP-openbook.bundle 后执行 `git clone -b dsp-openbook DSP-openbook.bundle DSP`。原始分支仍使用同级 attachments 目录。
+
+variant_steps.tex 补充变式推演。study/fixed_examples.tex 为定点例题。study/index.py 同时输出 study/DSP-fixed.pdf。

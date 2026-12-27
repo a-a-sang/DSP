@@ -9,19 +9,18 @@ cache = Path('cache/chapters').resolve()
 cache.mkdir(parents=True, exist_ok=True)
 os.environ.update(XDG_CACHE_HOME=str(cache), TEXMFVAR=str(cache/'texmf'))
 tex = [r"""\documentclass[a4paper]{article}
-\usepackage[margin=19mm]{geometry}
+\usepackage[left=52.64bp,right=52.64bp,top=39bp,bottom=39bp]{geometry}
 \usepackage{fontspec,amsmath,amssymb,tikz,graphicx}
 \setmainfont{Noto Serif CJK SC}
-\newfontfamily\heading{Noto Sans CJK SC}
 \XeTeXlinebreaklocale "zh"
 \XeTeXlinebreakskip=0pt plus 1pt
 \pagestyle{empty}
 \setlength\parindent{0pt}
-\definecolor{sea}{HTML}{105775}
-\definecolor{rust}{HTML}{A73D17}
+\definecolor{sea}{HTML}{175683}
+\definecolor{rust}{HTML}{A54118}
 \begin{document}
-\fontsize{10.5bp}{17bp}\selectfont
-\setlength\parskip{4pt plus 1pt}
+\fontsize{10.5}{16.5}\selectfont
+\setlength\parskip{3pt}
 \sloppy\emergencystretch=50pt
 \abovedisplayskip=5pt \belowdisplayskip=5pt
 \newsavebox{\formula}
@@ -32,7 +31,7 @@ titles = []
 
 def heading(title):
     titles.append(title)
-    tex.append(r'\clearpage{\heading\bfseries\Large\color{sea}' + title + r'}\par\medskip')
+    tex.append(r'\clearpage{\bfseries\color{sea}' + title + r'}\par\medskip')
 
 def example(filename, title):
     heading(title)

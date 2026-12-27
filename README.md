@@ -1,5 +1,18 @@
 # 数字信号处理 · 135 题开卷资料
 
+## 新版开卷资料
+
+**[下载扩展本（316 页）](https://raw.githubusercontent.com/a-a-sang/DSP/main/materials/02-含专题与索引的扩展本.pdf)**　[下载精讲版（243 页）](https://raw.githubusercontent.com/a-a-sang/DSP/main/materials/01-原题精讲版.pdf)　[按题号查页码](materials/参考/INDEX.md)
+
+打印任选一本。扩展本前 243 页为精讲内容，第 244–282 页为专项例题，第 283–316 页为考场速查。
+
+- [分章答案](materials/分章答案)　[考场速查](materials/03-考场速查.pdf)　[专项例题](materials/04-专项例题.pdf)　[有限字长](materials/05-有限字长.pdf)　[多采样率](materials/06-多采样率.pdf)
+- [修订题本](materials/修订题本)　[课件](materials/姚铮课件)　[作业原件](materials/作业原件)　[参考资料](materials/参考)　[全部新版文件](materials)
+
+## 历史源码构建版（364 页）
+
+以下链接和构建说明对应仓库原有版本。新版压缩包未附对应的构建源码，两版页码请分开使用。
+
 **[下载打印版 · 364 页](https://raw.githubusercontent.com/a-a-sang/DSP/main/study/DSP-print.pdf)**　[单独下载 39 页专题](https://raw.githubusercontent.com/a-a-sang/DSP/main/study/methods.pdf)　[按题号查方法和页码](study/INDEX.md)
 
 正文含封面与目录，共 291 页。第 292–330 页是专项例题，第 331–364 页是考场索引与对照推导。第 2–4 页可点击题号查原题、点击“从题干找方法”进入反向索引。原题后的“知识总结”可跳到对应专题。

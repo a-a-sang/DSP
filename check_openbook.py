@@ -15,6 +15,7 @@ for i,(code,n) in enumerate(zip(codes,links)):
     assert '知识总结'+code in norm(text[n]),code
     stop=links[i+1] if i<134 else len(doc)
     assert '进一步讨论'+code in norm(''.join(text[n:stop])), code
+    assert "变式"+code in norm("".join(text[n:stop])),code
 for p in doc:
     pix=p.get_pixmap(matrix=fitz.Matrix(.6,.6),colorspace=fitz.csGRAY)
     ys,xs=np.where(np.frombuffer(pix.samples,np.uint8).reshape(pix.height,-1)<200)

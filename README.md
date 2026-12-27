@@ -1,29 +1,32 @@
 # 数字信号处理 · 135 题开卷资料
 
-**[下载打印版 · 261 页](https://raw.githubusercontent.com/a-a-sang/DSP/main/study/DSP-print.pdf)**　[只下载六页速查](https://raw.githubusercontent.com/a-a-sang/DSP/main/study/guide.pdf)　[按题号查方法和页码](study/INDEX.md)
+**[下载打印版 · 304 页](https://raw.githubusercontent.com/a-a-sang/DSP/main/study/DSP-print.pdf)**　[单独下载 36 页专题](https://raw.githubusercontent.com/a-a-sang/DSP/main/study/methods.pdf)　[按题号查方法和页码](study/INDEX.md)
 
-打印版前 255 页为答案册，末尾六页为速查。前三页可点击跳转。已经打印本次 255 页正文的同学只需补印速查。旧版 252 页的页码与本版不同。
+前 268 页为完整正文，后 36 页为专题。题后内容已更新，旧版页码不通用。点击前三页题号进入原题，点击“知识总结”进入专题。第 269 页可按 19 组条件选题，专题正文中的题号可以返回原题。纸质查阅可用下表或逐题索引。
 
 ## 备考
 
 | 想做什么 | 打开 |
 |---|---|
 | 先自己做题 | [90 页修订题本](archive/open-book-252/DSP_纯题目版_修订.pdf) |
-| 查完整解法、图和变式 | [255 页正文](DSP-openbook.pdf) · [下载十二分册 ZIP](https://raw.githubusercontent.com/a-a-sang/DSP/main/DSP-chapters.zip) |
-| 判断能否用快解 | [135 题索引及 44 条快解](study/INDEX.md) · [题间关系与变式](RELATIONS.md) |
+| 查完整解法、图和变式 | [268 页正文](DSP-openbook.pdf) · [下载十二分册 ZIP](https://raw.githubusercontent.com/a-a-sang/DSP/main/DSP-chapters.zip) |
+| 判断能否用快解 | [135 题索引及 135 条快解](study/INDEX.md) · [题间关系与变式](RELATIONS.md) |
 | 对照容易混淆的条件 | [十二章分析与改进清单](study/REVIEW.md) · [24 页复习与推导](DSP-review.pdf) |
 | 核对出处和编写原则 | [课件核对记录](PPT-CHECK.md) · [项目记忆](MEMORY.md) |
 
-快解标在题面后的知识总结中。标注“法一”或“法二”时可直接阅读相应推导。“补充”给出判断依据或计算捷径。未单列快解的题目仍有原解答。正文保留原题和各小问。
+快解标在题面后的知识总结中。标注“法一”或“法二”时可直接阅读相应推导。“补充”给出判断依据或计算捷径。每题保留原题和各小问，原有讨论之后再改变一个条件，给出相应推演。可先遮住变式答案，判断原解中哪一步先失效。
 
 | 速查内容 | 打印版页码 |
 |---|---:|
-| 单步移窗递推、半长 FFT | 256 |
-| 收敛域三图、等幅反射、两抽头谱因子 | 257 |
-| 线性相位、带边对比、Kaiser 误差 | 258 |
-| 4/3 与 2/3 多相支路逐点表 | 259 |
-| I 至 IV 型能否实现低通、高通、带通、带阻和 Hilbert | 260 |
-| 十二章题干中的关键条件 | 261 |
+| 题型总表、带通采样、数字频谱与复向量 | 269–272 |
+| DTFT、缺谱与补根、交织、分块卷积 | 273–277 |
+| 等幅、全通、IIR 映射与实现 | 278–281 |
+| 线性相位 FIR、Kaiser 估阶与验收 | 282–284 |
+| Hilbert 核、窗法与解析信号两路对齐 | 285–287 |
+| 字长、噪声通路、节点缩放 | 288–291 |
+| 抽取、插零、I/Q、多相与重构 | 292–295 |
+| DIT 与 DIF、系统辨识、希尔伯特符号 | 296–298 |
+| [六页速查](study/guide.pdf)含滑窗、谱因子、四型 FIR 适用条件 | 299–304 |
 
 ## 源码与版本
 

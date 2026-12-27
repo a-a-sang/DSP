@@ -55,10 +55,12 @@ def build(data):
         key,method,tip=line.split('|',2)
         assert key not in fast
         fast[key]=(method,tip)
-    assert fast.keys() <= {t.split()[0] for t in titles}
+    assert fast.keys() == {t.split()[0] for t in titles}
     knowledge=[]
     for i,t in enumerate(titles,1):
         key=t.split()[0]
+        if key=='7-4':
+            data[str(i)]+=r'以下八根解沿用支撑为 $0$ 至 $8$ 且首尾非零的约定。若允许前面存在纯延迟，还应考虑七阶反对称核再延迟一拍，见题后变式。'
         label=r'{\color{a}\textbf{知识总结　'+key+r'}}\quad '
         if key in fast:
             method,tip=fast[key]
@@ -87,7 +89,11 @@ def build(data):
         key,v=part.split('|',1)
         deep[key]=v
     assert set(deep)=={t.split()[0] for t in titles}
-    discussions=typeset('discussions',[r'{\color{b}\textbf{进一步讨论　'+key+r'}}\quad '+v for key,v in deep.items()],height=470)
+    variants=dict(row.split('|',1) for row in Path('variants.txt').read_text().splitlines() if row)
+    assert set(variants)==set(deep)
+    for k in deep:
+        deep[k]+=r'\par\smallskip{\color{a}\textbf{变式　'+k+r'}}\quad '+variants[k]
+    discussions=typeset('discussions',[r'{\color{b}\textbf{进一步讨论　'+key+r'}}\quad '+v for key,v in deep.items()],height=700)
     def add(key,level):
         if key in deep:
             i=list(deep).index(key)
@@ -154,6 +160,9 @@ def build(data):
                 else:
                     parts=[*parts[:2],chart]
                     height=height-last[2].height+chart[2].height
+            if height>855 and parts[-1] is last:
+                parts.pop()
+                height-=last[2].height+9
             scale=min(1,795/height)
             assert scale>.91,(idx,scale)
             page=out.new_page(width=W,height=H)

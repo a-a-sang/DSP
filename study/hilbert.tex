@@ -1,0 +1,120 @@
+\topic{希尔伯特变换器　从正频符号推到理想核}
+\q{9-8 至 9-12　先在正频带写一个数}取正频区间 $a<\omega<b$，规定 $H_d=-j\sigma$。实系数要求 $H_d(-\omega)=H_d^*(\omega)=+j\sigma$，其余为零。通常 $\sigma=1$，9-10 取 $-1$。把负频积分换元 $\omega\mapsto-\omega$，两边合并得
+\[
+ \begin{aligned}
+ K_{a,b}(t)&=\frac{1}{2\pi}\int_a^b\left(-je^{j\omega t}+je^{-j\omega t}\right)d\omega
+ =\frac1\pi\int_a^b\sin(\omega t)\,d\omega\\
+ &=\begin{cases}[\cos(at)-\cos(bt)]/(\pi t),&t\ne0,\\0,&t=0.\end{cases}
+ \end{aligned}
+\]
+故 $h_d[n]=\sigma K_{a,b}(n)$。先用整数 $n$ 回答理想响应，再用实变量 $t=n-M/2$ 写移位核。$t=0$ 时被积函数恒为零。课件 10 第 13 页全带式由 $a=0,b=\pi$ 得到。
+\begin{center}
+\begin{tabular}{clcl}\toprule
+题号 & 理想正频带 $(a,b)$ & $\sigma$ & $n\ne0$ 时的 $\pi n h_d[n]$\\\midrule
+9-8 & $(2\pi/3,\pi)$ & $+1$ & $\cos(2\pi n/3)-\cos(\pi n)$\\
+9-9 & $(\pi/4,2\pi/3)$ & $+1$ & $\cos(\pi n/4)-\cos(2\pi n/3)$\\
+9-10 & $(\pi/4,3\pi/4)$ & $-1$ & $\cos(3\pi n/4)-\cos(\pi n/4)$\\
+9-11、12 & $(3\pi/4,\pi)$ & $+1$ & $\cos(3\pi n/4)-\cos(\pi n)$\\\bottomrule
+\end{tabular}
+\end{center}
+\q{9-9　题干只给合成后的谱}由 $Y=H_dX$ 得 $S=(1+jH_d)X$。在可能有信号处，正频解 $1+jH_d=2$ 得 $-j$，负频解 $1+jH_d=0$ 得 $+j$。带外 $X=0$ 无法约去，按“通带尽可能窄”令 $H_d=0$。下图画的是增益，实际输出还须乘 $X$。
+\begin{center}
+\begin{tikzpicture}[x=6cm,y=.57cm]
+\foreach \u/\lab in {-.66667/{-2/3},-.25/{-1/4},0/0,.25/{1/4},.66667/{2/3}}{
+\draw[gray!55,dashed] (\u,-.2)--(\u,5);
+\node[below] at (\u,-.15) {$\lab$};}
+\foreach \y in {0,3.6}{\draw[->] (-.85,\y)--(.92,\y);}
+\node[left] at (-.85,3.6) {$\Im H_d$};
+\node[left] at (-.85,0) {$1+jH_d$};
+\draw[a,very thick] (-.85,3.6)--(-.66667,3.6)--(-.66667,4.6)--(-.25,4.6)--(-.25,3.6)--(.25,3.6)--(.25,2.6)--(.66667,2.6)--(.66667,3.6)--(.85,3.6);
+\draw[b,very thick] (-.85,1)--(-.66667,1)--(-.66667,0)--(-.25,0)--(-.25,1)--(.25,1)--(.25,2)--(.66667,2)--(.66667,1)--(.85,1);
+\node[above] at (-.46,4.6) {$+1$};\node[right] at (.67,2.65) {$-1$};
+\node[above] at (-.46,0) {$0$};\node[above] at (.12,1) {$1$};\node[left] at (.25,2) {$2$};
+\node[below] at (.92,0) {$\omega/\pi$};
+\end{tikzpicture}
+\end{center}
+\q{9-10　用一个抽头验符号}代 $n=1$ 得 $h_d[1]=-\sqrt2/\pi$。又因 $\cos(3\pi n/4)=(-1)^n\cos(\pi n/4)$，偶数位全零。若输入 $\cos(\pi n/2)$，输出为 $-\sin(\pi n/2)$，故 $x+jy$ 留下负频，保留正频需改成 $x-jy$。
+\q{9-11　已给输入，先求交集}由 $x[n]=\delta[n]-\sin(.5\pi n)/(\pi n)$ 得 $X=1-\mathbf1_{\{|\omega|<.5\pi\}}$（略去跃变点）。在 $H_d$ 的非零区内 $X=1$，故 $Y=H_d$，直接抄表中理想核且 $y[0]=0$。若输入含恰落在跃变点的谱线，须按该点规定的增益处理。
+\newpage
+\topic{希尔伯特窗法　带边、阶数与误差逐题代入}
+\q{第一步　分清理想跳变和有效信号边缘}下表频率均除以 $\pi$。9-8、10、11、12 以给定跳变为中心，各侧让出 $.05$。9-9、13 要保住整段信号，两段过渡区全放在信号外，再取中点 $a_c,b_c$。高通延伸到 $\pi$，上端没有第二段过渡区。
+\begin{center}
+\begin{tabular}{clll}\toprule
+题号 & 实际正频通带 & 正频阻带 & $(a_c,b_c)/\pi$\\\midrule
+9-8 & $[43/60,1]$ & $[0,37/60]$ & $(2/3,1)$\\
+9-9 & $[1/4,2/3]$ & $[0,.15]\cup[23/30,1]$ & $(.20,43/60)$\\
+9-10 & $[.30,.70]$ & $[0,.20]\cup[.80,1]$ & $(.25,.75)$\\
+9-11、12 & $[.80,1]$ & $[0,.70]$ & $(.75,1)$\\
+9-13 & $[.25,.375]$ & $[0,.15]\cup[.475,1]$ & $(.20,.425)$\\\bottomrule
+\end{tabular}
+\end{center}
+\q{第二步　按单段宽度估阶}两段都限 $.1\pi$，分母只用一次 $.1\pi$。若宽度不同，取窄者。矩形窗约 $21$ dB，9-8、9 均不用；9-11 的 Hamming 约 $53$ dB，可按 $8\pi/M\le.1\pi$ 估算，IV 型从奇阶 $81$ 验算。Kaiser 参数另算。
+\[
+\begin{array}{c|l|l}
+ A & \beta & M_0=\lceil (A-8)/(2.285\cdot.1\pi)\rceil\\\hline
+40 & .5842(19)^{.4}+.07886(19)\simeq3.39532 & \lceil44.577\rceil=45\\
+45 & .5842(24)^{.4}+.07886(24)\simeq3.97543 & \lceil51.543\rceil=52
+\end{array}
+\]
+\q{第三步　选型，重新代入中心}9-9、10 两端均可为零，取 III 型偶阶便于整数延迟。高通取 IV 型奇阶，半整数 $t$ 使 $\cos(\pi t)=0$。令 $D=M/2,\ t=n-D$，窗外为零。
+\[
+ W_M(t)=\frac{I_0(\beta\sqrt{1-(t/D)^2})}{I_0(\beta)},\qquad
+ h[n]=\sigma W_M(t)K_{a_c,b_c}(t),\quad 0\le n\le M .
+\]
+\begin{center}
+\begin{tabular}{cccccrrc}\toprule
+题号 & $A$ & 型 & $M\to N$ & $D$ & 通带最大偏差 & 阻带峰值 & 阻带上限\\\midrule
+9-8 &40&IV&$45\to46$&22.5&.010412&.009320&.01\\
+9-9 &45&III&$60\to61$&30&.004784&.005230&.005623\\
+9-10 &40&III&$46\to47$&23&.007828&.008373&.01\\
+9-11 &45&IV&$53\to54$&26.5&.004569&.004555&.005623\\
+9-12 &40&IV&$45\to46$&22.5&.010288&.009829&.01\\\bottomrule
+\end{tabular}
+\end{center}
+\q{第四步　查阻带峰值}扫频须含边缘。反对称配对得 $|H|=2|\sum_{0\le n<D}h[n]\sin((D-n)\omega)|$。9-9 从 $52$ 阶每次加二，阻带峰值依次为 $.006168,.005768,.005874,.005630,.005230$，到 $60$ 阶才低于 $10^{-45/20}$。
+
+9-8、12 只限阻带，故表中均可交卷。若还希望通带误差低于 $.01$，两题可改用 $47$ 阶、$D=23.5$。以 9-12 为例，原解为 $h[n]=W_{45}(t)\cos(3\pi t/4)/(\pi t)$，加阶须同步换窗和 $t$。
+\newpage
+\topic{解析信号实现　两路相位对齐与单级复带通}
+\q{9-9　为什么实路也要延迟}令 $y=h*x$。在正频有效带，配对后的因果响应为 $H\simeq-je^{-j\omega D}$，相位为 $-\pi/2-\omega D$；负频对应 $+je^{-j\omega D}$。只有两路带有相同的线性相位，负频才会相消。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.83cm,block/.style={draw=a,thick,minimum width=3cm,minimum height=.75cm}]
+\node (x) at (0,0) {$x[n]$};
+\node[block] (delay) at (4,1) {$z^{-30}$};
+\node[block] (filter) at (4,-1) {III 型，61 点};
+\node[draw,circle] (j) at (7.6,-1) {$j$};
+\node[draw,circle] (sum) at (9.5,0) {$+$};
+\draw (x)--(1,0);\fill (1,0) circle(.05);
+\draw[->] (1,0)|-(delay);
+\draw[->] (1,0)|-(filter);
+\draw[->] (delay)-|node[pos=.28,above] {$x[n-30]$} (sum);
+\draw[->] (filter)--node[above] {$y[n]$} (j);
+\draw[->] (j)-|(sum);
+\draw[->] (sum)--(12,0) node[right] {$s_D[n]$};
+\end{tikzpicture}
+\end{center}
+若实路漏掉延迟，负频残留增益为 $1-e^{-j\omega D}$。取 $\omega=-\pi/2,\ D=30$，有 $e^{j15\pi}=-1$，残留幅度达到二。若已对齐而移相器幅度为 $B$，两带增益分别为 $(1+B)e^{-j\omega D}$、$(1-B)e^{-j\omega D}$，故剩余泄漏可由通带误差估计。
+\q{9-13　有带外白噪声时改用两条滤波支路}9-9 的直通支路会放过带外噪声。此题实部先要实现双边带通，复输出只留正频。下图以实际窗法所用的理想跳变 $a=.20\pi,\ b=.425\pi$ 作图，浅色为原有效带，横轴为 $\omega/\pi$。
+\begin{center}
+\begin{tikzpicture}[x=9cm,y=.62cm]
+\foreach \l/\r in {-.375/-.25,.25/.375}{\fill[a!12] (\l,-.1) rectangle (\r,5);}
+\foreach \y/\lab in {3.4/{G_d},0/{A_d}}{
+\draw[->] (-.59,\y)--(.62,\y) node[right] {$\omega/\pi$};
+\node[left] at (-.59,\y) {$\lab$};}
+\foreach \x/\lab in {-.425/{-.425},-.2/{-.20},0/0,.2/{.20},.425/{.425}}{
+\draw[dashed,gray] (\x,0)--(\x,4.8);
+\node[below] at (\x,0) {$\lab$};}
+\draw[a,very thick] (-.55,3.4)--(-.425,3.4)--(-.425,4.4)--(-.2,4.4)--(-.2,3.4)--(.2,3.4)--(.2,4.4)--(.425,4.4)--(.425,3.4)--(.55,3.4);
+\draw[b,very thick] (-.55,0)--(.2,0)--(.2,2)--(.425,2)--(.425,0)--(.55,0);
+\foreach \x in {-.3125,.3125}{\node[above] at (\x,4.4) {$1$};}
+\node[above] at (.3125,2) {$2$};
+\end{tikzpicture}
+\end{center}
+\q{一次逆变换同时得到两问}复带通 $A_d=2\mathbf1_{[a,b]}$，普通带通 $G_d=(A_d(\omega)+A_d(-\omega))/2$。令 $t=n-D$，取实部即为第一问的核。
+\[
+ a_d(t)=\frac1\pi\int_a^b e^{j\omega t}d\omega
+ =\underbrace{\frac{\sin(bt)-\sin(at)}{\pi t}}_{g_d(t)}+j K_{a,b}(t),
+ \qquad a_d(0)=g_d(0)=\frac{b-a}{\pi}=.225 .
+\]
+取 $\beta=3.39532,\ M=46,\ D=23$。在 $0\le n\le46$ 写 $g[n]=W_{46}(t)g_d(t)$、$a[n]=W_{46}(t)a_d(t)$，其余为零。实部偶对称、虚部奇对称，共用一次延迟。实现为 $g*x+j[(W_{46}K)*x]$，两路并行，第二路的核也须移到中心 23。
+\q{验算要扫负频}实滤波器阻带峰值 $.007263$。复滤波器在 $[-\pi,.15\pi]\cup[.475\pi,\pi]$ 查 $|A|/2$，峰值 $.007882$，均低于 $.01$。若兼顾实路通带，改用 $M=48$、$D=24$，实路通带误差由 $.010603$ 降到 $.007538$，两路相对阻带峰值为 $.008307,.007095$。

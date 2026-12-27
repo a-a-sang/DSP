@@ -1,0 +1,189 @@
+\topic{多采样率（一）　抽取与插零怎样改变普通谱和冲激}
+\q{12-2　先认纵轴}
+以下用 $X(\omega)$ 简记 DTFT，横轴 $u=\omega/\pi$，周期为 $2$。先按新时钟移动端点、峰尖，再画所有副本，最后判断重叠。连续曲线标高度，冲激箭头标面积。
+\[
+ \downarrow D:\quad Y(\omega)=\frac1D\sum_{\ell=0}^{D-1}X\left(\frac{\omega-2\pi\ell}{D}\right),
+ \qquad \uparrow I:\quad Y(\omega)=X(I\omega).
+\]
+\begin{center}
+\begin{tabular}{lllll}
+\toprule 操作 & 输出时钟 & 原坐标 $u_0$ 的新位置 & 普通谱每份高度 & 每根冲激权重\\\midrule
+取 $x[Dn]$ & $F/D$ & $Du_0$ 按周期二折回 & 除以 $D$ & 不变\\
+相邻点插 $I-1$ 个零 & $IF$ & $(u_0+2k)/I$ & 不变 & 除以 $I$\\\bottomrule
+\end{tabular}
+\end{center}
+因 $\delta(a\omega-b)=\delta(\omega-b/a)/|a|$，抽取式的 $1/D$ 被尺度因子抵消，插零则多出 $1/I$。若多份重叠，要在同一坐标把复系数相加。插零后尚有镜像，完整插值还需滤波。
+\q{12-2　先抽三再插三}
+左列为 $\cos(\pi n/4)$，右列为 $[\sin(\pi n/6)/(\pi n)]^2$。后者由两个单位高、宽 $\pi/3$ 的矩形谱作周期卷积再除 $2\pi$，故峰为 $1/6$、半宽 $\pi/3$。
+\begin{center}
+\begin{tikzpicture}[x=2.68cm,y=1cm,font=\small,>=stealth]
+\foreach \y/\name/\w/\h in {0/原谱/\pi/{1/6},-1.42/抽三/\pi/{1/18},-2.84/再插三/{\pi/3}/{1/18}}{
+\node[left] at (-1.12,\y+.25){\name};
+\foreach \x in {0,2.68}{
+\draw[->] (\x-1.08,\y)--(\x+1.12,\y) node[right]{$u$};
+\foreach \p in {-1,0,1}{\node[below] at (\x+\p,\y){$\p$};}}
+\node[a] at (0,\y+.87){$\w$};\node[b] at (2.68,\y+.87){$\h$};}
+\foreach \s in {-1,1}{
+\draw[a,->,thick] (.25*\s,0)--(.25*\s,.63);
+\draw[a,->,thick] (.75*\s,-1.42)--(.75*\s,-.79);
+\foreach \p in {3,5,11}{\draw[a,->,thick] (\p*\s/12,-2.84)--(\p*\s/12,-2.21);}}
+\draw[b,thick] (2.347,0)--(2.68,.63)--(3.013,0);
+\draw[b,thick] (1.68,-1.42)--(2.68,-1.21)--(3.68,-1.42);
+\foreach \x in {2.0133,2.68,3.3467}{\draw[b,thick] (\x-.3333,-2.84)--(\x,-2.63)--(\x+.3333,-2.84);}
+\end{tikzpicture}
+\end{center}
+左列位置 $\pm1/4\to\pm3/4\to\{\pm3,\pm5,\pm11\}/12$，末级六根各重 $\pi/3$。右列抽后铺满 $[-1,1]$，插后中心 $0,\pm2/3$，每份半宽 $1/3$。验算两列末级谱面积除 $2\pi$ 仍为 $1,1/36$。
+\q{无混叠边界}
+原谱按 $2\pi/D$ 平移的各份应互不重叠（模 $2\pi$ 比较不同副本）。低通限于 $|\omega|<\pi/D$ 足够，边缘为零可相接。带通信号可另查副本；边缘冲激碰在一起须合并。
+\q{12-1、12-3　能否反推或交换}
+$X(\omega-\pi)=X(\omega)$ 推出 $(-1)^nx[n]=x[n]$，奇位本来为零。将抽二所得非零位 $0,1,3$ 放回 $0,2,6$，值 $1,4,-2$ 不变。若移频后反号，改取奇位才有效。
+
+先抽 $D$ 再插 $I$ 要求 $I\mid n$，反序只要求 $I\mid Dn$，保留时都读 $x[Dn/I]$。两条件对所有输入等价当且仅当互素。若 $g=\gcd(I,D)>1$，令 $n=I/g,\ x[k]=\delta[k-D/g]$，两路分别为零和一。
+
+\q{12-4 至 12-6　变量替换看原型实际读到的角度}
+双线性映射 $\Omega=(2/T)\tan(\omega/2)$ 保持直流，低通仍为低通。$H(-z^2)$ 读 $2\omega+\pi$，令其等于 $2k\pi$ 得中心 $\pm\pi/2$，原半宽 $\pi/3$ 变为 $\pi/6$。时域 $h_1[2k]=(-1)^kh[k]$，奇位补零。若每第三点为一、总长 $12$，则 $\sum_{k=0}^3e^{-j3k\omega}$ 在 $0,\pm2\pi/3$ 同相得四，其余 $\pi/6$ 整数倍为零。
+\q{12-7　反推多带抽头}
+十六个一的矩形响应首零 $\pi/8$。带心间隔 $\pi/3$ 要求一周六份，故用 $H(z^6)$，半宽变为 $\pi/48$，仅 $h_1[6m]=1$，$0\le m\le15$。再右移 $\pi/12$，非零值乘 $e^{j6m\pi/12}=j^m$。
+
+\q{12-5}等幅抽头只在 $0,3,\ldots,3(K-1)$ 非零时，$K=1+\lfloor(N-1)/3\rfloor$。单位权重下 $H=\sum_{r=0}^{K-1}e^{-j3r\omega}$，分子为零给出候选点 $2\pi m/(3K)$。若 $m$ 为 $K$ 的倍数，公比为一，原和为 $K$，恰为峰值，应从零点表删去。
+\newpage
+\topic{多采样率（二）　I/Q 六级的时钟、带心与峰尖}
+\q{12-13　先标原频带的来源}
+输入实谱峰高为一，正带峰尖偏右，负带峰尖偏左。以 $F_m=F_0-0.625\beta$ 混频，利用 $\cos(2\pi F_m t)$ 的两项指数得 $[X_c(F-F_m)+X_c(F+F_m)]/2$。$F_0$ 足够高才可滤掉远带。以下 $f_s=2.5\beta$ 始终指模块三的时钟。
+\begin{center}
+\begin{tabular}{cllll}
+\toprule 级 & 操作及输出时钟 & 带心 & 每带半宽 & 峰高\\\midrule
+1 & 模拟混频，$F/\beta$ & $\pm0.625,\ \pm(2F_0/\beta-0.625)$ & $0.5$ & $1/2$\\
+2 & 模拟带通，$F/\beta$ & $\pm0.625$ & $0.5$ & $1/2$\\
+3 & 理想采样，$f_s$ & $\pm0.5$ & $0.4$ & $f_s/2$\\
+4 & 乘 $j^n$，$f_s$ & $0,1$（$1$ 与 $-1$ 同点）& $0.4$ & $f_s/2$\\
+5 & 单位低通，$f_s$ & $0$ & $0.4$ & $f_s/2$\\
+6 & 实虚部均抽二，$1.25\beta$ & $0$ & $0.8$ & $f_s/4$\\\bottomrule
+\end{tabular}
+\end{center}
+\q{逐级画法}
+蓝色追踪原负带，棕色追踪原正带，虚线标带心。峰尖偏移量仅示意。第三级起用 $u=\omega/\pi=2F/f_s$ 换轴，末级再按抽二变换坐标；数字谱按周期二延拓。
+\begin{center}
+\begin{tikzpicture}[x=5.45cm,y=1cm,font=\small,>=stealth]
+\foreach \y/\lab/\axis in {0/2/{F/\beta},-1.38/3/u,-2.76/4/u,-4.14/5/u,-5.52/6/u}{
+\node[left] at (-1.2,\y+.28){模块 \lab};
+\draw[->](-1.18,\y)--(1.19,\y) node[right]{$\axis$};}
+\foreach \y/\c/\w in {0/.625/.5,-1.38/.5/.4}{
+\foreach \s/\col in {-1/a,1/b}{
+\draw[fill=\col!10,draw=\col,thick] (\s*\c-\w,\y)--(\s*\c+\s*.26*\w,\y+.77)--(\s*\c+\w,\y);
+\draw[dashed] (\s*\c,\y)--(\s*\c,\y+.82);}}
+\foreach \x in {-1.125,-.625,-.125,.125,.625,1.125}{\node[below] at (\x,0){$\x$};}
+\foreach \x in {-.9,-.5,-.1,.1,.5,.9}{\node[below] at (\x,-1.38){$\x$};}
+\foreach \y/\w/\h in {-2.76/.4/.77,-4.14/.4/.77,-5.52/.8/.385}{
+\draw[a,thick,fill=a!10] (-\w,\y)--(-.26*\w,\y+\h)--(\w,\y);
+\draw[dashed] (0,\y)--(0,\y+\h+.04);
+\foreach \x in {-\w,0,\w}{\node[below] at (\x,\y){$\x$};}}
+\begin{scope}[shift={(0,-2.76)}]
+\draw[b,thick,fill=b!10] (-1,0)--(-1,.611)--(-.896,.77)--(-.6,0);
+\draw[b,thick,fill=b!10] (.6,0)--(1,.611)--(1,0);
+\foreach \x in {-1,-.6,.6,1}{\node[below] at (\x,0){$\x$};}
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\q{第三级}
+最高边 $1.125\beta<1.25\beta$，故无重叠。横坐标乘 $2/2.5=0.8$，普通谱高乘 $f_s$。若题图纵轴只需相对幅度，可把所有数字谱同时除以 $f_s$。
+\q{第四、五级}
+$j^n=e^{j\pi n/2}$，所以 $X_4(\omega)=X_3(\omega-\pi/2)$，整谱右移 $0.5$。正带变成 $[0.6,1.4]$，超界部分减二，保留原斜率。低通边界 $0.5$ 落在 $0.4$ 与 $0.6$ 的空隙内，恰好只留原负带。复序列无需补共轭镜像。
+\q{第六级与变式}
+先滤再抽使 $Y(\omega)=X_5(\omega/2)/2$ 在主区间成立，峰尖仍偏左。若跳过低通，边带也折回零频。若改乘 $(-j)^n$，整体左移，选中原正带，最终峰尖偏右。
+\q{12-8　变式　指定秒数求高速延迟}
+输入采样率 $10$ Hz，目标 $2.38$ 秒等于 $23.8L=119L/5$ 个高速拍，故最小 $L=5$。两个长度 $50$ 的线性相位 FIR 各延迟 $24.5$ 拍，额外整数延迟 $M=119-49=70$。反算 $(70+49)/50=2.38$ 秒。换参数时还要检查扣除群延迟后非负且为整数。
+\newpage
+\topic{多采样率（三）　抽取多相框图与局部、整机计算量}
+\q{12-14　把滤波器搬到低速端}
+先抽 $D$ 再用 $H(z)$，等价于先用 $H(z^D)$ 再抽 $D$。令 $\theta_\ell=(\omega-2\pi\ell)/D$，高速滤波器在每支都取 $H(e^{jD\theta_\ell})=H(e^{j\omega})$，故能提出求和。时域两边都是 $\sum_k h[k]x[Dn-Dk]$。此恒等式无需带限，普通 $H(z)$ 不能直接跨过抽取器。
+\q{12-15、12-16　一般滤波后抽取}
+高速输入记 $v$。把抽头号写成 $Dk+r$，同余抽头组成一路。先在高速端延迟 $r$ 拍，再抽取，最后用低速子滤波器。课件的 $H_r$ 在这里记为 $E_r$。
+\[
+ E_r(z)=\sum_k h[Dk+r]z^{-k},\quad H(z)=\sum_{r=0}^{D-1}z^{-r}E_r(z^D),\quad
+ y[n]=\sum_{r=0}^{D-1}\sum_k h[Dk+r]v[D(n-k)-r].
+\]
+\begin{center}
+\begin{tikzpicture}[>=stealth,font=\small]
+\node (v) at (0,0){$v$};\node[draw,circle,inner sep=2pt] (sum) at (11,0){$+$};
+\foreach \r/\y in {0/1,1/0,2/-1}{
+\node[draw,minimum width=1.3cm] (d\r) at (2,\y){$z^{-\r}$};
+\node[draw] (a\r) at (4,\y){$\downarrow D$};
+\node[draw,minimum width=1.4cm] (e\r) at (9,\y){$E_{\r}(z)$};
+\draw[->] (v)--(.7,0)|-(d\r);
+\draw[->] (d\r)--(a\r);
+\draw[->] (a\r)--node[above]{$v[Dn-\r]$}(e\r);
+\draw[->] (e\r)--(10.3,\y)--(sum);}
+\draw[->] (sum)--(12.3,0) node[right]{$y[n]$};
+\end{tikzpicture}
+
+$D=2$ 只画上两路，$D=3$ 画全三路。零拍延迟直接连线。各路输出同一时刻相加。
+\end{center}
+\q{12-15　每份谱都要乘自己的响应}
+取 $v=x$，先写 $V_{\rm filt}=HX$ 再抽二，得到
+\[
+ Y(\omega)=\tfrac12\{H(\omega/2)X(\omega/2)+H(\omega/2-\pi)X(\omega/2-\pi)\}.
+\]
+$h[n]=2^{-n}$ 仅在 $0\le n\le11$，故 $E_0$ 从低到高延迟为 $(1,1/4,1/16,1/64,1/256,1/1024)$。\par
+$E_1$ 的系数依次为 $(1/2,1/8,1/32,1/128,1/512,1/2048)$。奇路读 $x[2n-1]$。因 $E_1=E_0/2$，可先算 $x[2n]+x[2n-1]/2$，共用一只 $E_0$。此简化依赖系数成比例。
+\q{12-16　已知前面还有插三}
+$v[3k]=x[k]$，另外两相全零。输出只剩 $y[n]=\sum_k x[k]h[3(n-k)]$，故整机在原时钟上是 LTI，$h_{\rm eq}[n]=h[3n]$，
+\[
+ H_{\rm eq}(e^{j\omega})=E_0(e^{j\omega})=\tfrac13\sum_{\ell=0}^{2}H(e^{j(\omega-2\pi\ell)/3}).
+\]
+\begin{center}
+\begin{tabular}{llll}
+\toprule 计算范围 & 每拍乘法 & 工作时钟 & 每秒百万乘\\\midrule
+高速逐点，含被弃输出 & $150$ & $3$ MHz & $450$\\
+仅优化框内滤波和抽三 & $3\times50$ & $1$ MHz & $150$\\
+整机再跳过零输入 & $50$ & $1$ MHz & $50$\\\bottomrule
+\end{tabular}
+\end{center}
+\q{变式}
+若改保留高速时刻 $3n+1$，有效抽头为 $3(n-k)+1$，等效改取 $E_1$。若高速输入任意，不能删路。验算 $H=1$ 时先插后抽原样返回，先抽后插却会清掉非三倍数位置。
+\newpage
+\topic{多采样率（四）　可靠样值重构、插值多相与幅度核验}
+\q{12-17　只信任 $3m$ 位置}
+先抽三得到 $v[m]=x[3m]$，再插三将坏点清零。\par
+清零等价于原序列乘 $(1+2\cos(2\pi n/3))/3$。三份谱中心在 $0,\pm2\pi/3$，原谱在 $|\omega|\ge\pi/3$ 为零，恰不重叠。理想低通只留中央一份，增益三。若超过该带宽，混叠后不能保证恢复。
+\[
+ h_I[n]=\frac{3\sin(\pi n/3)}{\pi n},\quad h_I[0]=1,\qquad
+ \hat x[n]=\sum_m v[m]h_I[n-3m],\qquad h_I[3k]=\delta[k].
+\]
+\q{实际 FIR　边缘损失小于等于 $1\%$}
+$\pi/3$ 是通带边界，若在此截断理想谱，窗平滑后带边约剩一半。将跃变放在过渡带中点 $\omega_c=\pi/3+0.025\pi$。按增益三归一化，$\delta_s=10^{-40/20}=0.01=\delta_p$，故 Kaiser 参数与阶数取
+\[
+ \beta=0.5842(19)^{0.4}+0.07886(19)=3.39532,\qquad
+ P=\left\lceil\frac{40-8}{2.285(0.05\pi)}\right\rceil=90 .
+\]
+长度 $91$，延迟 $45$ 拍。令 $t=n-45$，在 $0\le n\le90$ 内取下式，外部为零：
+\[
+ h[n]=\frac{3\sin(\omega_c t)}{\pi t}\,
+ \frac{I_0(\beta\sqrt{1-(t/45)^2})}{I_0(\beta)},\qquad h[45]=3\omega_c/\pi .
+\]
+密网格加准确边频核验 $B=|H|/3$。通带最大 $|B-1|\approx0.009904$，$B(\pi/3)\approx0.990829$，从 $\pi/3+0.05\pi$ 到 $\pi$ 最大 $B\approx0.009889$。超标则加两阶重算。此为可行长度，未证明最短。
+\q{插值框图　每路产生不同余数的输出}
+令 $E_r(z)=\sum_k h[3k+r]z^{-k}$，则 $\hat x[3m+r]=\sum_k h[3k+r]v[m-k]$。每个低速时刻产生连续三点，按 $0,1,2$ 交织。
+\begin{center}
+\begin{tikzpicture}[>=stealth,font=\small]
+\node (x) at (0,0){受损输入};\node[draw] (d) at (1.7,0){$\downarrow3$};
+\draw[->](x)--(d);\draw[->](d)--node[above]{$v$}(3,0);
+\node[draw,minimum height=2cm] (sw) at (9.3,0){交织};
+\foreach \r/\y/\l in {0/.78/31,1/0/30,2/-.78/30}{
+\node[draw] (e\r) at (4.7,\y){$E_\r$（$\l$ 项）};
+\draw[->](3,0)|-(e\r);\draw[->](e\r)--node[above]{$\hat x[3m+\r]$}(8.83,\y);}
+\draw[->](sw)--(11.6,0) node[right]{$1$ MHz};
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tabular}{llll}
+\toprule 实现 & 每次计算 & 百万乘/秒 & 百万加/秒\\\midrule
+高速直接，含零乘 & 每拍一整条 FIR & $91$ & $90$\\
+低速三相，跳过零 & 每三点 $31+30+30$ 乘 & $91/3$ & $(30+29+29)/3$\\\bottomrule
+\end{tabular}
+\end{center}
+直接法若已跳过插入零且只累加有效项，计数与三相相同。表中未用对称性。抽取各路相加，插值交织无需额外加法。
+\q{12-11、12-12　用直接采样核验增益}
+带宽 $10$ kHz、模拟峰 $A$，以 $30$ kHz 采得半宽 $2\pi/3$、峰 $30000A$。插二后基带半宽 $\pi/3$，低通增益二再抽三，峰 $20000A$，符合临界 $20$ kHz。
+
+12-12 时钟为 $3\to6\to2$ kHz。原模拟峰 $6$，采后 $18000$，插二后在 $0,\pm\pi$ 处仍高 $18000$。题给正弦核增益一，截止 $\pi/3$，故 $\alpha=18000/36000=1/2$。抽三后半宽 $\pi$、峰 $6000$，重构乘 $1/2000$ 得 $3$，故 $\beta=3/6=1/2$。

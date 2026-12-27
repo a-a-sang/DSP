@@ -1,10 +1,8 @@
-单个冲激 $a\delta[n-r]$ 对应 $ae^{-jr\omega}$。不同整数频率的指数在一整周期上正交，故有限指数和的模平方积分只能留下同频项。再对每一项求导，系数 $a$ 会变成 $-jra$。
-\par \eq{\frac1{2\pi}\int_{-\pi}^{\pi}\left|\sum_r a_re^{-jr\omega}\right|^2d\omega=\sum_r|a_r|^2,\qquad\frac1{2\pi}\int_{-\pi}^{\pi}|X'|^2d\omega=\sum_r r^2|a_r|^2.}
-\par 两问共用同一张系数表，第二问只须先乘下标。特别是常数项的导数为零。
-\par \one 两个积分的区别只在是否求导。把原序列与按序号加权的序列并排写出，就能看清每个冲激对两问的贡献。\par （1）从冲激位置读出$n=0,1,2,3$的样值为$1,2,-4,5$。由帕塞瓦尔定理
-\par \eq{\int_{-\pi}^{\pi}\lvert X(e^{j\omega})\rvert^2d\omega=2\pi[1^2+2^2+(-4)^2+5^2]=92\pi.}
-\par 这里 $X$ 乘的是自己的共轭，故 $n=2$ 处的负号在平方后消失。第二问还要给每个平方项乘 $n^2$，不能给总和乘一个统一系数。（2）频谱求导对应$-jnx[n]$。四个样值变成$0,-2j,8j,-15j$。再用同一定理，得
-\par \eq{\int_{-\pi}^{\pi}\left\lvert\frac{dX}{d\omega}\right\rvert^2d\omega=2\pi(4+64+225)=586\pi.}
+\one 由 $X'(e^{j\omega})$（对 $\omega$ 求导）对应 $-jnx[n]$，列出
+\[\begin{array}{c|rrrr}n&0&1&2&3\\\hline x[n]&1&2&-4&5\\nx[n]&0&2&-8&15\end{array}\]
+由帕塞瓦尔定理，
+\par \eq{\text{（1）}\quad \int_{-\pi}^{\pi}\lvert X(e^{j\omega})\rvert^2d\omega=2\pi[1^2+2^2+(-4)^2+5^2]=92\pi.}
+\par \eq{\text{（2）}\quad \int_{-\pi}^{\pi}\left\lvert\frac{dX}{d\omega}\right\rvert^2d\omega=2\pi(4+64+225)=586\pi.}
 \two （1）令$q=e^{-j\omega}$，由定义$X=1+2q-4q^2+5q^3$。乘共轭时$q^*=q^{-1}$，频差为一的系数是$2-8-20=-26$，频差为二、三的是$-4+10=6$和$5$。故
 \par \eq{\lvert X\rvert^2=46-52\cos\omega+12\cos2\omega+10\cos3\omega.}
 \par 各余弦在$[-\pi,\pi]$上的积分均为零，得$46\cdot2\pi=92\pi$。

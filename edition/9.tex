@@ -1,9 +1,6 @@
-两个频谱的乘积展开后，每一项为 $x[m]y[r]e^{-j(m+r)\omega}$。乘 $e^{jn\omega}$ 再作整周期平均，只保留 $m+r=n$ 的项，所以
-\par \eq{\frac1{2\pi}\int_{-\pi}^{\pi}X(e^{j\omega})Y(e^{j\omega})e^{jn\omega}d\omega=\sum_m x[m]y[n-m].}
-\par 若第二项取了共轭，指数中会出现 $m-r$，应改用相关关系。这里两谱直接相乘，先确定时域卷积在零点有哪些有效项。
-\par \one 频谱相乘后直接积分，相当于只取乘积的零次指数项。两个因果序列的序号都非负，总和为零就迫使两者同时为零。\par 把 $x[k]$ 与 $y[l]$ 对应的指数相乘得到 $e^{-j(k+l)\omega}$。若第二谱带共轭才会出现 $k-l$，那时所有 $k=l$ 项都会留下，因果性也不能把它们缩减成一项。两序列绝对可和，线性卷积也绝对可和。由卷积定理，$X(e^{j\omega})Y(e^{j\omega})$的逆变换是$(x*y)[n]$。在$n=0$处取值
-\par \eq{\frac1{2\pi}\int_{-\pi}^{\pi}XY\,d\omega=(x*y)[0]=\sum_{m=-\infty}^{\infty}x[m]y[-m].}
-\par 由因果性，$m<0$时$x[m]=0$，$m>0$时$y[-m]=0$，故仅余$x[0]y[0]$。对两个因子分别用逆变换得到
+\one 由卷积定理及因果性，$x[m]y[-m]$ 仅在 $m=0$ 时可能非零，故
+\eq{\frac1{2\pi}\int_{-\pi}^{\pi}XY\,d\omega=(x*y)[0]=\sum_{m=-\infty}^{\infty}x[m]y[-m]=x[0]y[0].}
+\par 对两个因子分别用逆变换得到
 \par \eq{x[0]y[0]=\left(\frac1{2\pi}\int_{-\pi}^{\pi}X\,d\omega\right)\left(\frac1{2\pi}\int_{-\pi}^{\pi}Y\,d\omega\right).}
 \two 由因果性，两个正变换均从零求和。绝对值的二重和等于两个绝对和之积且有限，因而可交换积分与求和。左边等于
 \par \eq{\sum_{m=0}^{\infty}\sum_{r=0}^{\infty}x[m]y[r]\frac1{2\pi}\int_{-\pi}^{\pi}e^{-j(m+r)\omega}\,d\omega.}

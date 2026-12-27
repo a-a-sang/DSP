@@ -103,7 +103,7 @@ $x[n+M]=-x[n]$&$2x[n]W_N^n$&奇频，偶频为零\\
 任意输入，只求偶频&$x[n]+x[n+M]$&$2r$\\\bottomrule
 \end{tabular}
 \end{center}
-将奇频按 $r=0,\ldots,M-1$ 编号后作短 IDFT，记结果为 $x_1[n]$，它恰为表中第三行的输入。若留在原频格、偶频置零，则
+将奇频按 $r=0,\ldots,M-1$ 编号后作短 IDFT，记结果为 $x_1[n]$，它恰为表中第三行的输入。若留在原频率采样点、偶频置零，则
 \[
  y[n]=\frac1N\sum_{r=0}^{M-1}X[2r+1]W_N^{-n}W_M^{-rn}
  =\frac12W_N^{-n}x_1[n]=\frac{x[n]-x[n+M]}2 .

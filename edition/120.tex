@@ -1,8 +1,43 @@
-对 $M$ 倍抽取，整数序列 $\frac1M\sum_{r=0}^{M-1}e^{j2\pi rn/M}$ 在 $n$ 是 $M$ 的倍数时等于一，其余位置等于零。将它乘到原序列上，频谱就变成若干平移副本之和。随后把保留的样值重新连续编号，故
-\par \eq{X_1(e^{j\omega})=\sum_n x[Mn]e^{-j\omega n}=\frac1M\sum_{r=0}^{M-1}X\!\left(e^{j(\omega-2\pi r)/M}\right).}
-\par 反过来，插入零值后只有下标 $Ln$ 有贡献，故 $Y(e^{j\omega})=\sum_n x_1[n]e^{-jL\omega n}=X_1(e^{jL\omega})$。这里没有额外的幅度因子。画冲激谱时，仍须把 $\delta(a\omega-b)$ 写成 $\delta(\omega-b/a)/|a|$ 才能标权重。
-\par 
-\one （1）以下只画 $-\pi\le\omega\le\pi$，其余各周期重复。由题图，先抽取再插零。为便于在图上标注，简写 $X(\omega)=X(e^{j\omega})$，其余同理。
+抽取与插零后，采样率依次为 $F,F/3,F$。以下简记 $X(\omega)=X(e^{j\omega})$，只画 $-\pi\le\omega\le\pi$。冲激的权重按 $\delta(a\omega-b)=\delta(\omega-b/a)/|a|$ 换算。
+\par \one （1）先抽三再插三，只有 $3$ 的整数倍下标保留原值，
+\[
+ y[n]=\begin{cases}x[n],&n=3k,\\0,&n=3k+1,\ 3k+2.\end{cases}
+\]
+因 $\sum_{r=0}^2e^{j2\pi rn/3}$ 在 $3\mid n$ 时为 $3$，其余为零，所以
+\[
+\begin{aligned}
+ y[n]&=\tfrac13(1+e^{j2\pi n/3}+e^{-j2\pi n/3})x[n],\\
+ Y(\omega)&=\tfrac13\left[X(\omega)+X(\omega-2\pi/3)+X(\omega+2\pi/3)\right].
+\end{aligned}
+\]
+两种输入的频谱参数为
+\[
+\begin{array}{l|ccc}
+ &X\ (F)&X_1\ (F/3)&Y\ (F)\\\hline
+ \text{余弦每条谱线权重}&\pi&\pi&\pi/3\\
+ \text{三角谱峰高}&1/6&1/18&1/18\\
+ \text{三角谱半宽}&\pi/3&\pi&\pi/3
+\end{array}
+\]
+因此，可以从输入谱直接画出输出谱。对余弦，把原来的两个频率分别向左、右平移 $2\pi/3$，得
+\[
+ \begin{array}{c|ccc}
+ \text{原频率}&\text{左移 }2\pi/3&\text{不移}&\text{右移 }2\pi/3\\ \hline
+ -\pi/4&-11\pi/12&-\pi/4&5\pi/12\\
+ \pi/4&-5\pi/12&\pi/4&11\pi/12
+ \end{array}
+\]
+每根冲激的权重为 $\pi\times1/3=\pi/3$。中间序列为 $\cos(3\pi n/4)$，其两个冲激仍各重 $\pi$。
+\par 对平方正弦核，平移前的三角形底边为 $[-\pi/3,\pi/3]$。三份谱的底边及峰值分别为
+\[
+ \begin{array}{c|ccc}
+ &\text{左移}&\text{不移}&\text{右移}\\ \hline
+ \text{底边}&[-\pi,-\pi/3]&[-\pi/3,\pi/3]&[\pi/3,\pi]\\
+ \text{峰的位置}&-2\pi/3&0&2\pi/3\\
+ \text{峰值}&1/18&1/18&1/18
+ \end{array}
+\]
+\two （1）逐级求频谱，得
 \[
  X_1(\omega)=\frac13\sum_{r=0}^{2} X\left(\frac{\omega-2\pi r}{3}\right),
  \qquad Y(\omega)=X_1(3\omega).
@@ -47,7 +82,7 @@
  =\frac13\frac{\pi/3-|\omega|/3}{2\pi}
  =\frac1{18}\left(1-\frac{|\omega|}{\pi}\right).
 \]
-插三后 $Y(\omega)=X_1(3\omega)$。令 $3\omega=2k\pi$ 得峰的位置，令 $3\omega=2k\pi\pm\pi$ 得两端。每个三角形半宽为 $\pi/3$，峰高仍为 $1/18$，普通函数的纵坐标不再除以 $3$。
+由 $Y(\omega)=X_1(3\omega)$，峰位及端点分别满足 $3\omega=2k\pi,\ 3\omega=2k\pi\pm\pi$。三角谱的峰高仍为 $1/18$。
 \par{\centering
 \begin{tikzpicture}[x=4.8cm,y=1cm,>=stealth,font=\small]
 \foreach \y/\s/\v in {4/X/{1/6},2/X_1/{1/18},0/Y/{1/18}}{
@@ -70,53 +105,3 @@
  X(\omega)X(\omega-2r\pi/3)=0,\qquad r=1,2,\quad \text{对所有 }\omega
 \]
 （含冲激时按谱线位置判断）。普通低通信号限带在 $|\omega|<\pi/3$ 即可。若恰达 $\pi/3$，应避免两端同时有非零成分，$x_b$ 的两端均为零，故无混叠。
-
-
-
-\two 以下用 $X(\omega)$ 简记 $X(e^{j\omega})$。由题图，先抽三再插三，仅保留原来下标为 $3$ 的整数倍的样值。于是
-\[
- y[n]=\begin{cases}x[n],&n=3k,\\0,&n=3k+1,\ 3k+2.\end{cases}
-\]
-当 $n=3k$ 时，$1+e^{j2\pi n/3}+e^{-j2\pi n/3}=3$。另两种情形，该和为 $1+2\cos(2\pi/3)=0$。所以
-\[
-\begin{aligned}
- y[n]&=\tfrac13(1+e^{j2\pi n/3}+e^{-j2\pi n/3})x[n],\\
- Y(\omega)&=\tfrac13\left[X(\omega)+X(\omega-2\pi/3)+X(\omega+2\pi/3)\right].
-\end{aligned}
-\]
-这里两端采样率同为 $F$，中间只有 $F/3$。输出的第 $3k$ 个时刻对应中间的第 $k$ 个时刻。对照两种输入，注意横向缩放对冲激权重的作用。
-\[
-\begin{array}{l|ccc}
- &X\ (F)&X_1\ (F/3)&Y\ (F)\\\hline
- \text{余弦每条谱线权重}&\pi&\pi&\pi/3\\
- \text{三角谱峰高}&1/6&1/18&1/18\\
- \text{三角谱半宽}&\pi/3&\pi&\pi/3
-\end{array}
-\]
-因此，可以从输入谱直接画出输出谱。对余弦，把原来的两个频率分别向左、右平移 $2\pi/3$，得
-\[
- \begin{array}{c|ccc}
- \text{原频率}&\text{左移 }2\pi/3&\text{不移}&\text{右移 }2\pi/3\\ \hline
- -\pi/4&-11\pi/12&-\pi/4&5\pi/12\\
- \pi/4&-5\pi/12&\pi/4&11\pi/12
- \end{array}
-\]
-每根冲激的权重为 $\pi\times1/3=\pi/3$。中间序列为 $\cos(3\pi n/4)$，其两个冲激仍各重 $\pi$。
-\par 对平方正弦核，平移前的三角形底边为 $[-\pi/3,\pi/3]$。三份谱的底边及峰值分别为
-\[
- \begin{array}{c|ccc}
- &\text{左移}&\text{不移}&\text{右移}\\ \hline
- \text{底边}&[-\pi,-\pi/3]&[-\pi/3,\pi/3]&[\pi/3,\pi]\\
- \text{峰的位置}&-2\pi/3&0&2\pi/3\\
- \text{峰值}&1/18&1/18&1/18
- \end{array}
-\]
-还可直接从时域求中间一级。代入 $3n$，
-\[
- x_1[n]=\left(\frac{\sin(\pi n/2)}{3\pi n}\right)^2
- =\frac19\left(\frac{\sin(\pi n/2)}{\pi n}\right)^2.
-\]
-括号内对应宽度 $\pi$ 的矩形，平方后峰值为 $\pi/(2\pi)=1/2$。再乘 $1/9$ 得 $1/18$，两端在 $\pm\pi$。
-\par 三份平移谱若有重叠，抽取时就已把不同频率相加，插零无法将它们分开。低通谱的宽度应小于相邻副本中心间距 $2\pi/3$，即半宽小于 $\pi/3$。两端为零时可取等号。
-
-

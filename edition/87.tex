@@ -1,6 +1,6 @@
-\textbf{复习}\quad Butterworth 模拟低通原型具有最大平坦幅度特性。这里采用通常的 $N$ 阶全极点低通，分子为非零常数，分母为 $N$ 次多项式。幅度增益的分贝值为 $L(\Omega)=20\log_{10}|H(j\Omega)|$，等价于对幅平方取十倍常用对数。横轴若取 $\log_{10}(\Omega/\Omega_c)$，频率乘十就向右移动一个单位，因此应比较两处的分贝差。
+幅度增益为 $L(\Omega)=20\log_{10}|H(j\Omega)|$。
 
-\one 观察高频时各次幂的相对大小。设 $H(s)=K/D(s)$，其中 $D(s)=a_Ns^N+\cdots+a_0$，$a_N\ne0$。提出最高次项，
+\one 设 $H(s)=K/D(s)$，其中 $D(s)=a_Ns^N+\cdots+a_0$，$a_N\ne0$。提出最高次项，
 \[
  \frac{D(j\Omega)}{a_N(j\Omega)^N}
  =1+\sum_{k=0}^{N-1}\frac{a_k}{a_N}(j\Omega)^{k-N}
@@ -11,7 +11,12 @@
  \frac{|H(j10\Omega)|}{|H(j\Omega)|}
  =\left|\frac{D(j\Omega)}{D(j10\Omega)}\right|\longrightarrow10^{-N}.
 \]
-这是幅度比，取对数的系数为 $20$。若从幅度平方比出发，极限是 $10^{-2N}$，应乘 $10$，两条路给出同一斜率。该极限只描述远高于截止频率的区间。取分贝得 $L(10\Omega)-L(\Omega)\to20\log_{10}(10^{-N})=-20N\,\mathrm{dB}$，即每十倍频程下降约 $20N\,\mathrm{dB}$。
+故高频渐近线的斜率由下式给出：
+\[
+ L(10\Omega)-L(\Omega)=20\log_{10}\frac{|H(j10\Omega)|}{|H(j\Omega)|}
+ \longrightarrow20\log_{10}10^{-N}=-20N\,\mathrm{dB}.
+\]
+即每十倍频程下降 $20N\,\mathrm{dB}$。
 
 \two 若从标准 Butterworth 幅平方入手，令 $x=\Omega/\Omega_c$，直流增益为 $G$，则
 \[

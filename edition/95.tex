@@ -3,20 +3,20 @@
  x_e[n]=\frac{x[n]+x[-n]}2\ \longleftrightarrow\ X_R,\qquad
  x_o[n]=\frac{x[n]-x[-n]}2\ \longleftrightarrow\ jX_I.
 \]
-若再有因果性，则 $n>0$ 时 $x[-n]=0$，可由 $x_e[n]$ 加倍恢复 $x[n]$。原点不与其他下标配对，须保留 $x[0]=x_e[0]$。这就是实因果序列由频谱实部决定虚部的依据。
+因果条件下，$x[n]=2x_e[n]\ (n>0)$，$x[0]=x_e[0]$。
 
-\textbf{法一}\quad 若没有因果性，$x[k]$ 与 $x[-k]$ 同乘 $\cos k\omega$，只能读出它们之和。此题负时刻全为零，因此每个正序号只剩一个未知量。从正变换直接读系数。按题给的负指数定义，因果序列展开为
+\one 将实因果序列的 DTFT 展开为实、虚两部分，
 \[
  X_R=x[0]+\sum_{k=1}^{\infty}x[k]\cos k\omega,\qquad
  X_I=-\sum_{k=1}^{\infty}x[k]\sin k\omega .
 \]
-利用一个周期上余弦正交，常数项为零，仅一次、二次的系数为一，所以 $x[0]=0,\ x[1]=x[2]=1$，其余全零。代回同下标的正弦级数得
+由 $X_R=\cos\omega+\cos2\omega$ 比较系数得 $x[1]=x[2]=1$，其余为零，故
 \[
  X_I(e^{j\omega})=-\sin\omega-\sin2\omega.
 \]
 负号来自 $e^{-jk\omega}$，与时域余弦通过希尔伯特变换器得到正弦的规则要区分。
 
-\textbf{法二}\quad 实部逆变换中每个余弦产生一对半幅冲激，
+\two 实部逆变换中每个余弦产生一对半幅冲激，
 \[
  x_e[n]=\frac12\sum_{k=1}^2\big(\delta[n-k]+\delta[n+k]\big).
 \]

@@ -1,9 +1,10 @@
-将输出率与输入率的比约成 $L/M$，先插 $L$，中间低通，再抽 $M$。插零将原主周期压到 $|\omega|\le\pi/L$，其余为镜像。抽取将保留带宽放大 $M$ 倍，故抽取前还需 $|\omega|\le\pi/M$。
-\par \eq{\omega_c=\min(\pi/L,\pi/M),\qquad H(e^{j\omega})=L\quad (|\omega|<\omega_c).}
-\par 通带增益补偿每 $L$ 个位置中只有一个保留原样值所造成的幅度损失。计算输出样值时，先把插零后输入的非零位置标为 $Lk$，最后只读取卷积的第 $Mn$ 点。
-\par \one 把输入、输出的一拍都换成中间时钟上的拍数。升四降三时，镜像抑制给出的截止频率更低，两个要求可由同一个低通满足。\par （1）按最简比先插零再抽取，结构为
-\par \eq{x[n]\longrightarrow\uparrow 4\longrightarrow H(z)\longrightarrow\downarrow3\longrightarrow y[n]}
-\par 设输入率为 $F$。每行频率按本行时钟归一，表中峰高沿用图中单位峰值三角谱。插零后列出中心一份，其他镜像间距为 $2\pi/L$。
+先插零 $L$ 倍，再抽取 $M$ 倍。为消除镜像且避免混叠，$\omega_c\le\min(\pi/L,\pi/M)$。通带增益取 $L$，以补偿插零后直流分量的衰减。
+\par \one （1）设输入采样率为 $F$。取 $\omega_c=\min(\pi/4,\pi/3)=\pi/4$，则
+\[
+ x[n]\xrightarrow{\uparrow 4}x_u[m]\xrightarrow{H(z)}v[m]\xrightarrow{\downarrow 3}y[n],
+ \qquad H(e^{j\omega})=\begin{cases}4,&|\omega|<\pi/4,\\0,&\pi/4<|\omega|\le\pi.\end{cases}
+\]
+以单位峰高三角谱为例，插零后镜像间隔为 $2\pi/4$。各级基带参数如下。
 \[
 \begin{array}{l|ccc}
  &\text{采样率}&\text{基带半宽}&\text{峰高}\\\hline
@@ -13,17 +14,29 @@
  \text{抽三}&4F/3&3\pi/4&4/3
 \end{array}
 \]
-插零使原主周期压缩到$\pm\pi/4$之间，去镜像要求$\omega_c\le\pi/4$。抽三要求$\omega_c\le\pi/3$，故取$\omega_c=\pi/4$，通带增益取四以补偿插零，阻带为零。
-\par （2）插零后仅$m=4k$处取$x[k]$。卷积时第$k$个输入贡献$x[k]h[m-4k]$，再令$m=3n$得
-\par \eq{y[n]=\sum_{k\in\mathbb Z}x[k]h[3n-4k]}
+本题由去镜像条件确定截止频率。抽取后 $Y(e^{j\omega})=\tfrac43 X(e^{j4\omega/3})$（$|\omega|<3\pi/4$），其余为零。
+\par （2）插零后只有 $m=4k$ 处可能非零，故
+\[
+ x_u[m]=\begin{cases}x[k],&m=4k,\\0,&\text{其余},\end{cases}
+ \qquad y[n]=v[3n]=\sum_m x_u[m]h[3n-m]=\sum_k x[k]h[3n-4k].
+\]
 \par （3）把 $x[k]$ 改为 $x[k-1]$，令 $p=k-1$，则
 \[
  \sum_k x[k-1]h[3n-4k]=\sum_p x[p]h[3n-4p-4],\qquad
  y[n-1]=\sum_p x[p]h[3n-4p-3].
 \]
-输入移一拍，换元后核为$h[3n-4k-4]$，输出移一拍则为$h[3n-4k-3]$。取冲激输入并看$n=1$，前者为 $h[3-4]=h[-1]=4\sin(\pi/4)/\pi=2\sqrt2/\pi$，后者为 $h[3-3]=h[0]=4(\pi/4)/\pi=1$，两者不等，故时变。输入移三拍使下标减12，恰得$y[n-4]$。
-\two （1）设输入率为$F$，输出率为$4F/3$。先升至$4F$，经一个低通再抽三。为隔离镜像只能取输入奈奎斯特带宽$F/2$以内，为防混叠还须限于输出半采样率$4F/6$。换成中间数字频率得
-\par \eq{\omega_c=\frac{2\pi}{4F}\min(F/2,4F/6)=\pi/4}
-\par 常数一插零后平均值为$1/4$，故通带取四，带外取零。
-\par （2）把输入分解为各时刻的冲激。第$k$个冲激插零后位于$4k$，滤波响应为$h[m-4k]$。输出第$n$点只读第$3n$点，线性叠加得$y[n]=\sum_{k=-\infty}^{\infty}x[k]h[3n-4k]$。
-\par （3）输入移$a$拍，冲激移到$4k+4a$。若等效为输出移$b$拍，读数位置相应改变$3b$，对齐需$4a=3b$。$a=b=1$不成立，单位移位下系统时变。因两数互素，最小正解为$a=3,b=4$，即$x[n-3]$产生$y[n-4]$。
+取 $x[n]=\delta[n]$，在 $n=1$ 处分别得到 $h[-1]=\frac{2\sqrt2}{\pi}\ne h[0]=1$，故系统时变。若输入延迟三个样值，则
+\[
+ \sum_k x[k-3]h[3n-4k]=\sum_p x[p]h[3(n-4)-4p]=y[n-4].
+\]
+\two （1）按实际频率计算，中间采样率为 $4F$，故
+\[
+ \omega_c=\frac{2\pi}{4F}\min\left(\frac F2,\frac{4F}{6}\right)=\frac{\pi}{4}.
+\]
+常数 $1$ 插零后均值为 $1/4$，故通带增益为 $4$。
+\par （2）输入冲激 $\delta[n-k]$ 经插零变成 $\delta[m-4k]$，滤波后为 $h[m-4k]$。取 $m=3n$ 并按线性叠加得 $y[n]=\sum_k x[k]h[3n-4k]$。
+\par （3）输入延迟 $a$ 个采样周期与输出延迟 $b$ 个采样周期对应同一时间，须有
+\[
+ \frac aF=\frac b{4F/3}\iff 4a=3b\quad\Rightarrow\quad (a,b)_{\min}=(3,4).
+\]
+故 $x[n-3]$ 对应 $y[n-4]$，而非 $y[n-3]$。

@@ -50,19 +50,13 @@ def build(data):
     for part in re.split(r'\n(?=\d+-\d+\|)',Path('derivations.tex').read_text()):
         key,detail=part.strip().split('|',1)
         idx=next(i for i,t in enumerate(titles,1) if t.split()[0]==key)
-        if key=="4-5": data[str(idx)]=""  # The expanded pairing derivation covers the short recap.
+        if key in {'3-1','3-9','4-2','4-5'}: data[str(idx)]=''
         data[str(idx)]+=r'\par '+detail
-    fast={}
-    for line in Path('shortcuts.txt').read_text().splitlines():
-        key,method,tip=line.split('|',2)
-        assert key not in fast
-        fast[key]=(method,tip)
-    assert fast.keys() == {t.split()[0] for t in titles}
     knowledge=[]
     for i,t in enumerate(titles,1):
         key=t.split()[0]
         if key=='7-4':
-            data[str(i)]+=r'以下八根解沿用支撑为 $0$ 至 $8$ 且首尾非零的约定。若允许前面存在纯延迟，还应考虑七阶反对称核再延迟一拍，见题后变式。'
+            data[str(i)]+=r'以下八根解沿用支撑为 $0$ 至 $8$ 且首尾非零的约定。若允许前面存在纯延迟，还应考虑七阶反对称核再延迟一个采样周期，见题后变式。'
         label=r'{\color{a}\textbf{知识总结　'+key+r'}}\quad '
         knowledge.append(label+data[str(i)])
     from revised import questions
@@ -103,7 +97,7 @@ def build(data):
     for f in sorted(Path('.').glob('diagrams*.json')):
         charts.update(json.loads(f.read_text()))
     from layout import render
-    body,offsets=render(chapters,tmp,boxes,knowledge,charts,deep,fast)
+    body,offsets=render(chapters,tmp,boxes,knowledge,charts,deep)
     out=fitz.open()
     cover=typeset('cover',[Path('cover.tex').read_text()],W,H)
     out.insert_pdf(cover)

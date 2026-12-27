@@ -1,10 +1,11 @@
 对 $y[n]=x[2n]$，先把偶数点从原序列中筛出。由于 $[1+(-1)^n]/2$ 在偶数处为一、奇数处为零，用 $m=2n$ 换元后有
 \par \eq{Y(e^{j\omega})=\sum_m\frac{1+(-1)^m}{2}x[m]e^{-j\omega m/2}=\frac12\left[X(e^{j\omega/2})+X(e^{j(\omega/2-\pi)})\right].}
-\par 一般无法从两谱的和确定每一项。若两份相隔 $\pi$ 的频谱相同，求平均便不丢掉任何独立信息。这个条件也会强制原序列的一半样值为零。
-\par \one 抽二只给出偶数位。要判断缺失的奇数位能否补回，先把频谱平移$\pi$翻译成时域条件。\par 在DTFT定义中用$\omega-\pi$替换$\omega$，把与$n$有关的因子并入序列。
+\par \one 由调制性质，
 \par \eq{X(e^{j(\omega-\pi)})=\sum_n(-1)^nx[n]e^{-j\omega n}}
-\par 题设两谱相等，由逆变换唯一性得$x[n]=(-1)^nx[n]$。偶数位等式自动成立，奇数位则有$2x[2k+1]=0$。因此周期条件对偶数位不另加限制。
-\par 在输入时钟上画出抽取开关，短横线表示该时刻抽取器没有读数。第二行奇数位的三个零是题设周期性推出的，不能由抽取器自行补出。
+\par 由题设 $X(e^{j(\omega-\pi)})=X(e^{j\omega})$，故
+\[
+ x[n]=(-1)^nx[n]\quad\Rightarrow\quad x[2k+1]=0,\qquad x[2k]=y[k].
+\]
 \[
 \begin{array}{c|rrrrrrr}
  n&0&1&2&3&4&5&6\\\hline
@@ -12,10 +13,9 @@
  \text{读出的下标}&0&-&1&-&2&-&3
 \end{array}
 \]
-由$x[2k]=y[k]$，依次读出$x[0]=1,x[2]=4,x[6]=-2$，其余偶数位也为零。故
-\par \eq{x[n]=\delta[n]+4\delta[n-2]-2\delta[n-6]}
+故\par \eq{x[n]=\delta[n]+4\delta[n-2]-2\delta[n-6]}
 \two 抽二把相隔$\pi$的两份原谱相加后除以二。题设恰使这两项相等，故
 \par \eq{Y(e^{j\omega})=\tfrac12[X(e^{j\omega/2})+X(e^{j(\omega/2-\pi)})]=X(e^{j\omega/2})}
 \par 对已知三个冲激作变换，得$Y(e^{j\omega})=1+4e^{-j\omega}-2e^{-j3\omega}$。把自变量换成$2\omega$即得
 \par \eq{X(e^{j\omega})=1+4e^{-j2\omega}-2e^{-j6\omega}}
-\par 逐项逆变换得$x[n]=\delta[n]+4\delta[n-2]-2\delta[n-6]$。一般地，$Y(e^{j2\omega})$展开后只含偶次幂，故所有奇数位必为零，偶数位完全由抽取结果决定。
+\par 逐项作逆变换，得 $x[n]=\delta[n]+4\delta[n-2]-2\delta[n-6]$。若无 $\pi$ 周期条件，抽取结果不能确定奇数下标处的样值。

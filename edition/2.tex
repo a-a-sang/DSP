@@ -1,7 +1,3 @@
-把连续信号乘以周期冲激串，得 $x_s(t)=\sum_n x_a(nT)\delta(t-nT)$。它的傅里叶变换可以由两种方式写出。直接变换时每个冲激变成一项复指数；由时域乘积求频谱时，冲激串的各条谱线把原谱平移过去。
-\par \eq{X_s(j\Omega)=\sum_n x_a(nT)e^{-j\Omega nT}=\frac1T\sum_{k=-\infty}^{\infty}X_a\big(j(\Omega-2\pi k/T)\big).}
-\par 左式正是 $\omega=\Omega T$ 处的 DTFT。故横轴由 $\Omega$ 乘 $T$ 得到，纵轴乘 $1/T$，副本间距固定为 $2\pi$。若副本有重叠，应按同一横坐标把各项相加。
-\par 
 \one 采样周期 $T=1/10^4=10^{-4}\,\mathrm{s}$。把图中的两个转折频率换成数字角频率，有
 \[
  \Omega_1T=\pi,\qquad \Omega_2T=2\pi,\qquad
@@ -12,7 +8,7 @@
  \X=10^4\left[1-\frac{1-0.2}{\pi}\omega+0.2\right]
  =12000-\frac{8000}{\pi}\omega .
 \]
-可在斜边中点验算一次。取 $\omega=\pi/2$，两份原谱的横坐标为 $5000\pi$ 与 $-15000\pi\,\mathrm{rad/s}$，纵坐标为 $0.6$ 与 $0.2$，相加再乘 $10^4$ 得 $8000$。将右半段关于纵轴对称，再以 $2\pi$ 为周期延拓。图中按左右极限相接，斜线在 $\pm\pi$ 处仍有高度 $4000$。
+由偶对称性及周期性，$\X=12000-8000|\omega|/\pi$（$|\omega|\le\pi$，端点取相邻区间的极限），再作 $2\pi$ 周期延拓。
 \par{\centering\begin{tikzpicture}[x=1.48cm,y=.57cm,>=stealth,font=\small]
 \draw[->](-3.65,0)--(3.7,0)node[right]{$\omega$};
 \draw[->](0,-.2)--(0,3.75)node[above]{$\X$};
@@ -20,7 +16,7 @@
 \foreach \i/\t in {-3/-3\pi,-2/-2\pi,-1/-\pi,-.5/-\frac{\pi}{2},0/0,.5/\frac{\pi}{2},1/\pi,2/2\pi,3/3\pi}{
 \draw(\i,0)--(\i,-.12)node[below]{$\t$};}
 \foreach \i in {-3,-1,1,3}{\draw[dotted](\i,0)--(\i,1);}
-\draw[thick](-3.4,1.8)--(-3,1)--(-2,3)--(-1,1)--(0,3)--(1,1)--(2,3)--(3,1)--(3.4,1.8);
+\draw[thick,a](-3.4,1.8)--(-3,1)--(-2,3)--(-1,1)--(0,3)--(1,1)--(2,3)--(3,1)--(3.4,1.8);
 \node[above left] at (0,1){$4000$};
 \node[above right] at (.5,2){$8000$};
 \node[above left] at (0,3){$12000$};

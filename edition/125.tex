@@ -1,12 +1,21 @@
 矩形序列 $h[n]=1$（$0\le n<L$）的频谱是 $L$ 个相量之和。原点峰值为 $L$，第一个非零零点由 $L\omega/2=\pi$ 得到。对它插 $M$ 倍零后再乘复指数，
 \par \eq{h_1[Mr]=h[r],\qquad H_1(e^{j\omega})=H(e^{jM\omega}),\qquad H_2(e^{j\omega})=H_1(e^{j(\omega-\omega_0)}).}
 \par 插零后峰间距为 $2\pi/M$，主瓣半宽也缩小到原来的 $1/M$。复调制只平移各峰，不改变宽度。
-\par \one 题设带宽只量中心到首零点。中心间距$\pi/3$意味着一个周期正好放六份，右移后可直接在非零抽头上计算调制因子。\par （1）对十六个连续抽头求和得
+\par \one （1）对十六个连续抽头求和得
 \par \eq{H(e^{j\omega})=\frac{1-e^{-j16\omega}}{1-e^{-j\omega}}=e^{-j15\omega/2}\frac{\sin8\omega}{\sin(\omega/2)}}
 \par 幅度取正弦比的绝对值，零频极限为$16$，其余非整周的$\pi/8$整数倍处为零。画偶对称主瓣及逐瓣起伏的旁瓣，带宽为$\pi/8$。
-\par （2）取$H_1(e^{j\omega})=H(e^{j6\omega})$，中心满足$6\omega=2k\pi$，即$k\pi/3$，$k=0,\ldots,6$，首尾重合。带宽$\pi/48$，峰值仍为$16$。展开得
+\par （2）相邻峰的间距为 $\pi/3$，故
+\[
+ M=\frac{2\pi}{\pi/3}=6,\qquad H_1(e^{j\omega})=H(e^{j6\omega}),\qquad \Delta\omega_1=\frac{\pi/8}{6}=\frac{\pi}{48}.
+\]
+在 $\omega=k\pi/3$ 处峰值均为 $16$，对应
 \par \eq{h_1[n]=\sum_{m=0}^{15}\delta[n-6m]}
-\par （3）先在图上用 $k\pi/3+\pi/12$ 标出新峰。第一峰两侧的零点是 $\pi/12\pm\pi/48$，即 $\pi/16,5\pi/48$。其余峰连同零点一起每隔 $\pi/3$ 复制，峰高始终为 $16$。右移用正指数，故
+\par （3）峰值右移 $\pi/12$，各峰及左右首零点分别为
+\[
+ \omega_k=\frac{k\pi}3+\frac{\pi}{12},\qquad \omega_k\pm\frac{\pi}{48}
+ =\frac{k\pi}3+\begin{cases}\pi/16,\\5\pi/48.\end{cases}
+\]
+由 $e^{j\pi(6m)/12}=j^m$ 得
 \par \eq{h_2[n]=e^{j\pi n/12}h_1[n]=\sum_{m=0}^{15}j^m\delta[n-6m]}
 \two （1）将十六项拆成四个二项式的乘积，每个下标由二进制唯一表示。
 \par \eq{H=\prod_{r=0}^3(1+e^{-j2^r\omega})=16e^{-j15\omega/2}\prod_{r=0}^3\cos(2^r\omega/2)}

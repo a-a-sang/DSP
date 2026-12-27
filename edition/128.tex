@@ -1,9 +1,10 @@
-第 12-9 题升四降三，去镜像限制更严。变成升二降三时，插值后的有用谱半宽为 $\pi/2$，若全部保留，抽三后将超过主周期，因此要先截去一部分带宽。
-\par \eq{x_u[m]=\sum_k x[k]\delta[m-Lk],\qquad v[m]=\sum_k x[k]h[m-Lk],\qquad y[n]=v[Mn].}
-\par 这三步同时给出计算公式和时移判断依据。输入的一拍等于中间时钟的 $L$ 拍，输出的一拍等于中间时钟的 $M$ 拍。
-\par \one 把输入、输出的一拍都换成中间时钟上的拍数。升二降三时，防混叠给出的截止频率更低，两个要求可由同一个低通满足。\par （1）按最简比先插零再抽取，结构为
-\par \eq{x[n]\longrightarrow\uparrow 2\longrightarrow H(z)\longrightarrow\downarrow3\longrightarrow y[n]}
-\par 设输入率为 $F$。每行频率按本行时钟归一，表中峰高沿用图中单位峰值三角谱。插零后列出中心一份，其他镜像间距为 $2\pi/L$。
+先插零 $L$ 倍，再抽取 $M$ 倍。为消除镜像且避免混叠，$\omega_c\le\min(\pi/L,\pi/M)$。通带增益取 $L$，以补偿插零后直流分量的衰减。
+\par \one （1）设输入采样率为 $F$。取 $\omega_c=\min(\pi/2,\pi/3)=\pi/3$，则
+\[
+ x[n]\xrightarrow{\uparrow 2}x_u[m]\xrightarrow{H(z)}v[m]\xrightarrow{\downarrow 3}y[n],
+ \qquad H(e^{j\omega})=\begin{cases}2,&|\omega|<\pi/3,\\0,&\pi/3<|\omega|\le\pi.\end{cases}
+\]
+以单位峰高三角谱为例，插零后镜像间隔为 $2\pi/2$。各级基带参数如下。
 \[
 \begin{array}{l|ccc}
  &\text{采样率}&\text{基带半宽}&\text{峰高}\\\hline
@@ -13,17 +14,33 @@
  \text{抽三}&2F/3&\pi&2/3
 \end{array}
 \]
-插零使原主周期压缩到$\pm\pi/2$之间，去镜像要求$\omega_c\le\pi/2$。抽三要求$\omega_c\le\pi/3$，故取$\omega_c=\pi/3$，通带增益取二以补偿插零，阻带为零。
-\par 抽取后输出带边为 $\pi$。若输入三角谱原本延伸到 $\pi$，滤波只保留输入的 $|\omega|\le2\pi/3$ 部分，故理想截止前一侧仍有非零高度，不能把输出误画成恰在边缘降至零的三角形。\par （2）插零后仅$m=2k$处取$x[k]$。卷积时第$k$个输入贡献$x[k]h[m-2k]$，再令$m=3n$得
-\par \eq{y[n]=\sum_{k\in\mathbb Z}x[k]h[3n-2k]}
+与 12-9 不同，本题由抗混叠条件确定截止频率。只保留输入的 $|\omega|<2\pi/3$，故
+\[
+ Y(e^{j\omega})=\frac23 X(e^{j2\omega/3})=\frac23\left(1-\frac{2|\omega|}{3\pi}\right),\quad |\omega|<\pi,\quad Y(e^{j\pi^-})=\frac29.
+\]
+
+\par （2）插零后只有 $m=2k$ 处可能非零，故
+\[
+ x_u[m]=\begin{cases}x[k],&m=2k,\\0,&\text{其余},\end{cases}
+ \qquad y[n]=v[3n]=\sum_m x_u[m]h[3n-m]=\sum_k x[k]h[3n-2k].
+\]
 \par （3）把 $x[k]$ 改为 $x[k-1]$，令 $p=k-1$，则
 \[
  \sum_k x[k-1]h[3n-2k]=\sum_p x[p]h[3n-2p-2],\qquad
  y[n-1]=\sum_p x[p]h[3n-2p-3].
 \]
-输入移一拍，换元后核为$h[3n-2k-2]$，输出移一拍则为$h[3n-2k-3]$。取冲激输入并看$n=1$，前者为 $h[3-2]=h[1]=2\sin(\pi/3)/\pi=\sqrt3/\pi$，后者为 $h[3-3]=h[0]=2/3$，两者不等，故时变。输入移三拍使下标减6，恰得$y[n-2]$。
-\two （1）设输入率为$F$，输出率为$2F/3$。先升至$2F$，经一个低通再抽三。为隔离镜像只能取输入奈奎斯特带宽$F/2$以内，为防混叠还须限于输出半采样率$2F/6$。换成中间数字频率得
-\par \eq{\omega_c=\frac{2\pi}{2F}\min(F/2,2F/6)=\pi/3}
-\par 常数一插零后平均值为$1/2$，故通带取二，带外取零。
-\par （2）把输入分解为各时刻的冲激。第$k$个冲激插零后位于$2k$，滤波响应为$h[m-2k]$。输出第$n$点只读第$3n$点，线性叠加得$y[n]=\sum_{k=-\infty}^{\infty}x[k]h[3n-2k]$。
-\par （3）输入移$a$拍，冲激移到$2k+2a$。若等效为输出移$b$拍，读数位置相应改变$3b$，对齐需$2a=3b$。$a=b=1$不成立，单位移位下系统时变。因两数互素，最小正解为$a=3,b=2$，即$x[n-3]$产生$y[n-2]$。
+取 $x[n]=\delta[n]$，在 $n=1$ 处分别得到 $h[1]=\frac{\sqrt3}{\pi}\ne h[0]=\frac23$，故系统时变。若输入延迟三个样值，则
+\[
+ \sum_k x[k-3]h[3n-2k]=\sum_p x[p]h[3(n-2)-2p]=y[n-2].
+\]
+\two （1）按实际频率计算，中间采样率为 $2F$，故
+\[
+ \omega_c=\frac{2\pi}{2F}\min\left(\frac F2,\frac{2F}{6}\right)=\frac{\pi}{3}.
+\]
+常数 $1$ 插零后均值为 $1/2$，故通带增益为 $2$。
+\par （2）输入冲激 $\delta[n-k]$ 经插零变成 $\delta[m-2k]$，滤波后为 $h[m-2k]$。取 $m=3n$ 并按线性叠加得 $y[n]=\sum_k x[k]h[3n-2k]$。
+\par （3）输入延迟 $a$ 个采样周期与输出延迟 $b$ 个采样周期对应同一时间，须有
+\[
+ \frac aF=\frac b{2F/3}\iff 2a=3b\quad\Rightarrow\quad (a,b)_{\min}=(3,2).
+\]
+故 $x[n-3]$ 对应 $y[n-2]$，而非 $y[n-3]$。

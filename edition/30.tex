@@ -1,10 +1,7 @@
-DIF 的偶频已经能用一次半长 DFT 表示。奇频若继续分成 $4r+1$ 和 $4r+3$，就可把差序列再折半。令 $d[n]=x[n]-x[n+N/2]$，则
-\par \eq{X[4r+s]=\sum_{n=0}^{N/4-1}\big(d[n]+W_N^{sN/4}d[n+N/4]\big)W_N^{sn}W_{N/4}^{rn},\quad s=1,3.}
-\par 因为 $W_N^{N/4}=-j$，$W_N^{3N/4}=j$，内层只需换实虚部并加减。于是出现一个半长、两个四分之一长变换，构成分裂基递归。
-\par \one 分裂基DIF先分出偶频，再将奇频分成模4余1和余3两路。相隔四分之一周期的样本在这两路分别多乘$-j$与$j$。\par （1）记$M=N/2,Q=N/4,W_N=e^{-j2\pi/N}$。在$X[k]=\sum_{n=0}^{N-1}x[n]W_N^{nk}$中合并$n,n+M$，后者多乘$(-1)^k$。令$s_n=x[n]+x[n+M],d_n=x[n]-x[n+M]$，$0\le n<M$。
+分裂基 DIF 将偶数频点交给一个 $N/2$ 点 DFT，奇数频点分为 $4r+1$ 和 $4r+3$ 两组，分别作 $N/4$ 点 DFT。
+\one （1）记$M=N/2,Q=N/4,W_N=e^{-j2\pi/N}$。在$X[k]=\sum_{n=0}^{N-1}x[n]W_N^{nk}$中合并$n,n+M$，后者多乘$(-1)^k$。令$s_n=x[n]+x[n+M],d_n=x[n]-x[n+M]$，$0\le n<M$。
 \par \eq{X[2r]=\sum_{n=0}^{M-1}s_nW_M^{nr},\quad 0\le r<M.}
-\par 奇频用$d_n$。为了让短变换长度从 $M$ 再减半，需要步长四，因为 $W_N^4=W_Q$。全部奇数恰好分成 $4r+1$ 和 $4r+3$，两组都取 $r=0,\ldots,Q-1$。将$n+Q$项并到$n$项，因$W_N^{Q(4r+1)}=-j,\ W_N^{Q(4r+3)}=j$，对$0\le r<Q$得
-\par \eq{X[4r+1]=\sum_{n=0}^{Q-1}(d_n-jd_{n+Q})W_N^nW_Q^{nr},\quad X[4r+3]=\sum_{n=0}^{Q-1}(d_n+jd_{n+Q})W_N^{3n}W_Q^{nr}.}
+\par 奇数频点取差 $d_n$。因 $W_N^4=W_Q$，合并 $n,n+Q$ 两项，利用 $W_N^{Q(4r+1)}=-j,\ W_N^{Q(4r+3)}=j$，对 $0\le r<Q$ 有\par \eq{X[4r+1]=\sum_{n=0}^{Q-1}(d_n-jd_{n+Q})W_N^nW_Q^{nr},\quad X[4r+3]=\sum_{n=0}^{Q-1}(d_n+jd_{n+Q})W_N^{3n}W_Q^{nr}.}
 \par （2）八点时 $M=4,Q=2$，偶路依次给 $0,2,4,6$，另两路分别给 $1,5$ 和 $3,7$。二点变换的和对应 $r=0$，差对应 $r=1$。定义$B(a,b)=(a+b,a-b)$，下图各对按顺序接入$B$，记$X_k=X[k]$。
 \par \eq{(x[n],x[n+4])\xrightarrow{B}(s_n,d_n),\quad n=0,1,2,3.}
 \par \eq{B(s_0,s_2)=(a,b),\quad B(s_1,s_3)=(c,d),\quad B(a,c)=(X_0,X_4),\quad B(b,-jd)=(X_2,X_6).}

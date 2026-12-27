@@ -5,11 +5,11 @@ from pathlib import Path
 from collections import Counter
 d=fitz.open('DSP-openbook.pdf')
 tips={k:(method,s) for k,method,s in (row.split('|',2) for row in Path('shortcuts.txt').read_text().splitlines())}
-rows=['# 135 题检索','', '页码为当前合订本的 PDF 页码。快解栏说明优先看的方法或补充提示，仅适用于所列条件。点击合订本中的知识总结即可跳到相应专题。','']
+rows=['# 135 题检索','', '页码为当前合订本的 PDF 页码。提示栏列出各题的主要条件或计算方法，仅适用于所列条件。点击合订本中的知识总结即可跳到相应专题。','']
 entries=[]
 for level,t,n in d.get_toc():
     if level==1 and n>2:
-        rows+=['','## '+t,'','题号 | 页 | 专题页 | 题目 | 快解','---|---:|---:|---|---']
+        rows+=['','## '+t,'','题号 | 页 | 专题页 | 题目 | 提示','---|---:|---:|---|---']
     if level!=2 or not re.match(r'^\d+-\d+　',t):continue
     k,title=t.split('　',1)
     entries.append((k,n))
@@ -17,14 +17,15 @@ for level,t,n in d.get_toc():
     if k in tips:
         method,tip=tips[k]
         assert '知识总结' in d[n-1].get_text(),k
-        v='**法一：快解**　'+tip
+        v=tip.replace('|',r'\|')
     rows.append(f'{k} | {n} | {len(d)+dest(k)} | {title} | {v}')
 assert len(entries)==135 and set(tips)<=dict(entries).keys()
 for j,(key,start) in enumerate(entries):
     stop=entries[j+1][1] if j+1<len(entries) else len(d)+1
     body=''.join(d[n-1].get_text() for n in range(start,stop)).split('进一步讨论')[0]
-    assert body.count('法一：快解')==1 and '快解·' not in body,key
-    if '法二' in body:assert body.index('法二')>body.index('法一：快解'),key
+    single = r'\two' not in Path(f'edition/{j+1}.tex').read_text()
+    assert body.count('法一：快解')==int(not single) and '快解·' not in body,key
+    if not single:assert body.index('法二')>body.index('法一：快解'),key
 print(len(d),len(entries),Counter(m for m,s in tips.values()))
 Path('study/INDEX.md').write_text('\n'.join(rows)+'\n')
 

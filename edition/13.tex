@@ -1,30 +1,8 @@
-线性相关若改为循环相关，超出端点的下标要按 $N$ 取余。有限长 DFT 的指数核也恰有同样的周期，$W_N^{k(n+N)}=W_N^{kn}$。这使得求和可以从任意一个位置开始，只要完整遍历一周。
-\par \eq{\left(\sum_{r=0}^{N-1}y[r]W_N^{kr}\right)^*=\sum_{r=0}^{N-1}y^*[r]W_N^{-kr}.}
-\par 共轭使 $W_N^{kr}$ 变为 $W_N^{-kr}$。题中 $y^*$ 自带一次共轭，还要从 $m-n$ 得到相反的指数才能凑出 $Y^*[k]$。若写成 $n-m$，则会得到 $Y^*[(-k)\bmod N]$。
-\par 
-\one 记 $W_N=e^{-j2\pi/N}$。把 $z[n]$ 代入 DFT 定义，交换两个有限求和的次序，得
-\[
-\begin{aligned}
- Z[k]&=\sum_{n=0}^{N-1}\left\{\sum_{m=0}^{N-1}x[m]y^*[((m-n))_N]\right\}W_N^{kn}\\
- &=\sum_{m=0}^{N-1}x[m]\sum_{n=0}^{N-1}y^*[((m-n))_N]W_N^{kn}.
-\end{aligned}
-\]
-为了拆成两个各含一个序列的和，先把 $y^*$ 的下标变成独立变量。固定 $m$，令 $r=((m-n))_N$。当 $n$ 从 $0$ 取到 $N-1$ 时，$r$ 依次从 $m$ 递减，经过 $0$ 后接 $N-1$，恰好遍历一周。又 $n=m-r$ 或 $m-r+N$，两种情况下均有 $W_N^{kn}=W_N^{km}W_N^{-kr}$。故
-\[
-\begin{aligned}
- Z[k]&=\left(\sum_{m=0}^{N-1}x[m]W_N^{km}\right)
- \left(\sum_{r=0}^{N-1}y^*[r]W_N^{-kr}\right)\\
- &= X[k]\left(\sum_{r=0}^{N-1}y[r]W_N^{kr}\right)^*
- = X[k]Y^*[k],\qquad 0\le k<N .
-\end{aligned}
-\]
-\two 反过来，对 $X[k]Y^*[k]$ 作逆变换。只展开 $X[k]$，将另一项保留，以便直接认出 $y[m-n]$ 的周期延拓。
-\[
-\begin{aligned}
- \frac1N\sum_{k=0}^{N-1}X[k]Y^*[k]W_N^{-kn}
- &=\sum_{m=0}^{N-1}x[m]\frac1N\sum_{k=0}^{N-1}Y^*[k]W_N^{k(m-n)}\\
- &=\sum_{m=0}^{N-1}x[m]\left\{\frac1N\sum_{k=0}^{N-1}Y[k]W_N^{-k(m-n)}\right\}^*\\
- &=\sum_{m=0}^{N-1}x[m]y^*[((m-n))_N]=z[n].
-\end{aligned}
-\]
-由 DFT 与 IDFT 的一一对应关系，得 $Z[k]=X[k]Y^*[k]$。
+记 $W_N=e^{-j2\pi/N}$。循环相关中 $W_N^{k(n+N)}=W_N^{kn}$，故求和可取任意完整周期。
+\one 代入定义并交换求和次序，
+\eq{Z[k]=\sum_{n=0}^{N-1}\sum_{m=0}^{N-1}x[m]y^*[((m-n))_N]W_N^{kn}=\sum_{m=0}^{N-1}x[m]\sum_{n=0}^{N-1}y^*[((m-n))_N]W_N^{kn}.}
+固定 $m$，令 $r=((m-n))_N$。当 $n$ 遍历一周期时，$r$ 也遍历一周期，且 $W_N^{kn}=W_N^{km}W_N^{-kr}$，故
+\eq{Z[k]=\left(\sum_{m=0}^{N-1}x[m]W_N^{km}\right)\left(\sum_{r=0}^{N-1}y^*[r]W_N^{-kr}\right)=X[k]Y^*[k].}
+\two 对 $X[k]Y^*[k]$ 作 IDFT，只展开 $X[k]$，
+\eq{\frac1N\sum_{k=0}^{N-1}X[k]Y^*[k]W_N^{-kn}=\sum_{m=0}^{N-1}x[m]\left(\frac1N\sum_{k=0}^{N-1}Y[k]W_N^{-k(m-n)}\right)^*.}
+括号内为 $y[((m-n))_N]$，故逆变换为 $\sum_{m=0}^{N-1}x[m]y^*[((m-n))_N]=z[n]$，即 $Z[k]=X[k]Y^*[k]$。

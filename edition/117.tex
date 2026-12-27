@@ -1,5 +1,8 @@
-若原节点值为 $v_i$，压缩后为 $\widetilde v_i=v_i/\beta_i$，则由节点 $i$ 至 $j$ 的系数 $c$ 应改为 $c\beta_i/\beta_j$。这是将 $v_i=\beta_i\widetilde v_i$ 代回求和式再除以 $\beta_j$ 得到的。回到同一节点的反馈系数不变。由卷积内积界 $|v_i[n]|\le\|l_i\|_2\|x\|_2$，本题按五倍二范数留裕量。
-
+设 $\widetilde v_i=v_i/\beta_i$，将 $v_j=\sum_i c_{ji}v_i$ 两边除以 $\beta_j$ 得
+\[
+ \widetilde v_j=\sum_i c_{ji}\frac{\beta_i}{\beta_j}\widetilde v_i,\qquad \beta_i=5\sqrt{\sum_n|l_i[n]|^2}.
+\]
+故同一节点的反馈系数不变。
 \textbf{（1）}令 $t=z^{-1}$，由 $W=X+(0.7t-0.12t^2)W,\ Y=(1+t)W$ 得
 \[
  D=(1-0.3t)(1-0.4t),\qquad H=\frac{1+t}{D}=\frac{z(z+1)}{(z-0.3)(z-0.4)}.
@@ -26,7 +29,7 @@
 \end{tikzpicture}
 \end{center}
 
-\textbf{（2）法一}\quad 令 $l_w[n]$ 为 $1/D$ 的冲激响应，$D=1-0.7z^{-1}+0.12z^{-2}$。状态能量记为 $E_w$，相邻内积记为 $R_1=\sum_n l_w[n]l_w[n-1]$。把
+\textbf{（2）}\one  令 $l_w[n]$ 为 $1/D$ 的冲激响应，$D=1-0.7z^{-1}+0.12z^{-2}$。状态能量记为 $E_w$，相邻内积记为 $R_1=\sum_n l_w[n]l_w[n-1]$。把
 \[
  l_w[n]=\delta[n]+0.7l_w[n-1]-0.12l_w[n-2]
 \]
@@ -38,7 +41,7 @@
 \[
  E_H=E_w+2R_1+E_w=\frac{13}{4}E_w=\frac{1250}{231}.
 \]
-\textbf{法二}\quad 若已列出传递函数，直接把 $a_1=-0.7,a_2=0.12$ 代入二阶能量式。状态与输出共用分母，先取 $b_0=1,b_1=0$，再取 $b_0=b_1=1$。
+\two  若已列出传递函数，直接把 $a_1=-0.7,a_2=0.12$ 代入二阶能量式。状态与输出共用分母，先取 $b_0=1,b_1=0$，再取 $b_0=b_1=1$。
 \[
  E_w=\frac{1+a_2}{(1-a_2)[(1+a_2)^2-a_1^2]}=\frac{5000}{3003},\qquad
  E_H=E_w\left(2-\frac{2(-0.7)}{1.12}\right)=\frac{1250}{231}.
@@ -48,8 +51,7 @@
  E_w=\frac9{0.91}+\frac{16}{0.84}-\frac{24}{0.88}=\frac{5000}{3003},\qquad
  E_H=\frac{169}{0.91}+\frac{196}{0.84}-\frac{364}{0.88}=\frac{1250}{231}.
 \]
-\par 三种算法均得到同一对能量。现在比较各受限位置。A 为状态 $w$，Q 为两个反馈乘积之和，C 为前馈输出，$E_C=E_H$。纯延迟不改能量，乘常数后能量乘该常数的平方。
-Q 的响应由状态响应减去首项 $\delta[n]$ 得到。C 的两支路来自同一输入，故上式保留交叉项。
+\par 由 $L_A=1/D,\ L_Q=L_A-1,\ L_C=H$，得 $E_A=E_w,\ E_Q=E_w-1,\ E_C=E_H$。逐点计算如下。
 \[
 \begin{array}{l|c|c|c}
 \text{原图位置}&L_i(z)=V_i(z)/X(z)&E_i=\sum_n |l_i[n]|^2&5\sqrt{E_i}\\\hline
@@ -59,10 +61,10 @@ Q 的响应由状态响应减去首项 $\delta[n]$ 得到。C 的两支路来自
  Q&1/D-1&E_w-1&4.0774\\
  \text{直通乘积}&1/D&(1)^2E_w&6.4517\\
  \text{延迟前馈}&t/D&(1)^2E_w&6.4517\\
- C&(1 +1 t)/D&1250/231&11.6311
+ C&(1+t)/D&1250/231&11.6311
 \end{array}
 \]
-先按三种算法得到的同一组数值决定系数，再按实际乘法位置加噪。Q 以及两个反馈乘积均小于 A，C 的能量为 A 的 $13/4$ 倍。故一次性压缩取全表最大值 $\beta=\beta_y=5\sqrt{1250/231}$。输入除以它，输出乘回它。\figstart
+一次性压缩取 $\beta=5\max_i\sqrt{E_i}=5\sqrt{1250/231}=\beta_y$，输入除以 $\beta$，输出乘 $\beta$。\figstart
 \tikzset{sum/.style={circle,draw,inner sep=1pt},del/.style={draw=a,fill=a!5,inner sep=2pt}}
 \node[sum](A)at(0,0){$+$};\node[above]at(0,.26){$A$};
 \node[sum](Q)at(-1,-1.6){$+$};\node[left]at(-1.24,-1.6){$Q$};
@@ -80,12 +82,12 @@ Q 的响应由状态响应减去首项 $\delta[n]$ 得到。C 的两支路来自
 \draw[->](2,-1.6)--node[above]{$1$}(7,-1.6)--(C);
 \draw[->](C)--node[above]{$\beta\ {\color{b}+e_{R}}$}(10,0)node[right]{$y$};
 \figend
-逐节点时，状态支路只需 $\beta_w=5\sqrt{5000/3003}$，输出仍需 $\beta_y$。两者的比决定跨节点的乘法系数。
-
-逐节点方案两前馈都应乘 $r=\beta_w/\beta_y=2/\sqrt{13}$。
-
-
-将 $w=\beta_w\widetilde w$ 代入 $y=w[n]+w[n-1]$ 后除以 $\beta_y$，两项都带 $r$。外部传输仍为 $(1/\beta_w)r\beta_y H=H$，橙色误差加在乘积之后。
+分别压缩时，两条前馈支路均跨越 $A,C$，故
+\[
+ \beta_w=5\sqrt{\frac{5000}{3003}},\qquad r=\frac{\beta_w}{\beta_y}=\frac2{\sqrt{13}},\qquad
+ \widetilde y[n]=r\widetilde w[n]+r\widetilde w[n-1].
+\]
+两支路分别舍入，系统函数仍为 $\beta_y r H/\beta_w=H$。
 \figstart
 \tikzset{sum/.style={circle,draw,inner sep=1pt},del/.style={draw=a,fill=a!5,inner sep=2pt}}
 \node[sum](A)at(0,0){$+$};\node[above]at(0,.26){$A$};

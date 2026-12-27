@@ -31,16 +31,12 @@ def arrange(i,s,method,tip):
     s=tidy(s)
     s=re.sub(r'\\textbf\{(（\d）)?法([一二])\}(?:\\quad)?',lambda m:(r'\textbf{'+m[1]+'}' if m[1] else '')+('\\one ' if m[2]=='一' else '\\two '),s)
     if r'\one' not in s:s=s.replace(r'\textbf{解}',r'\one ')
-    if i==117:
-        a=s.index(r'\two ');b=s.index('逐节点方案两前馈',a)
-        s=s[:a]+s[b:]
-        s=s.replace('先在原图标',r'''令 $l_w[n]$ 为 $1/D$ 的冲激响应，$E_w=\sum_n l_w^2[n]$，$R_1=\sum_n l_w[n]l_w[n-1]$。反馈给出 $R_1=0.7E_w-0.12R_1$，故 $R_1=5E_w/8$。由 $h[n]=l_w[n]+l_w[n-1]$，
-\[E_w=\frac{1.12}{0.88(1.12^2-0.7^2)}=\frac{5000}{3003},\qquad E_H=2(E_w+R_1)=\frac{1250}{231}.\]
-\two 先在原图标''')
     if i==107:
         s=s.replace('从方差递推看',r'由 $w[n]=x[n]+0.64w[n-2]$、$y[n]=w[n]-w[n-1]$，仅反馈乘积舍入。从方差递推看').replace('。若改为相加',r'$=\frac{2}{1-0.64^2}\frac{2^{-2B}}{12}$。若改为相加').replace('$2v$$=', '$2v=')
     if i==104:
         s=s.replace('分解实、虚部可并联实现',r'沿用（1）的 $t=n-24$，取实路 $g[n]$，另用同一窗产生带通正交分量。正频相加、负频相消，因此复抽头为')
+    if i==107:
+        s=s.replace('若改为相加，两个状态的交叉项仍为零。','')
     if method=='法二' and i!=117:
         start=s.index(r'\one ');split=s.index(r'\two ',start)
         end={17:'若将 $y[2]',107:r'\textbf{（3）}',135:r'\textbf{（2）'}.get(i)
@@ -55,14 +51,6 @@ def arrange(i,s,method,tip):
     if i==107:
         s=s.replace(r'\textbf{（3）}',r'''\three 用二阶能量式直接代 $a_1=0,a_2=-0.64,b_0=1,b_1=-1$。交叉项因 $a_1=0$ 消失，故
 \[ E_H=\frac{2(1-0.64)}{(1+0.64)(1-0.64)^2}=\frac{1250}{369},\qquad \sigma_f^2=\frac{1250}{369}\frac{2^{-2B}}{12}.\]
-\textbf{（3）}''')
-    if i==117:
-        s=s.replace(r'\textbf{（3）}',r'''\three 也可将极点分开，在 $n\ge0$ 时 $l_w[n]=-3(0.3)^n+4(0.4)^n$，$h[n]=-13(0.3)^n+14(0.4)^n$。平方后逐项求和，
-\[
- E_w=\frac9{0.91}+\frac{16}{0.84}-\frac{24}{0.88}=\frac{5000}{3003},\qquad
- E_H=\frac{169}{0.91}+\frac{196}{0.84}-\frac{364}{0.88}=\frac{1250}{231}.
-\]
-各点能量与上表相同，故所选比例不变。
 \textbf{（3）}''')
     assert s.count(r'\one ')==1,(i,s[:60])
     s=s.replace(r'\textbf{（',r'\textbf{\color{a}（')
@@ -101,11 +89,12 @@ def render(chapters,tmp,boxes,knowledge,charts,deep,fast):
             thirds[m[1]]=r'\three \textbf{'+m[2]+r'}\quad '+block.strip()[m.end():].strip()
     assert len(thirds)==15
     parts=[pre+r'\setlength\parskip{1.8pt}\fontsize{10.5}{15.6}\selectfont']
-    for i,title in enumerate([t for d in chapters for _,t,n in d.get_toc()],1):
+    titles=[t for d in chapters for _,t,n in d.get_toc()]
+    for i,title in enumerate(titles,1):
         code=title.split()[0]
         h=boxes[code][1].height*493/boxes[code][1].width
         s=arrange(i,Path(f'edition/{i}.tex').read_text(),*fast[code])
-        s=re.sub(r'\\textbf\{\\color\{a\}(（\d）)\}\\one ',lambda m:r'\one \textbf{'+m[1]+'}',s)
+        s=re.sub(r'\\textbf\{\\color\{a\}(（\d）)\}\\one ',lambda m:r'\par\Needspace{65bp}\textbf{\color{a}'+m[1]+r'}\quad{\color{second}\bfseries 法一：快解}\quad ',s)
         # Keep the solution sequence together, with diagrams and extensions after it.
         if code in thirds:
             s+='\n'+thirds[code]
@@ -115,19 +104,30 @@ def render(chapters,tmp,boxes,knowledge,charts,deep,fast):
             else:
                 s+='\n'+images[i]+'\n'
         # Tighten only paragraph and display gaps where a few lines spill over.
-        compact={2,4,8,10,12,13,15,18,19,23,31,32,33,35,36,37,51,67,68,91,113,118,123,126}
+        compact={2,4,8,10,12,13,15,18,19,23,31,32,33,35,36,37,67,68,91,113,118,123,126}
 
         reserve=(r'\fontsize{10.5}{14.5}\selectfont\parskip=1pt\abovedisplayskip=3pt\belowdisplayskip=3pt\abovedisplayshortskip=2pt\belowdisplayshortskip=2pt' if i in compact else '')
-        if i in (2,12,31,32,33,35,51,123,126):
+        if i in (2,12,31,32,33,35,123,126):
             reserve+=r'\fontsize{10.5}{14}\selectfont\parskip=0pt\enlargethispage{6bp}'
-        if i in (12,32,51,123,126):
+        if i in (12,32,123,126):
             reserve+=r'\let\smallskip\relax\abovedisplayskip=2pt\belowdisplayskip=2pt'
-            if i==51:
-                reserve+=r'\jot=1pt'
-                s=s.replace(r'\par ', ' ')
+
         if i in {27,109,117,131}:
             reserve+=r'\renewcommand{\methodroom}{96bp}'
-        parts.extend([r'\clearpage\begingroup\label{q'+str(i)+r'}\vspace*{'+str(h+1)+'bp}',reserve,r'\par '+knowledge[i-1],r'\par '+charts.get(code,''),r'\par '+s,windows.get(i,''),r'\par\Needspace{44bp}{\color{note}\textbf{进一步讨论　'+code+r'}}\quad '+deep[code],r'\par\endgroup'])
+        if i in {2,8,23,31,32,35,41,48,67,68,105,115,118,130}:
+            reserve+=r'\fontsize{10.5}{14.3}\selectfont\parskip=.7pt\abovedisplayskip=2pt\belowdisplayskip=2pt\abovedisplayshortskip=1pt\belowdisplayshortskip=1pt'
+        s=re.sub(r'第(\d{2,3})题',lambda m:'第 '+titles[int(m[1])-1].split()[0]+' 题',s)
+        if i in (31,32,35):
+            reserve+=r'\let\smallskip\relax\parskip=0pt'
+        if i in (116,118):
+            reserve+=r'\fontsize{10.5}{14.6}\selectfont\parskip=1pt\abovedisplayskip=3pt\belowdisplayskip=3pt'
+        if i in (123,126):
+            s=s.replace(r'\two ',r'\par\Needspace{275bp}\two ',1)
+        if i==116:
+            s=s.replace(r'\textbf{\color{a}（4）}',r'\par\Needspace{410bp}\textbf{\color{a}（4）}',1)
+        if i==118:
+            deep[code]=deep[code].replace(r'\par\Needspace{30bp}',r'\par\Needspace{80bp}')
+        parts.extend([r'\clearpage\begingroup\label{q'+str(i)+r'}\vspace*{'+str(h+1)+'bp}',reserve,r'\par '+knowledge[i-1],r'\par '+charts.get(code,''),r'\par '+s,windows.get(i,''),r'\par\Needspace{'+('230' if i==118 else '44')+r'bp}{\color{note}\textbf{进一步讨论　'+code+r'}}\quad '+deep[code],r'\par\endgroup'])
     parts.append(r'\end{document}')
     (tmp/'body.tex').write_text('\n'.join(parts))
     subprocess.run(['xelatex','-no-shell-escape','-interaction=nonstopmode','-halt-on-error','body.tex'],cwd=tmp,stdout=subprocess.DEVNULL,check=True)

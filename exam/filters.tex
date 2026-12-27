@@ -1,0 +1,141 @@
+\topic{四型 FIR　由通带端点和延迟排除不可行解}
+\q{7-1、7-2、7-7、7-10} 实系数非零支撑为 $0,\ldots,M$，长度 $N=M+1$，中心 $\alpha=M/2$。把第 $n$ 与第 $M-n$ 项配在一起，令 $t=\alpha-n>0$，
+\[
+ e^{-jn\omega}\pm e^{-j(M-n)\omega}
+ =e^{-j\alpha\omega}\begin{cases}2\cos(t\omega),&\text{对称},\\
+ 2j\sin(t\omega),&\text{反对称}.\end{cases}
+\]
+反对称时原点频率必为零。整数 $t$ 使 $\sin(t\pi)=0$，半整数 $t$ 使 $\cos(t\pi)=0$。奇长有中心抽头，反对称又使这项等于自身的负值，所以必须为零。
+\begin{center}
+\begin{tabular}{ccccccccc}\toprule
+型 & 抽头 & 长度 & 阶数 & 强制根 & 低通 & 高通 & 带通 & 带阻\\\midrule
+I & 对称 & 奇 & 偶 & 无 & 可 & 可 & 可 & 可\\
+II & 对称 & 偶 & 奇 & $-1$ & 可 & 否 & 可 & 否\\
+III & 反对称 & 奇 & 偶 & $\pm1$ & 否 & 否 & 可$^*$ & 否\\
+IV & 反对称 & 偶 & 奇 & $1$ & 否 & 可$^*$ & 可$^*$ & 否\\\bottomrule
+\end{tabular}
+\end{center}
+表按常规幅度指标，低通须通过直流，高通须通过 $\pi$，带阻两端都要通过，带通两端都阻断。星号表示去掉延迟后还有 $\pm j$ 相位，只在允许正交相移时可选。若要求去延迟后为实数，普通高通只能选 I 型。表中“可”只说明端点不冲突，误差还要验算。
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=.72cm]
+\foreach \v/\label/\l/\r in {3/I/1/1,2/II/1/0,1/III/0/0,0/IV/0/1}{
+\node[anchor=east] at (-.2,\v){\label};
+\draw[black!45] (0,\v)--(5,\v);
+\foreach \x/\u in {0/\l,5/\r}{
+\ifnum\u=0 \draw[b,thick] (\x-.08,\v-.13)--(\x+.08,\v+.13) (\x+.08,\v-.13)--(\x-.08,\v+.13);
+\else\draw[a,thick] (\x,\v)circle(2pt);\fi}}
+\node[below]at(0,-.15){$0$};\node[below]at(5,-.15){$\pi$};
+\node[anchor=west,b]at(5.6,2){叉号表示强制为零};
+\node[anchor=west,a]at(5.6,1){空圈表示不强制};
+\end{tikzpicture}
+\end{center}
+\q{改一个条件} 第 7-11 题低通允许半拍延迟，故可用 II 型 $M=45$。若改成包含 $\pi$ 的普通高通，须改用 I 型，取偶阶并重新计算高通核。若同时要求延迟恰为 $22.5$ 拍，普通对称高通的要求彼此冲突。
+\q{9-8 至 9-12} 希尔伯特设计先由正交相移排除 I、II 型。工作带一直逼近 $\pi$ 且要求模接近一，III 型连续频响却在该点为零，故选 IV 型。若两端均留阻带且要与整数延迟实路对齐，则选 III 型。微分器若要求在 $\pi$ 附近仍有非零幅度，也有同样的端点限制。
+\newpage
+\topic{线性相位补根　先判重合，再核对阶数}
+\q{7-1、7-3 至 7-9} 设 $h[M-n]=\varepsilon h[n]$，$\varepsilon=\pm1$。将求和反序得到 $H(z)=\varepsilon z^{-M}H(1/z)$。实系数还给出 $H(z^*)=H^*(z)$。从一个非零根出发，先取共轭，再对两者取倒数。
+\begin{center}
+\begin{tikzpicture}[scale=1.26]
+\draw[->](-1.45,0)--(1.95,0)node[right]{$\Re z$};
+\draw[->](0,-1.35)--(0,1.4)node[above]{$\Im z$};
+\draw[gray] (0,0)circle(1);
+\draw[dashed] (1,1)--(0,0)--(1,-1);
+\draw[a,->](1.04,.92)--(1.04,-.92);
+\foreach \x/\y/\lab in {1/1/{1+j},1/-1/{1-j}}{\fill[a](\x,\y)circle(1.7pt)node[right]{$\lab$};}
+\foreach \v/\s in {1/+, -1/-}{
+\draw[b,->](.94,.94*\v)--(.56,.56*\v);
+\fill[b](.5,.5*\v)circle(1.7pt);}
+\node[anchor=west]at(2.45,.83){蓝色竖线连接共轭根};
+\node[anchor=west]at(2.45,.24){同射线上的内根为共轭倒数};
+\node[anchor=west]at(2.45,-.36){$(1+j)^{-1}=(1-j)/2$};
+\node[anchor=west]at(2.45,-.95){$(1-j)^{-1}=(1+j)/2$};
+\end{tikzpicture}
+\end{center}
+\begin{center}
+\begin{tabular}{lll}\toprule
+已知根 & 不同位置数 & 检查重合的办法\\\midrule
+非实且模不为一 & 4 & 两个半径，每个半径各一对\\
+非实单位圆根 & 2 & $1/z=z^*$\\
+非零实根，模不为一 & 2 & $z=z^*$\\
+$1$ 或 $-1$ & 各 1 & 共轭、倒数均回到自身\\\bottomrule
+\end{tabular}
+\end{center}
+\q{7-4} 支撑从零起，原点为八重极点，$M=8$。反对称强制 $\pm1$，$e^{j\pi/4}$ 只补共轭，$j/4$ 补 $-j/4,-4j,4j$，故 $2+2+4=8$。若将 $j/4$ 改成 $j$，现有六个位置，余下可乘 $z^2+cz+1$，不能擅自给原有根增加重数。
+\q{7-5 与 7-9} 长度八，已知 $2,1+j$，实根组占两位，图中复根组占四位。第七个位置在 II 型为 $-1$，在 IV 型为 $+1$。若要求写“其余”，从七个位置划掉已给的两个，留下五个。
+\q{重根与延迟} 若 $1+j$ 已知为二重根，另外三点也都至少二重，光这组就占八阶。反过来，同一个单位圆根的倒数与共轭重合并不代表二重。若支撑为 $d,\ldots,M$，先提出 $z^{-d}$，余下只按 $M-d$ 阶补根，群延迟为 $(M+d)/2$。
+\newpage
+\topic{Kaiser 窗　手算选阶与数值验算的分界}
+\q{7-11 至 7-14} 题给通阻带边缘时取中点作理想截止，给理想跃变时向两边各留半个过渡宽度。以第 7-13 题为例，$\omega_c=\pi/3$，$\Delta\omega=0.05\pi$，故 $\omega_p=37\pi/120$，$\omega_s=43\pi/120$。两边均限 $0.001$，
+\[
+ A=-20\log_{10}0.001=60,\quad
+ \beta=0.1102(60-8.7)=5.65326,\quad
+ \frac{60-8}{2.285(0.05\pi)}\approx144.88.
+\]
+上取整得 $145$。选整数中心的 I 型，再取偶阶 $146$，长度 $147$。令 $\alpha=M/2$，$t=n-\alpha$，支撑为 $0\le n\le M$。手算应写出中心极限、相邻抽头和完整有限和，
+\[
+ h[n]=\frac{\sin(\pi t/3)}{\pi t}\frac{I_0(\beta\sqrt{1-(t/\alpha)^2})}{I_0(\beta)},
+ \quad h[\alpha]=\frac13,\quad h[\alpha\pm1]=\frac{\sqrt3}{2\pi}\frac{I_0(\beta\sqrt{1-1/\alpha^2})}{I_0(\beta)}.
+\]
+\[
+ B(\omega)=\left|h[\alpha]+2\sum_{k=1}^{\alpha}h[\alpha-k]\cos(k\omega)\right|,\quad
+ \delta_p=\max_{[0,\omega_p]}|B-1|,\quad \delta_s=\max_{[\omega_s,\pi]} B .
+\]
+\q{为什么要搜索带内} $146$ 阶在两带边的误差约为 $0.000693,0.000772$，但 $\omega\approx0.305107\pi$ 的通带误差已达 $0.001058$。下表固定截止和 $\beta$，每阶重算窗及抽头，按全周期 $262144$ 个等距频点并补入准确带边。两列误差均乘 $10^6$，限值为 $1000$。
+\begin{center}
+\begin{tabular}{rrrrl}\toprule
+阶数 & 长度 & $10^6\delta_p$ & $10^6\delta_s$ & 超限位置\\\midrule
+146&147&1058.31&970.41&通带\\
+148&149&1004.63&1042.15&两带\\
+150&151&980.09&1028.76&阻带\\
+152&153&1056.45&971.52&通带\\
+154&155&1004.35&1040.86&两带\\
+156&157&981.07&1027.91&阻带\\
+158&159&1054.71&972.56&通带\\
+160&161&1004.11&1039.66&两带\\
+162&163&981.99&1027.11&阻带\\
+164&165&1053.08&973.54&通带\\
+166&167&1001.77&1036.01&两带\\
+\textbf{168}&169&950.99&993.05&\textbf{均通过}\\\bottomrule
+\end{tabular}
+\end{center}
+增阶会移动旁瓣极值，两列不一定同时下降。所试偶阶中首次通过的是 $168$，故取 $t=n-84$。若只问估阶，写到 $145$ 和类型修正 $146$ 即可。第 7-14 题只规定阻带，不应套用本题的双限筛选。
+\newpage
+\topic{Hilbert 正交合成　沿两条支路追踪正负频带}
+\q{9-1 至 9-7} 按正频乘 $-j$、负频乘 $j$，$0<\omega_0<\pi$ 时 $\cos\theta\mapsto\sin\theta$，$\sin\theta\mapsto-\cos\theta$，其中 $\theta=\omega_0n+\varphi$。第 9-10 题正侧改为 $+j$，核须整体反号。若已知的是实因果序列的频谱虚部，先由 $-\sin(k\omega)$ 的系数读出 $x[k]$，再另找条件确定 $x[0]$。
+\q{9-9 与 9-13} 第 9-9 题输入已带限，实路只需补延迟。第 9-13 题还要抑制带外噪声，实路须带通。下图按单位输入谱画有用分量，去掉共同相位 $e^{-j24\omega}$，第三行已乘 $j$。横轴为 $\omega/\pi$，两侧通带为 $[1/4,3/8]$ 及其镜像。
+\begin{center}
+\begin{tikzpicture}[x=9cm,y=.6cm]
+\foreach \y/\l/\r/\name in {8/1/1/输入有用分量,5.7/1/1/实带通支路,3.4/-1/1/正交支路乘 $j$,0/0/2/相加输出}{
+\node[anchor=east]at(-.54,\y){\name};
+\draw[->](-.51,\y)--(.54,\y);
+\draw[gray] (0,\y-.15)--(0,\y+.15);
+\draw[b,thick](-.375,\y)--++(0,\l)--++(.125,0)--++(0,{-1*(\l)});
+\draw[a,thick](.25,\y)--++(0,\r)--++(.125,0)--++(0,-\r);
+\node[anchor=west,a]at(.38,\y+\r){$\r$};
+\node[anchor=east,b,fill=white,inner sep=1pt]at(-.38,\y+\l){$\l$};}
+\foreach \v/\lab in {-.375/{-3/8},-.25/{-1/4},0/0,.25/{1/4},.375/{3/8}}
+\node[below]at(\v,-.1){$\lab$};
+\end{tikzpicture}
+\end{center}
+正频 $1+j(-j)=2$，负频 $1+j(j)=0$。若实路少延迟 $d$ 拍，提出共同相位后负频剩下 $e^{j\omega d}-1$，一般不为零。两路应并联并使用相同窗长。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.86cm,>=stealth]
+\node at (-.65,0){$x[n]$};\fill (0,0)circle(1.4pt);
+\draw (-.25,0)--(0,0);
+\node[draw=a,minimum width=3.6cm] (real) at (3,.8){实带通 $g[n]$};
+\node[draw=b,minimum width=3.6cm] (imag) at (3,-.8){正交带通 $\hat g[n]$};
+\node[draw=b] (j) at (6,-.8){$\times j$};
+\node[draw,circle,inner sep=2pt] (sum) at (7.5,0){$+$};
+\draw[a,->](0,0)|-(real.west);\draw[b,->](0,0)|-(imag.west);
+\draw[a,->](real.east)-|(sum.north);
+\draw[b,->](imag.east)--(j.west);\draw[b,->](j.east)-|(sum.south);
+\draw[->](sum.east)--(9,0)node[right]{$y_a[n]$};
+\end{tikzpicture}
+\end{center}
+\q{从图写抽头} 将过渡带向外各留 $0.1\pi$，中点为 $a=0.20\pi,b=0.425\pi$。第 9-13 题选 $M=48$，$t=n-24$。单边增益二抵消逆变换中的二，
+\[
+ \frac{1}{\pi}\int_a^b e^{j\omega t}d\omega
+ =\underbrace{\frac{\sin(bt)-\sin(at)}{\pi t}}_{\text{实路}}
+ +j\underbrace{\frac{\cos(at)-\cos(bt)}{\pi t}}_{\text{正交路}},\qquad t\ne0 .
+\]
+中心直接积分得 $0.225+j0$。两项同乘 $w[n]$ 后按正带目标二归一化，核验整个负带及正侧阻带。有限长设计只近似抵消负频，图中画的是理想目标。

@@ -38,6 +38,10 @@
 \[
  E_H=\frac4{1-1/4}+\frac1{1-1/16}-\frac4{1-1/8}=\frac{64}{35}.
 \]
+\textbf{法二}\quad 无须求出响应序列。将全极点分母系数 $a_1=-3/4,a_2=1/8$ 代入二阶能量式，直接得
+\[
+ E_H=\frac{9/8}{(7/8)(15/8)(3/8)}=\frac{64}{35}.
+\]
 记 $P=w$、$Q=P-X$ ，逐一检查各点。令 $t=z^{-1}$。反馈和的响应是 $l_P[n]-\delta[n]$，恰删去 $l_P[0]=1$。两条反馈虽都来自状态，却不能把乘积能量相加当作 Q 的能量。
 \[
 \begin{array}{l|c|c|c}
@@ -53,10 +57,6 @@
  \beta=5\max_i\sqrt{E_i}=40/\sqrt{35},\qquad 1/\beta=\sqrt{35}/40 .
 \]
 
-\textbf{法二}\quad 无须求出响应序列。将全极点分母系数 $a_1=-3/4,a_2=1/8$ 代入二阶能量式，直接得
-\[
- E_H=\frac{9/8}{(7/8)(15/8)(3/8)}=\frac{64}{35}.
-\]
 输入乘 $1/\beta$，反馈系数不变，输出再乘 $\beta$。\figstart
 \tikzset{sum/.style={circle,draw,inner sep=1pt},del/.style={draw=a,fill=a!5,inner sep=2pt}}
 \node[sum](A)at(0,0){$+$};\node[above]at(0,.26){$P$};
@@ -72,7 +72,12 @@
 \draw[->](2,-3.2)--node[above]{$-0.125\ {\color{b}+e_{2}}$}(-1,-3.2)--(Q);
 \draw[->](2,0)--node[above]{$\beta\ {\color{b}+e_{R}}$}(6,0)node[right]{$y$};
 \figend
-各误差加在乘积之后，输入缩放和两反馈共三项均须经过恢复增益，最后一次舍入直接进入输出，
+按图写入舍入项，
+\[
+ \widetilde w[n]=x[n]/\beta+0.75\widetilde w[n-1]-0.125\widetilde w[n-2]+e_0[n]+e_1[n]+e_2[n],
+ \qquad y[n]=\beta\widetilde w[n]+e_R[n].
+\]
+消去状态可见有用信号仍为 $HX$，输入比例乘法的误差在除法之后产生，因而与反馈误差一起放大。各误差加在乘积之后，输入缩放和两反馈共三项均须经过恢复增益，最后一次舍入直接进入输出，
 \[
  G_{0,1,2}=\beta H,\quad E_{0,1,2}=\beta^2E_H;\qquad G_R=1,\quad E_R=1.
 \]

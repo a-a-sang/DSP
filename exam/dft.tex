@@ -1,0 +1,114 @@
+\topic{DFT　延长序列时，先看一个样值去了哪里}
+\q{3-2、3-5、4-2}令 $W_N=e^{-j2\pi/N}$。原序列长 $N$，频谱为 $X[k]$。图取 $N=4$，字母表示样值，空格表示零。看第二个样值 $b$ 的位置，能迅速区分四种操作。
+\begin{center}
+\begin{tikzpicture}[x=1.18cm,y=.86cm]
+\foreach \n in {0,...,7}\node at (\n,4){$\n$};
+\foreach \r/\labelx/\seq in {3/末尾补零/{a,b,c,d,,,,},2/整段重复/{a,b,c,d,a,b,c,d},1/逐点插零/{a,,b,,c,,d,},0/逐点重复/{a,a,b,b,c,c,d,d}}{
+\node[left] at (-.65,\r){\labelx};
+\foreach \v [count=\i from 0] in \seq {
+\draw[gray!55] (\i-.48,\r-.39) rectangle (\i+.48,\r+.39);
+\def\target{b}\ifx\v\target\fill[b!16] (\i-.47,\r-.38) rectangle (\i+.47,\r+.38);\fi
+\node[a] at (\i,\r){$\v$};}}
+\end{tikzpicture}
+\end{center}
+先不背结果。对每个 $x[n]$，把它在新序列中所在位置对应的指数全部加起来，再对原下标求和。记 $P[k]=\sum_{n=0}^{N-1}x[n]W_{2N}^{nk}$，以下 $0\le k<2N$。
+\[
+\begin{array}{l|l|l}
+\text{操作}&x[n]\text{ 在新变换中的权重}&2N\text{ 点结果}\\\hline
+\text{末尾补零}&W_{2N}^{kn}&P[2r]=X[r],\ P[2r+1]\text{ 为新增采样}\\
+\text{整段重复}&W_{2N}^{kn}(1+W_{2N}^{kN})&(1+(-1)^k)P[k]\\
+\text{逐点插零}&W_{2N}^{2kn}&X[k\bmod N]\\
+\text{逐点重复}&W_{2N}^{2kn}(1+W_{2N}^{k})&(1+W_{2N}^{k})X[k\bmod N]
+\end{array}
+\]
+整段重复的两份相隔 $N$ 点，奇数格必相消。逐点重复的两份只差一点，因子 $1+W_{2N}^k$ 仅在 $k=N$ 强制为零。若原谱其他点也恰为零，不能仅凭一张幅度谱断定操作。
+\q{交换与反序}以下每行列出八个输出位置依次取用的原样值编号。先查 $0$ 和 $1$ 去向是否一致，再决定能否套循环移位。记 $X$ 为八点原谱。
+\begin{center}
+\begin{tabular}{lll}\toprule
+操作&原样值次序&频域判断\\\midrule
+前后半段交换&$4,5,6,7,0,1,2,3$&$(-1)^kX[k]$\\
+相邻互换&$1,0,3,2,5,4,7,6$&混合 $k$ 与 $(k+4)\bmod8$\\
+奇偶两路整列对调后交织&$1,0,3,2,5,4,7,6$&与上一行相同\\
+普通反序&$7,6,5,4,3,2,1,0$&$W_8^{-k}X[(-k)\bmod8]$\\
+循环反序&$0,7,6,5,4,3,2,1$&$X[(-k)\bmod8]$\\\bottomrule
+\end{tabular}
+\end{center}
+普通反序取 $x[7-n]=x[(-n-1)\bmod8]$，相当于循环反序后再左移一点。两者幅度相同，检查首项才能看出区别。
+\newpage
+\topic{DFT　残缺频谱能否恢复，循环卷积哪里可信}
+\q{3-1、3-3　从频点数转到实未知量}实序列满足 $X[N-k]=X^*[k]$。配对的一边完好，另一边可以直接抄实部、反转虚部符号。若两边都丢，仍需两个实数。自配对点的虚部已知为零，实部仍待定。
+\[
+\begin{array}{c|c|c|c}
+32\text{ 点丢失位置}&\text{配对位置}&\text{能写下的结论}&\text{剩余实未知量}\\\hline
+2,6,20&30,26,12&\text{读取搭档并取共轭}&0\\
+7,25&25,7&a+jb,\ a-jb&2\\
+16&16&c\in\mathbb R&1
+\end{array}
+\]
+从 $32x[n]$ 中减掉所有已知频点的合成项，剩余量记为 $D[n]$。把两条复指数合成实数，便知道每补给一个时域样值，新增的方程到底是什么。
+\[
+D[n]=2a\cos(7\pi n/16)-2b\sin(7\pi n/16)+(-1)^nc.
+\]
+\q{补给的样值是否独立}若给 $n=0,8,16$，代入角度 $0,7\pi/2,7\pi$，
+\[
+D[0]=2a+c,\qquad D[8]=2b+c,\qquad D[16]=-2a+c.
+\]
+前后两式相加求 $c=(D[0]+D[16])/2$，相减求 $a=(D[0]-D[16])/4$，再求 $b=(D[8]-c)/2$。若时域按 $32$ 点周期延拓，给出 $0,16,32$，此时 $D[32]=D[0]$，没有一式含 $b$。因此要检查独立性。
+\q{3-9、3-10　先标支撑，再按余数叠加}逆变换中 $\frac1N\sum_k W_N^{k(m+r-n)}$ 只在 $m+r\equiv n\pmod N$ 时为一。因此线性卷积 $c$ 在同一余数上的项全部相加。若 $c$ 可能非零的范围是 $[-3,39]$，取 $N=32$，
+\begin{center}
+\begin{tikzpicture}[x=.39cm,y=.87cm]
+\foreach \l/\h/\clr/\lab in {0/8/b/{0\sim7},8/29/a/{8\sim28},29/32/b/{29\sim31}}{
+\filldraw[draw=\clr,fill=\clr!10] (\l,0) rectangle (\h,1);
+\node[\clr] at ({(\l+\h)/2},.5){$\lab$};}
+\draw[->,b,thick](4,1.85)node[above]{$c[32],\ldots,c[39]$}--(4,1);
+\draw[->,b,thick](30.5,1.85)node[above left]{$c[-3],c[-2],c[-1]$}--(30.5,1);
+\node[a]at(18.5,-.52){无其他周期项落入};
+\end{tikzpicture}
+\end{center}
+要保证 $y[n]=c[n]$，必须 $n+32>39$ 且 $n-32<-3$。两个等号都不能取。若线性卷积只占 $0$ 到 $7$，六点循环只把 $6,7$ 折回 $0,1$，无需再从左端扣点。
+\newpage
+\topic{FFT　沿蝶形读下标，按所求频点选支路}
+\q{4-1、4-3、4-4}按时间抽取把 $n=2r+b$ 代入定义，分开 $b=0,1$。设偶、奇样值的半长谱为 $E,O$。按频率抽取则将 $n$ 与 $n+N/2$ 放在一起，后者多乘 $(-1)^k$。
+\[
+\begin{aligned}
+\text{DIT}\qquad X[k]&=E[k]+W_N^k O[k],&X[k+N/2]&=E[k]-W_N^k O[k],\\
+\text{DIF}\qquad X[2r+s]&=\sum_{n=0}^{N/2-1}(x[n]+(-1)^sx[n+N/2])W_N^{sn}W_{N/2}^{rn},&&s=0,1.
+\end{aligned}
+\]
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.52cm,>=stealth,font=\small]
+\foreach \shift/\name in {0/DIT,9/DIF}{
+\begin{scope}[shift={(\shift,0)}]
+\node[a] at (3,1.2){\name};
+\foreach \n/\r in {0/0,1/4,2/2,3/6,4/1,5/5,6/3,7/7}{
+\ifnum\shift=0 \node[left] at (0,-\n){$x[\r]$};\node[right] at (6,-\n){$X[\n]$};
+\else\node[left] at (0,-\n){$x[\n]$};\node[right] at (6,-\n){$X[\r]$};\fi
+\draw[->,gray](0,-\n)--(6,-\n);
+\foreach \s in {0,1,2}{
+\pgfmathtruncatemacro{\d}{2^(\shift==0?\s:2-\s)}
+\pgfmathtruncatemacro{\p}{\n+(\d)*(1-2*mod(floor(\n/\d),2))}
+\draw[->,a] (2*\s,-\n)--(2*\s+2,-\p);
+\fill[b] (2*\s,-\n) circle(1.3pt);}}
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+图只标连线。左图的奇路先旋转再加减，右图先作差再旋转。左图 $x[1]$ 在地址四，与地址五的 $x[5]$ 配对。右图输出端子一的路径依次为上、上、下，故 $k=0+2\cdot0+4\cdot1=4$。若外接重排器，应分清题目问蝶形端子还是重排后的地址。
+\q{3-7、4-5 至 4-7}令 $M=N/2$，$0\le n<M$。先看题目给的是时域关系还是要求舍弃某些频率。
+\begin{center}
+\begin{tabular}{lll}\toprule
+条件&送进 $M$ 点 DFT 的样值&输出位置\\\midrule
+$x[n+M]=x[n]$&$2x[n]$&偶频，奇频为零\\
+$x[n+M]=-x[n]$&$2x[n]W_N^n$&奇频，偶频为零\\
+任意输入，只求奇频&$(x[n]-x[n+M])W_N^n$&$2r+1$\\
+任意输入，只求偶频&$x[n]+x[n+M]$&$2r$\\\bottomrule
+\end{tabular}
+\end{center}
+将奇频按 $r=0,\ldots,M-1$ 编号后作短 IDFT，记结果为 $x_1[n]$，它恰为表中第三行的输入。若留在原频格、偶频置零，则
+\[
+ y[n]=\frac1N\sum_{r=0}^{M-1}X[2r+1]W_N^{-n}W_M^{-rn}
+ =\frac12W_N^{-n}x_1[n]=\frac{x[n]-x[n+M]}2 .
+\]
+相差的二来自归一化，旋转来自奇频起点。若长序列 $y$ 前后两半没有反号，就要检查是否误保留了偶频。
+
+\q{4-8　只读中间端子时}沿图向左每过一级，先查本级子变换长度，再查这一级内的蝶形编号。差端回溯时，上输入乘 $W_L^r$，下输入乘 $-W_L^r$。例如端 $6$ 在第二级的下半组中是局部位置 $2$，因此取 $G_1[4]-G_1[6]$。继续追到 $x[2]$，路径权为 $-W_8^2=j$。
+\par 取测试块 $1$ 和 $n+1$。假设端 $3$ 两次读数都正常，端 $6$ 两次分别读出 $j$ 和 $-4-j$。正常端 $6$ 的读数分别是 $0$ 和 $-4-4j$，扣掉后得到 $j,3j$。因此 $i=3j/j-1=2$。用路径权反算 $j=(g-1)j$ 得 $g=2$，也能复现第二次残差。

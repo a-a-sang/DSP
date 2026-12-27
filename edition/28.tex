@@ -2,7 +2,7 @@
 \par \eq{W_{AB}^{(a+Ab)(c+Bd)}=W_B^{bc}W_{AB}^{ac}W_A^{ad}.}
 \par 把 $b$ 留在内层求和就先作 $B$ 点变换，再对 $a$ 作 $A$ 点变换。中间项同时依赖两组编号，须作为级间旋转保留。选择 $A,B$ 时先看题目规定哪一级先做。
 \par \one 先二点后三点，首级要让两个输入的相位比只随频率奇偶改变。三点蝶形可用矩阵列出全部支路及权。\par （1）令$W_L=e^{-j2\pi/L}$，则$X[k]=\sum_{n=0}^5x[n]W_6^{nk}$，$0\le k<6$。
-\par （2）令$n=a+3b,\ k=c+2d$，$a,d=0,1,2$，$b,c=0,1$。展开后$6bd$项旋转为1，得
+\par （2）要先做二点变换，先找间距使 $W_6$ 的相应幂为 $W_2=-1$。由 $W_6^3=-1$，应将 $a$ 与 $a+3$ 配对。频率只需先区分奇偶，故令$n=a+3b,\ k=c+2d$，$a,d=0,1,2$，$b,c=0,1$。乘得 $nk=ac+2ad+3bc+6bd$，其中 $3bc$ 产生和差，$2ad$ 产生三点核，$6bd$ 项旋转为一。剩下的 $ac$ 正是连接两级的权，得
 \par \eq{A_{ac}=\sum_{b=0}^1x[a+3b]W_2^{bc},\qquad X[c+2d]=\sum_{a=0}^2A_{ac}W_6^{ac}W_3^{ad}.}
 \par 记$x_n=x[n],\ X_k=X[k]$。下图每行先作和差，中间逐项乘权，再每列左乘所示三点矩阵，矩阵第$i$行第$j$列的元素即对应输出与输入间的支路权。
 \par \eq{\begin{pmatrix}x_0&x_3\\x_1&x_4\\x_2&x_5\end{pmatrix}\xrightarrow{\mathrm{DFT}_2}A\xrightarrow{\odot\left(\begin{smallmatrix}1&1\\1&W_6\\1&W_6^2\end{smallmatrix}\right)}B\xrightarrow{F_3B}\begin{pmatrix}X_0&X_1\\X_2&X_3\\X_4&X_5\end{pmatrix}}

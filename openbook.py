@@ -84,11 +84,14 @@ def build(data):
     assert set(deep)=={t.split()[0] for t in titles}
     variants=dict(row.split('|',1) for row in Path('variants.txt').read_text().splitlines() if row)
     assert set(variants)==set(deep)
+    for file in sorted(Path("exam").glob("*.json")):
+        for k,detail in json.loads(file.read_text()).items():
+            deep[k]+=r'\par '+detail
     for part in re.split(r'\n(?=\d+-\d+\|)',Path('variant_steps.tex').read_text().strip()):
         key,v=part.split('|',1)
         variants[key]+=r'\par '+v
     for k in deep:
-        gap='105' if k=='9-7' else '30' if k in {'4-13','5-1','12-5'} else '52'
+        gap='105' if k=='9-7' else '30' if k in {'1-2','2-5','4-4','4-12','4-13','4-16','4-22','4-29','5-1','6-16','7-1','10-1','11-10','11-13','12-5','12-12'} else '52'
         deep[k]+=r'\par\Needspace{'+gap+r'bp}{\color{variant}\textbf{变式　'+k+r'}}\quad '+variants[k]
     def add(key,level):
         for pdf,i,title in extra.get(key,[]):

@@ -1,7 +1,7 @@
 若 $\sum_n|nx[n]|$ 有限，则可将求导移入 DTFT 的求和号。又因为 $n$ 是整数，$e^{-j2\pi n}=1$，所以 $X(e^{j(\omega+2\pi)})=X(e^{j\omega})$。由逆变换可得
 \par \eq{\frac1{2\pi}\int_{-\pi}^{\pi}\frac{dX(e^{j\omega})}{d\omega}e^{j\omega m}d\omega=-jm x[m].}
 \par 这与第 2-1 题有本质区别。积分内若保留复数导数，正负贡献可以抵消。取模平方后计算的是能量，不能再用上下限之差。
-\par \one 题目把频谱求导后又在整周期上积分。既可比较积分上下限的频谱值，也可找出导数对应序列的零号样值。\par 阶跃$u[n+5]$使求和从$n=-5$开始。由于$a\ne0$，负序号的五项均有限。非负序号部分有$\lvert x[n]\rvert\le\lvert a\rvert^n$，且
+\par \one 题目把频谱求导后又在整周期上积分。既可比较积分上下限的频谱值，也可找出导数对应序列的零号样值。\par 先看被积式，$\int X'\,d\omega$ 可还原成端点差，而第 2-1 题的 $\int |X'|^2\,d\omega$ 必须保留各项能量。此处只需说明求导合法，无需求出含 $a$ 的完整频谱。阶跃$u[n+5]$使求和从$n=-5$开始。由于$a\ne0$，负序号的五项均有限。非负序号部分有$\lvert x[n]\rvert\le\lvert a\rvert^n$，且
 \par \eq{\sum_{n=0}^{\infty}n\lvert a\rvert^n=\frac{\lvert a\rvert}{(1-\lvert a\rvert)^2}<\infty.}
 \par 故频谱可逐项求导，导数连续。对每个整数$n$都有$e^{-j\pi n}=e^{j\pi n}=(-1)^n$，两端频谱相同。由微积分基本定理
 \par \eq{\int_{-\pi}^{\pi}Y(e^{j\omega})\,d\omega=X(e^{j\pi})-X(e^{-j\pi})=0.}

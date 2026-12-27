@@ -6,7 +6,7 @@
 \par 若模拟通带为$\lvert\Omega\rvert\le\Omega_c$，则在主周期有$\lvert\omega\rvert\le2\arctan(T\Omega_c/2)$。映射单调，直流通过，高频衰减，故仍为低通。
 \par （2）$-e^{j2\omega}=e^{j(2\omega+\pi)}$。设原型通带半宽为$\omega_c$，则
 \par \eq{\lvert2\omega+\pi-2k\pi\rvert\le\omega_c}
-\par 取$k=0,1$，得到以$\pm\pi/2$为中心、半宽$\omega_c/2$的两段通带，即数字带通。
+\par 先检查三个不依赖带宽的点。$\omega=0$ 映到 $\pi$，$\omega=\pi/2$ 映到 $2\pi\equiv0$，$\omega=\pi$ 映到 $3\pi\equiv\pi$。所以通带夹在两个阻带之间。再解不等式，取$k=0,1$，得到以$\pm\pi/2$为中心、半宽$\omega_c/2$的两段通带，即数字带通。
 \two （1）解双线性关系得$z=(1+j\Omega T/2)/(1-j\Omega T/2)$。分子分母共轭，辐角相减得$\omega=2\arctan(\Omega T/2)$。从$\Omega=0$增至无穷，$\omega$由零增至$\pi$，负频率作奇对称映射，故原低频连续落在直流附近，所得为低通。
 \par （2）令原型频率为$\theta$，解$-z^2=e^{j\theta}$得
 \par \eq{z=\pm j e^{j\theta/2}}

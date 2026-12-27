@@ -5,7 +5,17 @@
 \par （2）取$T=1/30000$秒，采样得
 \par \eq{X(e^{j\omega})=\frac1T\sum_k X_a(j(\omega-2k\pi)/T)}
 \par 原谱端点映至$\pm2\pi\cdot10^4/30000=\pm2\pi/3$，副本互不重叠。在主周期连接$(-2\pi/3,0),(0,30000A),(2\pi/3,0)$，其余为零，每隔$2\pi$重复。
-\par （3）$20/30=2/3$，故用$x\to\uparrow2\to H\to\downarrow3\to y$。插零把半宽压到$\pi/3$，镜像中心在$\pi$，抽三的无混叠上限也为$\pi/3$。取截止$\pi/3$、通带增益二、带外零。
+\par （3）$20/30=2/3$，故用$x\to\uparrow2\to H\to\downarrow3\to y$。先固定物理带边 $10$ kHz，每改变一次时钟就重算 $2\pi(10/F_s)$。表中 $F_s$ 以 kHz 计，谱峰按每秒采样数计算。
+\[
+\begin{array}{c|c|c|c|c}
+ &F_s&\text{带边}&\text{基带峰高}&\text{峰高变化}\\\hline
+ \text{采样}&30&2\pi/3&30000A&\times30000\\
+ \text{插二}&60&\pi/3&30000A&\times1\\
+ \text{滤波}&60&\pi/3&60000A&\times2\\
+ \text{抽三}&20&\pi&20000A&\times1/3
+\end{array}
+\]
+插零把半宽压到$\pi/3$，镜像中心在$\pi$，抽三的无混叠上限也为$\pi/3$。取截止$\pi/3$、通带增益二、带外零。
 \two （1）原谱正负边界相距$4\pi\cdot10^4$ rad/s。周期复制恰好相接时采样率为$4\pi\cdot10^4/(2\pi)=20000$ Hz，两端为零。
 \par （2）$30$ kHz下每周期有三个采样点的$10$ kHz正弦对应$2\pi/3$，故三角谱底宽$4\pi/3$。由逆变换零时刻相同，设峰高为$B$，则
 \par \eq{x[0]=\frac{(4\pi/3)B}{4\pi}=x_a(0)=\frac{4\pi\cdot10^4 A}{4\pi}}

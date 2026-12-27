@@ -5,7 +5,7 @@
 \]
 这是实奇序列。对正弦稳态，直接利用复指数是系统的特征函数，可以避开无限长卷积。
 
-\textbf{法一}\quad 令 $\theta=\omega_0n+\varphi$。当 $0<\omega_0<\pi$ 时，$e^{j\theta}$ 是正频率分量，初相只改变常系数。拆开余弦再应用两侧增益，
+\textbf{法一}\quad 先找正频率对应的指数，$e^{j\varphi}$ 是其系数的一部分。若把初相也随 $\omega$ 反号处理，恢复到时域时就会误写成 $\omega_0n-\varphi$。令 $\theta=\omega_0n+\varphi$。当 $0<\omega_0<\pi$ 时，$e^{j\theta}$ 是正频率分量，初相只改变常系数。拆开余弦再应用两侧增益，
 \[
  \frac{e^{j\theta}+e^{-j\theta}}2
  \ \longmapsto\ \frac{-je^{j\theta}+je^{-j\theta}}2=\sin\theta.

@@ -10,7 +10,10 @@ python check_openbook.py
 python study/make_guide.py
 python study/test_examples.py
 python study/test_fixed.py
+python study/make_exam.py
 python study/index.py
+python study/test_layout.py
+python study/test_exam.py
 ```
 
 openbook.py 读取 edition 下的十二分册底稿、DSP-review.pdf 和修订题本，生成 DSP-openbook.pdf 与 DSP-chapters.zip。layout.py 直接重排 edition/1.tex 至 135.tex，原分册底稿只用于题名及提取配图。window_details.py 生成窗函数的计算过程。shortcuts.txt 中的方法号对应旧稿，排版时把选中的方法移至最前。更新题目后检查 layout.py 的分页预留。
@@ -25,3 +28,5 @@ openbook.py 读取 edition 下的十二分册底稿、DSP-review.pdf 和修订�
 variant_steps.tex 补充变式推演。study/fixed_examples.tex 为定点例题。study/index.py 同时输出 study/DSP-fixed.pdf。
 
 cover.tex 绘制封面。layout.py 将 angles3.tex、angles4.tex、focus.tex 和 views.tex 中的 15 个法三合入相应题目。study/folios.py 在独立成册后编号，合订前移除分册页码。全部生成后运行 `python study/test_layout.py` 检查封面、章标题字号、方法顺序及页码。目录在第 2 至 4 页。
+
+考场速查册由 exam 目录生成。find.txt 的每行给出条件、第一步和题号，make_exam.py 从当前正文取实际页码。先生成正文再编译速查，最后合订。题后扩展取自 exam/*.json。study/index.py 从正文、专题和考场速查册生成打印本、有限字长专册及多采样率专册。若专题调整顺序，须同步修改该脚本中抽取专册的页段。study/test_exam.py 核对反向索引、蝶形两套故障定位与分组滑窗的数值。

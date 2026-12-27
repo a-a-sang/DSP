@@ -8,7 +8,15 @@
 \par 根取一致分支，双边变换在相应收敛域内成立，单位圆式要求DTFT存在。
 \par （2）$I=D>1$时第二路各项均为$X(e^{j\omega})$，第一路取平移平均，仅保留原下标为$D$倍数的样点，故不恒等。$I=D=1$时两路均原样输出。
 \par （3）若互素，$Ir$模$D$恰好遍历全部余数，两和相等。若$g=\gcd(I,D)>1$，取$x[n]=\delta[n-D/g]$，第一路抽取即丢失，第二路先移到$ID/g$再抽到$I/g$，故互素也是必要条件。
-\two （1）第一路在$n=Im$取$x[Dm]$，其余为零。第二路在$Dn$为$I$倍数时取$x[Dn/I]$，其余为零。改从输入下标$k$看，两路输出位置均为$Ik/D$，保留条件分别为$k$及$Ik$是$D$的倍数。用单位根和表示这两个条件，得
+\two 以输入率 $F$ 为基准，两路的最终时钟相同，但中间可供抽取的样点不同。
+\[
+\begin{array}{c|ccc|c}
+ &\text{输入率}&\text{中间率}&\text{输出率}&x[k]\text{ 能通过的条件}\\\hline
+ \downarrow D,\uparrow I&F&F/D&IF/D&D\mid k\\
+ \uparrow I,\downarrow D&F&IF&IF/D&D\mid Ik
+\end{array}
+\]
+（1）第一路在$n=Im$取$x[Dm]$，其余为零。第二路在$Dn$为$I$倍数时取$x[Dn/I]$，其余为零。改从输入下标$k$看，两路输出位置均为$Ik/D$，保留条件分别为$k$及$Ik$是$D$的倍数。用单位根和表示这两个条件，得
 \par \eq{Y_1(z)=\sum_k x[k]z^{-Ik/D}\tfrac1D\sum_{r=0}^{D-1}e^{j2\pi rk/D}}
 \par \eq{Y_2(z)=\sum_k x[k]z^{-Ik/D}\tfrac1D\sum_{r=0}^{D-1}e^{j2\pi rIk/D}}
 \par 按$r$先求和可分别写为$\tfrac1D\sum_r X(z^{I/D}e^{-j2\pi r/D})$与$\tfrac1D\sum_r X(z^{I/D}e^{-j2\pi Ir/D})$。在各自变换存在处成立，取单位圆得到

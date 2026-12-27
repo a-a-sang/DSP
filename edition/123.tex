@@ -3,7 +3,15 @@
 \par 若单位延迟改为三点，式中 $\omega$ 全部换成 $3\omega$。分母为零表示所有项同相，此处应回到有限和，不能判成零点。只有分子单独为零时才是陷波位置。
 \par \one \par （1）从$m=0$到$\lfloor(N-1)/3\rfloor$共$K=\lceil N/3\rceil$项。若$N=3q,3q+1,3q+2$，分别取$q,q+1,q+1$项。
 \par \eq{H(e^{j\omega})=\sum_{m=0}^{K-1}e^{-j3m\omega}=e^{-j3(K-1)\omega/2}\frac{\sin(3K\omega/2)}{\sin(3\omega/2)}}
-\par 当$3\omega=2k\pi$时直接求和为$K$。
+\par 若按题给 $N=12$ 手绘，先把 $3\omega$ 在每个 $2\pi$ 周期内的相位列出来。四项同相时和为四，等距排在整圆上时正好相消。
+\[
+\begin{array}{c|ccccc}
+ \omega&0&\pi/6&\pi/3&\pi/2&2\pi/3\\\hline
+ e^{-j3\omega}&1&-j&-1&j&1\\
+ |H|&4&0&0&0&4
+\end{array}
+\]
+当$3\omega=2k\pi$时直接求和为$K$。
 \par （2）$N=12$有四项，幅度为$\lvert\sin6\omega/\sin(3\omega/2)\rvert$。四个单位相量之和至多为四，在$0,\pm2\pi/3$同向取四。分子零点剔除上述三点，剩下$\pm\pi/6,\pm\pi/3,\pm\pi/2,\pm5\pi/6,\pm\pi$。幅度偶对称，每隔$2\pi/3$重复，相邻零点间画一瓣。
 \two （1）取长$K$的全一矩形，插三后末项位置$3(K-1)$应小于$N$，下一项位置$3K$应不小于$N$，故$K=\lceil N/3\rceil$。矩形谱中把$\omega$换成$3\omega$得
 \par \eq{H(e^{j\omega})=1+e^{-j3\omega}+\cdots+e^{-j3(K-1)\omega}}

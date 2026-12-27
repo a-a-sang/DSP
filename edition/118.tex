@@ -27,14 +27,22 @@
 \end{tikzpicture}
 \end{center}
 
-\textbf{（3）法一}\quad 部分分式系数为 $4,-3$，故 $h[n]=[4(-0.5)^n-3(-0.25)^n]u[n]$。两反馈乘积误差与输入等效，一条非单位前馈误差直达输出，
+\textbf{（3）法一}\quad 部分分式系数为 $4,-3$，故 $h[n]=[4(-0.5)^n-3(-0.25)^n]u[n]$。把每个误差放在乘积之后，
+\[
+ w[n]=x[n]-0.75w[n-1]-0.125w[n-2]+e_1[n]+e_2[n],\quad y[n]=w[n]-0.5w[n-1]+e_3[n].
+\]
+两反馈乘积误差与输入等效，一条非单位前馈误差直达输出，
 \[
  G_{1,2}=H,\qquad E_H=\frac{16}{0.75}+\frac9{0.9375}-\frac{24}{0.875}=\frac{368}{105}.
 \]
 \[
  G_3=1,\quad E_3=1,\qquad \sigma_f^2=(2E_H+1)\frac{2^{-2B}}{12}.
 \]
-频率 $2\pi/3$ 对应余弦值 $-1/2$，稳态有用功率及字长条件为
+\textbf{法二}\quad 与 11-8 同分母，所以状态能量仍为 $64/35$。但两抽头现在异号，相邻状态的负相关使交叉项变正，
+\[
+ E_H=\frac{64}{35}\left(1+\frac14-\frac{2(0.75)(-0.5)}{1.125}\right)=\frac{368}{105}.
+\]
+\par 频率 $2\pi/3$ 对应余弦值 $-1/2$，稳态有用功率及字长条件为
 \[
  P_s=\frac{1.75}{2(0.75)(0.8125)}=\frac{56}{39},\qquad
  B\ge\frac12\log_2\frac{10^6(2E_H+1)}{12P_s}.
@@ -59,7 +67,7 @@ Q 的响应由状态响应减去首项 $\delta[n]$ 得到。C 的两支路来自
  C&(1 -0.5 t)/D&368/105&9.3605
 \end{array}
 \]
-若集中压缩，应取 C 的 $5\sqrt{368/105}$。题目要求逐节点，反馈及延迟链由 A 决定，故取 $\beta_w=5\sqrt{64/35}$，$\beta_y=5\sqrt{368/105}$，两条前馈都要乘 $\beta_w/\beta_y=\sqrt{12/23}$。
+集中缩放由 C 决定，取 $5\sqrt{368/105}$。逐节点时，反馈和延迟链由 A 决定，因而有 $\beta_w=5\sqrt{64/35}$，$\beta_y=5\sqrt{368/105}$，两条前馈都要乘 $\beta_w/\beta_y=\sqrt{12/23}$。
 令 $\widetilde W=W/\beta_w,\ \widetilde Y=Y/\beta_y$，则
 \[
  \widetilde W=X/\beta_w-(0.75t+0.125t^2)\widetilde W,\quad
@@ -84,14 +92,21 @@ Q 的响应由状态响应减去首项 $\delta[n]$ 得到。C 的两支路来自
 \draw[->](2,-1.6)--node[above]{$-r/2\ {\color{b}+e_{4}}$}(7,-1.6)--(C);
 \draw[->](C)--node[above]{$\beta_y\ {\color{b}+e_{R}}$}(10,0)node[right]{$y$};
 \figend
-两前馈系数各合并为一次乘法。输入缩放和两反馈共三源，前馈二源，恢复一源，
+按新图令 $x=0$，把乘积舍入项逐一加回，
+\[
+ \begin{aligned}
+ D\widetilde W_e&=E_0(z)+E_1(z)+E_2(z),\\
+ Y_e&=\beta_y[r(1-0.5t)\widetilde W_e+E_3(z)+E_4(z)]+E_R(z).
+ \end{aligned}
+\]
+消去 $\widetilde W_e$，前三级的公共因子为 $\beta_y rH=\beta_w H$，而 $E_3,E_4$ 进入时已乘完 $r,-r/2$。两前馈系数各合并为一次乘法。输入缩放和两反馈共三源，前馈二源，恢复一源，
 \[
  G_{0,1,2}=\beta_wH,\quad E_{0,1,2}=\beta_w^2E_H;\quad
  G_{3,4}=\beta_y,\quad E_{3,4}=\beta_y^2;\quad G_R=1,\quad E_R=1.
 \]
 \[
  \sigma_{\rm dist}^2=(3\beta_w^2E_H+2\beta_y^2+1)\frac{2^{-2B}}{12}\bigg|_{B=10}
- =656.89116\,\frac{2^{-20}}{12}\approx5.22050\times10^{-5}.
+ \approx656.89116\,\frac{2^{-20}}{12}\approx5.22050\times10^{-5}.
 \]
 若改为统一缩放，第一项改用 $\beta_y$，单位前馈恢复精确。第二项只余延迟前馈乘积的一份噪声，故
 \[

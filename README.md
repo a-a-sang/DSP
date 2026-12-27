@@ -1,17 +1,21 @@
 # 数字信号处理 · 135 题开卷资料
 
-**[下载打印版 · 269 页](https://raw.githubusercontent.com/a-a-sang/DSP/main/study/DSP-print.pdf)**　[单独下载 39 页专题](https://raw.githubusercontent.com/a-a-sang/DSP/main/study/methods.pdf)　[按题号查方法和页码](study/INDEX.md)
+**[下载打印版 · 309 页](https://raw.githubusercontent.com/a-a-sang/DSP/main/study/DSP-print.pdf)**　[单独下载 39 页专题](https://raw.githubusercontent.com/a-a-sang/DSP/main/study/methods.pdf)　[按题号查方法和页码](study/INDEX.md)
 
-前 230 页含封面、目录和完整正文，后 39 页为专题。题后内容已更新，旧版页码不通用。点击第 2–4 页的题号进入原题，点击“知识总结”进入专题。第 231 页可按 19 组条件选题，专题正文中的题号可以返回原题。纸质查阅可用下表或逐题索引。
+正文含封面与目录，共 236 页。第 237–275 页是专项例题，第 276–309 页是考场索引与对照推导。第 2–4 页可点击题号查原题、点击“从题干找方法”进入反向索引。原题后的“知识总结”可跳到对应专题。
 
-**[有限字长专册（38 页）](https://raw.githubusercontent.com/a-a-sang/DSP/main/study/DSP-fixed.pdf)**　含第十一章 13 道原题与解答、四页通路与缩放总结、三页例题。
+**[34 页考场速查册](https://raw.githubusercontent.com/a-a-sang/DSP/main/study/DSP-exam.pdf)**　独立打印时，前三页括号中的页码对应 309 页打印本。共 51 条题干线索、15 组对比、10 个反例、17 条核心推导和分章图解。
+
+**[45 页有限字长专册](https://raw.githubusercontent.com/a-a-sang/DSP/main/study/DSP-fixed.pdf)**　13 题及通路分析、缩放和接线。
+
+**[46 页多采样率专册](https://raw.githubusercontent.com/a-a-sang/DSP/main/study/DSP-rates.pdf)**　17 题及逐级频谱、时钟与多相实现。
 
 ## 备考
 
 | 想做什么 | 打开 |
 |---|---|
 | 先自己做题 | [90 页修订题本](archive/open-book-252/DSP_纯题目版_修订.pdf) |
-| 查完整解法、图和变式 | [230 页正文](DSP-openbook.pdf) · [下载十二分册 ZIP](https://raw.githubusercontent.com/a-a-sang/DSP/main/DSP-chapters.zip) |
+| 查完整解法、图和变式 | [236 页正文](DSP-openbook.pdf) · [下载十二分册 ZIP](https://raw.githubusercontent.com/a-a-sang/DSP/main/DSP-chapters.zip) |
 | 判断能否用快解 | [135 题索引及 135 条快解](study/INDEX.md) · [题间关系与变式](RELATIONS.md) |
 | 对照容易混淆的条件 | [十二章分析与改进清单](study/REVIEW.md) · [24 页复习与推导](DSP-review.pdf) |
 | 核对出处和编写原则 | [课件核对记录](PPT-CHECK.md) · [项目记忆](MEMORY.md) |
@@ -20,16 +24,24 @@
 
 | 速查内容 | 打印版页码 |
 |---|---:|
-| 题型总表、带通采样、数字频谱与复向量 | 231–234 |
-| DTFT、缺谱与补根、交织、分块卷积 | 235–239 |
-| 等幅、全通、IIR 映射与实现 | 240–243 |
-| 线性相位 FIR、Kaiser 估阶与验收 | 244–246 |
-| Hilbert 核、窗法与解析信号两路对齐 | 247–249 |
-| 字长、噪声通路、节点缩放 | 250–253 |
-| 抽取、插零、I/Q、多相与重构 | 254–257 |
-| DIT 与 DIF、系统辨识、希尔伯特符号 | 258–260 |
-| 全通定点噪声、串并联通路、位线连接 | 261–263 |
-| [六页速查](study/guide.pdf)含滑窗、谱因子、四型 FIR 适用条件 | 264–269 |
+| 题型总表、带通采样、数字频谱与复向量 | 237–240 |
+| DTFT、缺谱与补根、交织、分块卷积 | 241–245 |
+| 等幅、全通、IIR 映射与实现 | 246–249 |
+| 线性相位 FIR、Kaiser 估阶与验收 | 250–252 |
+| Hilbert 核、窗法与解析信号两路对齐 | 253–255 |
+| 字长、噪声通路、节点缩放 | 256–259 |
+| 抽取、插零、I/Q、多相与重构 | 260–263 |
+| DIT 与 DIF、系统辨识、希尔伯特符号 | 264–266 |
+| 全通定点噪声、串并联通路、位线连接 | 267–269 |
+| [六页速查](study/guide.pdf)含滑窗、谱因子、四型 FIR 适用条件 | 270–275 |
+| 51 条题干线索与对应原题 | 276–278 |
+| 15 组相似题对照 | 279–281 |
+| 反推、反例与 17 条核心推导 | 282–286 |
+| 采样、整周期积分、反射、IIR 与谱因子 | 287–290 |
+| DFT、FFT、卷积、频谱、滑窗更新 | 291–297 |
+| 四型 FIR、补根、Kaiser 与 Hilbert | 298–301 |
+| 定点通路、节点比较、接线与信噪比 | 302–305 |
+| 中间频谱、物理时间与多相支路 | 306–309 |
 
 ## 源码与版本
 

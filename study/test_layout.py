@@ -42,7 +42,7 @@ for pg in d:
         if not spans:
             continue
         title = spans[0]['text'].strip()
-        if title == '提示' and spans[0]['color'] == 0x175683:
+        if title == '提示' and spans[0]['color'] == 0x603C80:
             hints += 1
         if title not in {'解','法一','法一：快解','法二','法三'}:
             continue
@@ -51,3 +51,24 @@ for pg in d:
         methods += 1
 assert hints == 135, hints
 print('Standalone headings and hints:', methods, hints)
+
+# Check the title and the entire continuation of each extension, including
+# formulae on the next page. Keep any explicit curve labels in their plot colors.
+purple = 0x603C80
+for a,b in zip(starts,starts[1:]):
+    b = min([b]+[n-1 for level,_,n in d.get_toc() if level==1 and n-1>a])
+    labels = set()
+    for n in range(a,b):
+        for block in d[n].get_text('dict',flags=0)['blocks']:
+            for line in block['lines']:
+                for span in line['spans']:
+                    text = span['text'].strip()
+                    if not text or span['bbox'][1] > 810:
+                        continue
+                    for label in ('知识总结','提示','进一步讨论','条件对照','变式'):
+                        if text.startswith(label) and span['color']==purple:
+                            labels.add(label)
+                    if '进一步讨论' in labels:
+                        assert span['color'] != 0, (n+1, text)
+    assert {'知识总结','提示','进一步讨论','变式'} <= labels, (a+1,labels)
+print('Supplement color checks passed for all 135 exercises')

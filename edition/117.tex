@@ -110,7 +110,7 @@
 \[
  \widetilde w_e[n]=0.7\widetilde w_e[n-1]-0.12\widetilde w_e[n-2]+e_0[n]+e_1[n]+e_2[n].
 \]
-区别在最后一级。按图从左到右读，先求和再恢复，最后一次舍入在恢复之后。
+区别在最后一级。由图可知，两支路先相加，再恢复信号电平，最后一次舍入在恢复之后。
 \[
 \begin{aligned}
  y_{e,\rm once}[n]&=\beta_y(\widetilde w_e[n]+\widetilde w_e[n-1])+e_R[n],\\

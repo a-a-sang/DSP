@@ -8,7 +8,7 @@
 \par \eq{F_3=\begin{pmatrix}1&1&1\\1&W_3&W_3^2\\1&W_3^2&W_3\end{pmatrix}.}
 \par 二点仅有加减，级间2次，两组三点各4次，共$2+2\times4=10$次复乘。
 \two （1）记$w=e^{-j2\pi/6}$，$X[k]=\sum_{n=0}^5x[n]w^{nk}$，$k=0,\ldots,5$。令$z=w^k$，则$z^3=(-1)^k$。
-\par （2）把同余次数合并，得到$X[k]=\sum_{a=0}^2(x[a]+(-1)^kx[a+3])z^a$。偶频时$z=(w^2)^d$，奇频时$z=w(w^2)^d$。据此画出全部连线，记$u=w^2$。
+\par （2）把同余次数合并，得到$X[k]=\sum_{a=0}^2(x[a]+(-1)^kx[a+3])z^a$。当 $k$ 为偶数时$z=(w^2)^d$，当 $k$ 为奇数时$z=w(w^2)^d$。据此画出全部连线，记$u=w^2$。
 \par \eq{(x[a],x[a+3])\to(s_a,d_a)=(x[a]+x[a+3],x[a]-x[a+3]),\quad a=0,1,2.}
 \par \eq{(s_0,s_1,s_2)\xrightarrow{T}(X[0],X[2],X[4]),\quad(d_0,wd_1,w^2d_2)\xrightarrow{T}(X[1],X[3],X[5]).}
 \par \eq{T(a,b,c)=(a+b+c,\ a+ub+u^2c,\ a+u^2b+uc).}

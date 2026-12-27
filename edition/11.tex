@@ -1,5 +1,5 @@
 末尾补零不改变原序列的 DTFT。每个样值重复一次则相当于在各样值后插零，再与其延迟一个采样周期的序列相加。\par \eq{\sum_{n=0}^{N-1}x[n]e^{-j2n\omega}=X(e^{j2\omega}),\qquad Y(e^{j\omega})=(1+e^{-j\omega})X(e^{j2\omega}).}
-\par \one 记 $W_M=e^{-j2\pi/M}$。（1）后半段为零，所以只需对前$N$项求和。取偶频点得
+\par \one 记 $W_M=e^{-j2\pi/M}$。（1）后半段为零，所以只需对前$N$项求和。取偶数序号频点得
 \par \eq{X_{2N}[2k]=\sum_{n=0}^{N-1}x[n]W_{2N}^{2kn}=\sum_{n=0}^{N-1}x[n]W_N^{kn}=X_N[k],\quad 0\le k<N.}
 \par （2）把一对相邻样值的贡献合写，得
 \par \eq{Y_{2N}[k]=\sum_{n=0}^{N-1}x[n](W_{2N}^{2kn}+W_{2N}^{(2n+1)k}).}

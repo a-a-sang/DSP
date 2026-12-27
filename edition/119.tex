@@ -1,4 +1,4 @@
-对 $y[n]=x[2n]$，先把偶数点从原序列中筛出。由于 $[1+(-1)^n]/2$ 在偶数处为一、奇数处为零，用 $m=2n$ 换元后有
+对 $y[n]=x[2n]$，先取出原序列中偶数时刻的样值。由于 $[1+(-1)^n]/2$ 在偶数处为一、奇数处为零，用 $m=2n$ 换元后有
 \par \eq{Y(e^{j\omega})=\sum_m\frac{1+(-1)^m}{2}x[m]e^{-j\omega m/2}=\frac12\left[X(e^{j\omega/2})+X(e^{j(\omega/2-\pi)})\right].}
 \par \one 由调制性质，
 \par \eq{X(e^{j(\omega-\pi)})=\sum_n(-1)^nx[n]e^{-j\omega n}}
@@ -10,11 +10,11 @@
 \begin{array}{c|rrrrrrr}
  n&0&1&2&3&4&5&6\\\hline
  x[n]&1&0&4&0&0&0&-2\\
- \text{读出的下标}&0&-&1&-&2&-&3
+ \text{对应的输出下标}&0&-&1&-&2&-&3
 \end{array}
 \]
 故\par \eq{x[n]=\delta[n]+4\delta[n-2]-2\delta[n-6]}
-\two 抽二把相隔$\pi$的两份原谱相加后除以二。题设恰使这两项相等，故
+\two 由 2 倍抽取的频谱关系，输出频谱为原频谱在相隔 $\pi$ 的两点处的平均值。由题设，这两个频谱值相等，故
 \par \eq{Y(e^{j\omega})=\tfrac12[X(e^{j\omega/2})+X(e^{j(\omega/2-\pi)})]=X(e^{j\omega/2})}
 \par 对已知三个冲激作变换，得$Y(e^{j\omega})=1+4e^{-j\omega}-2e^{-j3\omega}$。把自变量换成$2\omega$即得
 \par \eq{X(e^{j\omega})=1+4e^{-j2\omega}-2e^{-j6\omega}}

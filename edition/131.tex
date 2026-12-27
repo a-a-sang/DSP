@@ -7,10 +7,10 @@
 \[
  [0.1,0.9]\longrightarrow[0.6,1.4]\equiv[0.6,1]\cup[-1,-0.6].
 \]
-模块五滤去此带。设原负带峰值位于带心左侧 $d\beta$ 处，$0<d<1/2$，其位置与幅度如下。
+模块五滤去此带。设原负带峰值位于频带中心左侧 $d\beta$ 处，$0<d<1/2$，其位置与幅度如下。
 \[
 \begin{array}{c|c|ccc|c}
- \text{模块}&\text{横轴}&\text{左端}&\text{峰尖}&\text{右端}&\text{峰高}\\\hline
+ \text{模块}&\text{横轴}&\text{左端}&\text{谱峰}&\text{右端}&\text{峰高}\\\hline
  2&F/\beta&-1.125&-0.625-d&-0.125&1/2\\
  3&\omega/\pi&-0.9&-0.5-0.8d&-0.1&f_s/2\\
  4&\omega/\pi&-0.4&-0.8d&0.4&f_s/2\\
@@ -18,9 +18,9 @@
  6&\omega/\pi&-0.8&-1.6d&0.8&f_s/4
 \end{array}
 \]
-抽二后时钟为 $f_s/2$，带边仍是 $0.8(f_s/2)/2=0.2f_s$，与抽取前的 $0.4f_s/2$ 一致。各离散谱横轴周期为二，最终峰尖偏左。
+经 2 倍抽取后，采样率为 $f_s/2$，带边仍是 $0.8(f_s/2)/2=0.2f_s$，与抽取前的 $0.4f_s/2$ 一致。以 $\omega/\pi$ 为横坐标，各离散时间信号的频谱周期均为 2。输出谱峰位于频带中心的左侧。
 \two （1）输入单频$e^{j\theta n}$乘$j^n$成为$e^{j(\theta+\pi/2)n}$，故输出$\omega$处取自输入$\omega-\pi/2$，叠加得$X_4(e^{j\omega})=\tilde X(e^{j(\omega-\pi/2)})$。
-\par （2）以 $u$ 表示相对带心的频偏与 $\beta$ 的比值，$-1/2\le u\le1/2$。逐级代入，模块二用 $F/\beta$，其后用 $\omega/\pi$，
+\par （2）以 $u$ 表示相对频带中心的频偏与 $\beta$ 的比值，$-1/2\le u\le1/2$。逐级代入，模块二用 $F/\beta$，其后用 $\omega/\pi$，
 \[
  -0.625+u\xrightarrow{\text{采样}}-0.5+0.8u\xrightarrow{\times j^n}0.8u
  \xrightarrow{\text{低通}}0.8u\xrightarrow{\downarrow2}1.6u.

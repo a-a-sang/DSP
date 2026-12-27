@@ -10,14 +10,14 @@
  Y(e^{j\omega})=\frac13\sum_{\ell=0}^2H(e^{j\theta_\ell})X(e^{j3\theta_\ell})
  =X(e^{j\omega})\underbrace{\frac13\sum_{\ell=0}^2H(e^{j\theta_\ell})}_{H_{\mathrm{eq}}(e^{j\omega})}.
 \]
-每个输入因子都由周期性化为同一项，三个滤波器因子仍须保留。这正是对 $h$ 抽三的频谱。
+每个输入因子都由周期性化为同一项，三个滤波器因子仍须保留。这正是对 $h$ 作 3 倍抽取的频谱。
 
 \textbf{（2）抽取部分}\quad 先把 $v$ 当作一般高速输入。令
 \[
  E_r(z)=\sum_k h[3k+r]z^{-k},\qquad
  H(z)=\sum_{r=0}^2 z^{-r}E_r(z^3).
 \]
-第 $r$ 路先延迟 $r$ 个高速采样周期，再抽三、经 $E_r$ 滤波，三路相加得
+第 $r$ 路先延迟 $r$ 个高速采样周期，再作 3 倍抽取、经 $E_r$ 滤波，三路相加得
 \[
  y[n]=\sum_{r=0}^2\sum_k h[3k+r]v[3(n-k)-r].
 \]
@@ -28,7 +28,7 @@
 \begin{array}{l|ccc}
  &\text{参与的抽头组}&\text{每个输出实乘}&\text{每秒实乘}\\\hline
  \text{高速逐点滤波}&3\text{ 个高速输出}&3\cdot150&450\cdot10^6\\
- \text{一般抽三}&E_0,E_1,E_2&3\cdot50&150\cdot10^6\\
+ \text{一般 3 倍抽取}&E_0,E_1,E_2&3\cdot50&150\cdot10^6\\
  \text{整机化简}&E_0&50&50\cdot10^6
 \end{array}
 \]

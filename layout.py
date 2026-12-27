@@ -42,8 +42,9 @@ def render(chapters,tmp,boxes,knowledge,charts,deep):
     pre+=r'''
 \definecolor{second}{HTML}{006A62}
 \definecolor{third}{HTML}{006A62}
-\definecolor{variant}{HTML}{175683}
-\definecolor{note}{HTML}{175683}
+\definecolor{extra}{HTML}{603C80}
+\colorlet{variant}{extra}
+\colorlet{note}{extra}
 \raggedbottom\sloppy\emergencystretch=50pt
 \clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
 \newcommand{\X}{X(e^{j\omega})}
@@ -85,9 +86,11 @@ def render(chapters,tmp,boxes,knowledge,charts,deep):
         mark=r'\one' if r'\two' in s else r'\solved'
         tip=explanations[code]
         formula=bridges.get(code,shortcuts[code])
-        if '$' in formula and formula not in tip:
+        # Avoid repeating conclusions already derived in the rewritten hints.
+        repeated = {'2-2','2-4','4-2','4-18','6-3','6-9','7-5','7-6','9-4','12-3'}
+        if code not in repeated and '$' in formula and formula not in tip:
             tip+=r'\par '+formula
-        s=s.replace(mark,mark+r' {\color{a}\textbf{提示}}\quad '+tip+r'\par ',1)
+        s=s.replace(mark,mark+r' {\color{extra}\textbf{提示}\quad '+tip+r'\par} ',1)
         # Keep the solution sequence together, with diagrams and extensions after it.
         if code in thirds:
             s+='\n'+thirds[code]
@@ -98,7 +101,7 @@ def render(chapters,tmp,boxes,knowledge,charts,deep):
                 s+='\n'+images[i]+'\n'
         reserve=''
         s=re.sub(r'第(\d{2,3})题',lambda m:'第 '+titles[int(m[1])-1].split()[0]+' 题',s)
-        parts.extend([r'\clearpage\begingroup\label{q'+str(i)+r'}\vspace*{'+str(h+1)+'bp}',reserve,r'\par '+knowledge[i-1],r'\par '+charts.get(code,''),r'\par '+s,windows.get(i,''),r'\par\Needspace{'+('230' if i==118 else '240' if i==113 else '44')+r'bp}{\color{note}\textbf{进一步讨论　'+code+r'}}\quad '+deep[code],r'\par\endgroup'])
+        parts.extend([r'\clearpage\begingroup\label{q'+str(i)+r'}\vspace*{'+str(h+1)+'bp}',reserve,r'\par{\color{extra}'+knowledge[i-1]+r'\par}',r'\par '+charts.get(code,''),r'\par '+s,r'{\color{extra}'+windows.get(i,'')+r'\par}' if i in windows else '',r'\par\Needspace{'+('230' if i==118 else '240' if i==113 else '44')+r'bp}\color{extra}{\color{note}\textbf{进一步讨论　'+code+r'}}\quad '+deep[code],r'\par\endgroup'])
     parts.append(r'\end{document}')
     (tmp/'body.tex').write_text('\n'.join(parts))
     subprocess.run(['xelatex','-no-shell-escape','-interaction=nonstopmode','-halt-on-error','body.tex'],cwd=tmp,stdout=subprocess.DEVNULL,check=True)

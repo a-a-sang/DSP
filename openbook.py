@@ -57,14 +57,14 @@ def build(data):
         key=t.split()[0]
         if key=='7-4':
             data[str(i)]+=r'以下八根解沿用支撑为 $0$ 至 $8$ 且首尾非零的约定。若允许前面存在纯延迟，还应考虑七阶反对称核再延迟一个采样周期，见题后变式。'
-        label=r'{\color{a}\textbf{知识总结　'+key+r'}}\quad '
+        label=r'{\color{extra}\textbf{知识总结　'+key+r'}}\quad '
         knowledge.append(label+data[str(i)])
     from revised import questions
     original,boxes=questions()
     extra={}
     for name in ('patterns','shortblocks','tails','energy'):
         pages=Path(name+'.tex').read_text().split(r'\newpage')
-        pdf=typeset(name,pages,height=780)
+        pdf=typeset(name,[r'\definecolor{extra}{HTML}{603C80}\color{extra}'+s for s in pages],height=780)
         for i,src in enumerate(pages):
             if name=='patterns': key,title='4','分块卷积与运算量'
             elif name=='shortblocks':key,title='4',['重叠相加逐点计算','重叠保留逐点计算'][i]

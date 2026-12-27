@@ -1,5 +1,5 @@
 抽取与插零后，采样率依次为 $F,F/3,F$。以下简记 $X(\omega)=X(e^{j\omega})$，只画 $-\pi\le\omega\le\pi$。冲激的权重按 $\delta(a\omega-b)=\delta(\omega-b/a)/|a|$ 换算。
-\par \one （1）先抽三再插三，只有 $3$ 的整数倍下标保留原值，
+\par \one （1）先作 3 倍抽取再作 3 倍插零，只有 $3$ 的整数倍下标保留原值，
 \[
  y[n]=\begin{cases}x[n],&n=3k,\\0,&n=3k+1,\ 3k+2.\end{cases}
 \]
@@ -76,7 +76,7 @@
  0,&\pi/3<|\omega|\le\pi .
  \end{cases}
 \]
-原谱在两端为零，抽三后各支路刚好相接。因此在主周期内
+原谱在两端为零，作 3 倍抽取后各支路刚好相接。因此在主周期内
 \[
  X_1(\omega)=\frac13X(\omega/3)
  =\frac13\frac{\pi/3-|\omega|/3}{2\pi}

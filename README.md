@@ -6,6 +6,7 @@
 
 打印任选一本。扩展本前 243 页为精讲内容，第 244–282 页为专项例题，第 283–316 页为考场速查。
 
+- [135 题逐题审阅（35 页 PDF）](https://raw.githubusercontent.com/a-a-sang/DSP/main/审阅/逐题审阅.pdf)　[在线查看审阅意见](审阅/逐题审阅.md)　含方法、提示、行文和追问的修改建议，未改动原件。
 - [分章答案](materials/分章答案)　[考场速查](materials/03-考场速查.pdf)　[专项例题](materials/04-专项例题.pdf)　[有限字长](materials/05-有限字长.pdf)　[多采样率](materials/06-多采样率.pdf)
 - [修订题本](materials/修订题本)　[课件](materials/姚铮课件)　[作业原件](materials/作业原件)　[参考资料](materials/参考)　[全部新版文件](materials)
 

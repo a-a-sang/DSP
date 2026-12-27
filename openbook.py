@@ -64,7 +64,7 @@ def build(data):
     extra={}
     for name in ('patterns','shortblocks','tails','energy'):
         pages=Path(name+'.tex').read_text().split(r'\newpage')
-        pdf=typeset(name,[r'\definecolor{extra}{HTML}{603C80}\color{extra}'+s for s in pages],height=780)
+        pdf=typeset(name,[r'\definecolor{extra}{HTML}{409BCB}\color{extra}'+s for s in pages],height=780)
         for i,src in enumerate(pages):
             if name=='patterns': key,title='4','分块卷积与运算量'
             elif name=='shortblocks':key,title='4',['重叠相加逐点计算','重叠保留逐点计算'][i]

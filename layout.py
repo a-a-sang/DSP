@@ -42,7 +42,7 @@ def render(chapters,tmp,boxes,knowledge,charts,deep):
     pre+=r'''
 \definecolor{second}{HTML}{006A62}
 \definecolor{third}{HTML}{006A62}
-\definecolor{extra}{HTML}{603C80}
+\definecolor{extra}{HTML}{409BCB}
 \colorlet{variant}{extra}
 \colorlet{note}{extra}
 \raggedbottom\sloppy\emergencystretch=50pt

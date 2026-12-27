@@ -26,17 +26,20 @@ def wt(r):
  tex+=eq(r'\beta='+('0.1102('+str(A)+'-8.7)' if A>50 else r'0.5842('+str(A)+r'-21)^{0.4}+0.07886('+str(A)+'-21)')+r'\simeq '+f'{beta:.6f}')
  tex+=eq(r'M\simeq{'+str(A)+r'-8\over2.285\times '+str(d)+r'\pi}='+f'{(A-8)/(2.285*d*pi):.3f}'+r'\quad\Longrightarrow\quad M_{\rm initial}='+str(m))
  tex+=r'\st{二　取整后代回频率响应}'
+ if i==104:
+  tex+=r'{\color{a}\textbf{'+('实带通' if t=='BP' else '复带通')+r'}}\quad '
  tex+=tx('先向上取整，并满足所选类型的奇偶性。用 262144 个等间距频点和准确带边计算频响。两列分别列通带幅度相对 1 的最大偏差及阻带幅度峰值。')
  tex+=r'\par\medskip{\centering\renewcommand{\arraystretch}{1.15}\begin{tabular*}{0.93\linewidth}{@{\extracolsep{\fill}}cccc}\hline 阶数 & 长度 & 通带误差 & 阻带误差 \\\hline '
  for M,P,S in [(m,u,v)]+([(k,p,s)] if k!=m else []):
   tex+=str(M)+' & '+str(M+1)+' & '+f'{P:.8f} & {S:.8f}'+r'\\'
  tex+=r'\hline\end{tabular*}\par}\medskip '
- why={80:'146 阶的通带误差超过千分之一。每次增两阶，分别查两边，到 168 阶两边均合格。',81:'只要求 61 dB 的阻带衰减，74 阶的阻带峰值已经低于上限，故直接采用。',99:'题目限制阻带误差，45 阶时阻带峰值小于 0.01，已满足要求。',100:'52 阶的阻带峰值超限。依次查 54、56、58、60 阶，最后取 60 阶。',103:'45 阶的阻带峰值低于 0.01。题目未另给通带误差上限，故保留此阶数。',104:'两种实现均按各自通带增益计算相对阻带衰减。共用 46 阶的窗，同延迟 23 拍。'}
- tex+=tx(why.get(i,'按题目给定的阻带限制，初估设计通过验算。' if i in (79,101,102) else '初估设计已通过数值验算。')+' 这里给出一组可行解，未要求证明全局最短。')
+ why={80:'146 阶的通带误差超过千分之一。每次增两阶，分别查两边，到 168 阶两边均合格。',81:'只要求 61 dB 的阻带衰减，74 阶的阻带峰值已经低于上限，故直接采用。',99:'只限阻带，45 阶即可。正文同时控制通带误差，故取 47 阶，延迟 23.5 拍。',100:'52 阶的阻带峰值超限。依次查 54、56、58、60 阶，最后取 60 阶。',103:'只限阻带，45 阶即可。为使通带误差也低于 0.01，正文采用 47 阶。',104:'仅限阻带可用 46 阶。实带通的通带误差仍大于 0.01，两路统一改为 48 阶，延迟 24 拍。'}
+ tex+=tx(why.get(i,'按题目给定的阻带限制，初估设计通过验算。' if i in (79,101,102) else '初估设计已通过数值验算。'))
  tex+=r'\st{三　平移理想响应并加窗}'
  tex+=eq(r'M='+str(k)+r',\quad N='+str(k+1)+r',\quad t=n-'+f'{k/2:g}'+r',\quad w[n]=\frac{I_0\!\left(\beta\sqrt{1-(t/'+f'{k/2:g}'+r')^2}\right)}{I_0(\beta)}')
  A0=arg(a);B0=arg(b)
  num={'LP':('3' if i==135 else '')+r'\sin('+B0+')','BP':r'\sin('+B0+r')-\sin('+A0+')','HT':r'\cos('+A0+r')-\cos('+B0+')','REV':r'\cos('+B0+r')-\cos('+A0+')','IQ':'e^{j'+B0+'}-e^{j'+A0+'}'}[t]
  tex+=eq(r'h[n]=w[n]\,{'+num+r'\over '+('j' if t=='IQ' else '')+r'\pi t},\quad 0\le n\le '+str(k)+r',\quad t\ne0')
  tex+=tx('其余区间取零。'+('延迟为半整数，不会取到零分母。' if k%2 else '在中心处用极限补上 '))+('' if k%2 else '$h['+str(k//2)+']='+dec(0 if t in ['HT','REV'] else (b-a)*(3 if i==135 else 1))+'$。')
- return tex
+ # Keep the band edges with beta and the order, and the table with its interpretation.
+ return r'\par\begin{minipage}{\linewidth}'+tex.replace(r'\st{二',r'\end{minipage}\par\begin{minipage}{\linewidth}\st{二').replace(r'\st{三',r'\end{minipage}\par\begin{minipage}{\linewidth}\st{三')+r'\end{minipage}\par'

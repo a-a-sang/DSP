@@ -37,3 +37,24 @@ for m,fc,stop,beta,peak in [
     print(m,value)
     assert_allclose(value,peak,atol=6e-7)
     if m==76:assert_allclose(max(abs(abs(H[:96001])-1)),.001032,atol=6e-7)
+
+# Compare the printed Hilbert examples on a second grid that contains all band edges.
+for m,a,b,kind,ep,es in [
+    (45,2/3,1,'HT',.010412,.009320),(47,2/3,1,'HT',.008839,.008904),
+    (45,.75,1,'HT',.010288,.009829),(47,.75,1,'HT',.008716,.008840),
+    (46,.2,.425,'BP',.010603,.007263),(48,.2,.425,'BP',.007538,.008307),
+    (46,.2,.425,'IQ',.009668,.007882),(48,.2,.425,'IQ',.006213,.007095)]:
+    t=np.arange(m+1)-m/2
+    z=np.zeros_like(t,dtype=complex)
+    z[t==0]=b-a
+    r=t[t!=0]
+    z[t!=0]=(np.exp(1j*np.pi*b*r)-np.exp(1j*np.pi*a*r))/(1j*np.pi*r)
+    h={'HT':z.imag,'BP':z.real,'IQ':z/2}[kind]
+    window=np.kaiser(m+1,.5842*19**.4+.07886*19)
+    mag=abs(np.fft.fft(h*window,480000))
+    f=np.fft.fftfreq(len(mag))*2
+    if kind!='IQ': f=abs(f)
+    passband=(f>=a+.05-1e-10)&(f<=(b-.05 if b<1 else 1)+1e-10)
+    stopband=(f<=a-.05+1e-10)|(f>=b+.05-1e-10)
+    assert_allclose([max(abs(mag[passband]-1)),max(mag[stopband])],[ep,es],atol=5.1e-7)
+print('9-8, 9-12, 9-13 initial and selected orders passed')

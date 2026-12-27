@@ -88,7 +88,7 @@ def build(data):
         key,v=part.split('|',1)
         variants[key]+=r'\par '+v
     for k in deep:
-        gap='30' if k in {'4-13','5-1','12-5'} else '52'
+        gap='105' if k=='9-7' else '30' if k in {'4-13','5-1','12-5'} else '52'
         deep[k]+=r'\par\Needspace{'+gap+r'bp}{\color{variant}\textbf{变式　'+k+r'}}\quad '+variants[k]
     def add(key,level):
         for pdf,i,title in extra.get(key,[]):

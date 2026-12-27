@@ -86,9 +86,10 @@ def render(chapters,tmp,boxes,knowledge,charts,deep,fast):
 \newsavebox{\tempbox}
 \newcommand{\eq}[1]{\par\smallskip\begingroup\setbox\tempbox=\hbox{$\displaystyle #1$}\centering
 \ifdim\wd\tempbox>488bp\resizebox{488bp}{!}{\usebox{\tempbox}}\else\usebox{\tempbox}\fi\par\endgroup\smallskip}
-\renewcommand{\one}{\par\Needspace{35bp}{\color{second}\bfseries 法一：快解}\quad}
-\renewcommand{\two}{\par\Needspace{35bp}{\color{second}\bfseries 法二}\quad}
-\renewcommand{\three}{\par\Needspace{35bp}{\color{third}\bfseries 法三}\quad}
+\newcommand{\methodroom}{35bp}
+\renewcommand{\one}{\par\Needspace{\methodroom}{\color{second}\bfseries 法一：快解}\quad}
+\renewcommand{\two}{\par\Needspace{\methodroom}{\color{second}\bfseries 法二}\quad}
+\renewcommand{\three}{\par\Needspace{\methodroom}{\color{third}\bfseries 法三}\quad}
 '''
     images=artwork(chapters,tmp)
     windows={}
@@ -124,6 +125,8 @@ def render(chapters,tmp,boxes,knowledge,charts,deep,fast):
             if i==51:
                 reserve+=r'\jot=1pt'
                 s=s.replace(r'\par ', ' ')
+        if i in {27,109,117,131}:
+            reserve+=r'\renewcommand{\methodroom}{96bp}'
         parts.extend([r'\clearpage\begingroup\label{q'+str(i)+r'}\vspace*{'+str(h+1)+'bp}',reserve,r'\par '+knowledge[i-1],r'\par '+charts.get(code,''),r'\par '+s,windows.get(i,''),r'\par\Needspace{44bp}{\color{note}\textbf{进一步讨论　'+code+r'}}\quad '+deep[code],r'\par\endgroup'])
     parts.append(r'\end{document}')
     (tmp/'body.tex').write_text('\n'.join(parts))

@@ -1,5 +1,5 @@
 取 $x=(1,2,3,4)$、$h=(1,2,1)$，两列从零号开始，范围外补零。先想一个具体问题：算零号输出时，末样值 $x[3]=4$ 能否参与？线性卷积取 $h[-3]=0$，四点循环卷积却取 $h[1]=2$。这一步就使两种结果有了差别。
-\par\textbf{法一}\quad 固定 $x[m]$，让另一列随输出下标 $n$ 移动。和式里 $m$ 增大一格时，$h$ 的下标减小一格，因此要先把 $h[m]$ 关于原点翻成 $h[-m]$，再向右移 $n$ 格。这里 $h$ 恰好对称，单看数值看不出翻转，图中用橙框追踪 $h[0]$。
+\par\par{\color{second}\textbf{法一}\par}\nobreak 固定 $x[m]$，让另一列随输出下标 $n$ 移动。和式里 $m$ 增大一格时，$h$ 的下标减小一格，因此要先把 $h[m]$ 关于原点翻成 $h[-m]$，再向右移 $n$ 格。这里 $h$ 恰好对称，单看数值看不出翻转，图中用橙框追踪 $h[0]$。
 \par{\centering
 \begin{tikzpicture}[x=1.04cm,y=.61cm,>=stealth,font=\small]
 \foreach \m in {-2,...,5}{
@@ -40,7 +40,7 @@
 \node[anchor=west] at (7,-.36) {$y_4[0]=1+0+3+8=12$};
 \node[anchor=west] at (7,-1.05) {$y_4[1]=2+2+0+4=8$};
 \end{tikzpicture}\par}
-\textbf{法二}\quad 也可以跟着每个乘积走。$x[m]h[r]$ 在线性卷积中落在 $m+r$，循环卷积只要求 $m+r\equiv n\pmod N$。于是把线性结果按余数分组，同一列直接相加：
+\par{\color{second}\textbf{法二}\par}\nobreak 也可以跟着每个乘积走。$x[m]h[r]$ 在线性卷积中落在 $m+r$，循环卷积只要求 $m+r\equiv n\pmod N$。于是把线性结果按余数分组，同一列直接相加：
 \eq{y_N[n]=\sum_{\ell\in\mathbb Z}y[n+\ell N],\qquad 0\le n<N,\qquad N\ge4.}
 {\centering
 \begin{tikzpicture}[x=1.5cm,y=.68cm,>=stealth,font=\small]

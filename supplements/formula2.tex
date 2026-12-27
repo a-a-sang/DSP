@@ -1,0 +1,29 @@
+{\color{sea}\textbf{2-1、2-3、2-4、2-5、2-6　整周积分先看共轭、导数和模平方}}\par
+简记 $X=X(e^{j\omega})$，$X'=dX/d\omega$。令 $\langle F\rangle$ 表示对任意完整一周积分后再除以 $2\pi$。将各项展开成指数，只有总指数为零的项能留下：
+\eq{X=\sum_{n\in\mathbb Z}x[n]e^{-jn\omega},\qquad
+\langle F\rangle=\frac1{2\pi}\int_{-\pi}^{\pi}F(\omega)\,d\omega,\qquad
+\langle e^{j(m-n)\omega}\rangle=\delta[m-n].}
+{\centering\renewcommand{\arraystretch}{1.42}
+\begin{tabular}{@{}lll@{}}
+\hline
+被积式 $F$ & 平均值 $\langle F\rangle$ & 选择依据\\\hline
+$X$ 或 $Xe^{jm\omega}$ & $x[0]$ 或 $x[m]$ & 逆变换取一个样值\\
+$|X|^2$ & $\sum_n |x[n]|^2$ & 能量守恒，所有样值等权\\
+$X'$ & $0$ & 端点差 $X(\pi)-X(-\pi)$\\
+$|X'|^2$ & $\sum_n n^2|x[n]|^2$ & 先微分，再取能量\\
+$XY$ & $\sum_n x[n]y[-n]$ & 两下标之和为零\\
+$XY^*$ & $\sum_n x[n]y^*[n]$ & 两下标之差为零\\\hline
+\end{tabular}\par}
+\par 有限序列可直接逐项运算。无限序列须检查收敛条件，例如 $\sum_n(1+|n|)|x[n]|<\infty$ 可保证逐项微分成立。由 $X'=\sum_n(-jn)x[n]e^{-jn\omega}$ 知，原点样值对导数能量没有贡献。若整列时移，普通能量不变，导数能量却要用新的实际下标重新加权。
+\par 对绝对可和的两列，$\langle XY\rangle=(x*y)[0]$。若都因果，$n\ge0$ 与 $-n\ge0$ 只能同时在零点成立，故结果为 $x[0]y[0]=\langle X\rangle\langle Y\rangle$。若第二个因子有共轭，两列在所有共同下标上的乘积都会保留。
+\par\medskip{\color{sea}\textbf{2-2　只问一个频点，先把同相项放在一起}}\par
+若 $\omega_0=2\pi p/q$，$p,q$ 互素且 $q>0$，将 $n=r+\ell q$ 代入。相隔 $q$ 的样值共用一个相位；若 $q$ 为偶数，$p$ 必为奇数，相隔 $q/2$ 的权重刚好反号。
+\eq{S_r=\sum_{\ell\in\mathbb Z}x[r+\ell q],\qquad
+X(e^{j\omega_0})=\sum_{r=0}^{q-1} S_re^{-jr\omega_0}
+=\sum_{r=0}^{q/2-1}(S_r-S_{r+q/2})e^{-jr\omega_0}\quad(q\text{ 偶}).}
+零频直接求和，$\pi$ 处取交错和。若第一项不在零号，分组按真实下标。先把样值搬到从零开始再算时，须补回整体移位的相位。
+\par\medskip{\color{sea}\textbf{2-5　先时移再取实部，反转的是已经移动的序列}}\par
+由 $u[n]=x[n-d]$ 得 $U=e^{-jd\omega}X$。取共轭并令 $m=-n$，有 $U^*\longleftrightarrow u^*[-n]$。用实部与虚部的定义即可得到
+\eq{\operatorname{Re}U\longleftrightarrow\frac{x[n-d]+x^*[-n-d]}{2},\qquad
+\operatorname{Im}U\longleftrightarrow\frac{x[n-d]-x^*[-n-d]}{2j}.}
+{\color{rust}\textbf{易错点}}\quad $u[-n]$ 中的 $d$ 不变号。令 $n=0$ 检查第一式应得 $\operatorname{Re}x[-d]$。若原积分没有 $1/(2\pi)$，表中结果还须乘 $2\pi$。

@@ -1,0 +1,20 @@
+{\color{sea}\textbf{1-1　沿信号通路判断误差从哪里进入}}\par
+\eq{x_a(t)\to\text{抗混叠低通}\to\text{采样、量化}\to\text{数字运算}\to\text{数模转换}\to\text{重建滤波}}
+采样把时间离散化，量化把幅度离散化。模拟输入若已有带外成分，先将它们滤去；采样后两根谱线若已落到同一频率，后级数字滤波无法判明它们各自的贡献。数模转换后的重建低通负责去掉频谱镜像，还须考虑保持器的幅度衰减及整条通路的延迟。
+\par 量化步长为 $\Delta$，若无过载且舍入误差在半步长内均匀分布，则均值为零，方差为 $\Delta^2/12$。量程不变时每增一位，步长减半，误差功率降为四分之一。系数量化会移动零极点，运算舍入则要沿误差通路求输出功率，两者不能混算。
+\par\medskip{\color{sea}\textbf{1-2　给模拟谱画 DTFT，先换横轴，再算纵轴}}\par
+记采样周期为 $T=1/f_s$。频率 $F$ 用 Hz，模拟角频率 $\Omega$ 用 rad/s，数字角频率 $\omega$ 用 rad/sample。把 $t=nT$ 代入复指数，得到
+\eq{e^{j\Omega nT}=e^{j\omega n},\qquad \omega=\Omega T=\frac{2\pi F}{f_s},\qquad \frac{\omega}{\pi}=\frac{2F}{f_s}.}
+整数 $n$ 使相差 $2\pi k$ 的数字频率不可区分。冲激采样串的傅里叶级数系数均为 $1/T$，所以每个副本都乘 $1/T$。令 $x[n]=x_a(nT)$，则
+\eq{X(e^{j\omega})=\frac1T\sum_{k\in\mathbb Z}X_a\!\left(j\frac{\omega-2\pi k}{T}\right).}
+先标出各个折点 $\Omega_iT$，将所有落入 $[-\pi,\pi]$ 的平移副本分别画出。若原谱限于 $[-\Omega_H,\Omega_H]$，给定 $\omega$ 时，只须累加满足 $|\omega-2\pi k|\le\Omega_HT$ 的项。交叠区先加复数再取模。普通谱高用以 Hz 表示的 $f_s$ 相乘；若给的是冲激谱，还要用 $\delta(au)=\delta(u)/|a|$ 换算权重。
+\par 实信号满足 $X(e^{-j\omega})=X^*(e^{j\omega})$。检查图中每个折点左右的斜率，特别看 $-\pi$ 与 $\pi$ 是否按同一个周期边界处理。孤立跳点的左右极限和题设指定的端点值要分清。
+若原信号限于 $|F|<f_s/2$，中央副本与相邻副本分离。理想重建时用增益 $T$ 抵消采样的 $1/T$。截止角频率为 $\pi/T$ 的理想低通给出
+\eq{x_a(t)=\sum_{n\in\mathbb Z}x[n]\operatorname{sinc}\!\left(\frac{t}{T}-n\right),\qquad \operatorname{sinc}(u)=\frac{\sin(\pi u)}{\pi u},\quad \operatorname{sinc}(0)=1.}
+把 $t=mT$ 代回，只有第 $m$ 项留存。若发生混叠，这一插值仍能穿过样点，却未必恢复原模拟信号。
+\par\medskip{\color{sea}\textbf{1-3、4-21、4-28　低通和带通的采样率条件}}\par
+低通限带至 $F_H$ 时，原带右端不越过下一副本左端，故 $F_H\le f_s-F_H$。实带通信号仅占 $[F_L,F_H]$ 及其负频镜像时，若允许带边相接，要让整个正带落在同一个折叠区间。记 $B=F_H-F_L>0$，取非负整数 $m$：
+\eq{\frac{mf_s}{2}\le F_L,\qquad F_H\le\frac{(m+1)f_s}{2}
+\quad\Longrightarrow\quad \frac{2F_H}{m+1}\le f_s\le\frac{2F_L}{m}\quad(m\ge1).}
+上下界相容要求 $mB\le F_L$。求最低采样率时，先取 $m_{\max}=\lfloor F_L/B\rfloor$，再取 $2F_H/(m_{\max}+1)$。求全部可行值则须逐段求并集，并补上 $m=0$ 的 $f_s\ge2F_H$。
+\par {\color{rust}\textbf{易错点}}\quad $2B$ 只给出下界；带宽放得下，位置仍可能跨过折返点。若不许端点相接，要用严格不等式并重新检查区间是否为空。

@@ -1,4 +1,4 @@
-\textbf{法一}\quad 从频谱跟踪第 12-17 题的恢复过程。下图用三角形代表原谱，峰值归一为一。抽取后谱宽变为三倍，插零后多出两侧镜像，最后只选中央副本并恢复高度。
+\par{\color{second}\textbf{法一}\par}\nobreak 从频谱跟踪第 12-17 题的恢复过程。下图用三角形代表原谱，峰值归一为一。抽取后谱宽变为三倍，插零后多出两侧镜像，最后只选中央副本并恢复高度。
 \begin{center}
 \begin{tikzpicture}[x=1.08cm,y=1.45cm,font=\small]
 \foreach \i/\lab in {0/原谱,1/抽三,2/插三,3/低通后}{
@@ -19,6 +19,6 @@
 \end{scope}}
 \end{tikzpicture}
 \end{center}
-\textbf{法二}\quad 从缺样位置看，原序列乘周期三的选通序列 $(1+2\cos(2\pi n/3))/3$，频域恰是三份平移谱各乘三分之一。由逆变换得插值核 $h[n]=\operatorname{sinc}(n/3)$，其中 $\operatorname{sinc}(u)=\sin(\pi u)/(\pi u)$，零处取一。于是
+\par{\color{second}\textbf{法二}\par}\nobreak 从缺样位置看，原序列乘周期三的选通序列 $(1+2\cos(2\pi n/3))/3$，频域恰是三份平移谱各乘三分之一。由逆变换得插值核 $h[n]=\operatorname{sinc}(n/3)$，其中 $\operatorname{sinc}(u)=\sin(\pi u)/(\pi u)$，零处取一。于是
 \eq{x[n]=\sum_m v[m]\operatorname{sinc}\left(\frac n3-m\right).}
 在 $n=3r$ 时仅剩 $v[r]$，因此保留下来的样值逐个不变。

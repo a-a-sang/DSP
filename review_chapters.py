@@ -17,7 +17,7 @@ tex = [r"""\documentclass[a4paper]{article}
 \pagestyle{empty}
 \setlength\parindent{0pt}
 \definecolor{sea}{HTML}{175683}
-\definecolor{rust}{HTML}{A54118}
+\definecolor{second}{HTML}{006A62}\definecolor{rust}{HTML}{A54118}
 \begin{document}
 \fontsize{10.5}{16.5}\selectfont
 \setlength\parskip{3pt}
@@ -38,6 +38,12 @@ def example(filename, title):
     tex.append(r'\input{supplements/' + filename + '.tex}')
 
 for line in Path('lessons.txt').read_text().splitlines():
+    if not line.startswith('#') and n <= 3:
+        if line.startswith('%'):
+            tex.append(r'\input{supplements/formula'+str(n)+'.tex}')
+            if n==3:
+                example('views','03　从八点谱到奇频投影')
+        continue
     if line.startswith('#'):
         n = int(line[1:])
         part = 1
@@ -57,8 +63,6 @@ for line in Path('lessons.txt').read_text().splitlines():
     elif line.startswith('%'):
         suffix = '4b' if n == 4 else str(n)
         tex.append(r'\input{supplements/' + suffix + '.tex}')
-        if n == 3:
-            example('views', '03　从八点谱到奇频投影')
         if n == 4:
             example('spectra', '04　实余弦的两支频谱')
             example('variants', '04　DFT 与 FFT 常见考法对照')
@@ -69,7 +73,7 @@ for line in Path('lessons.txt').read_text().splitlines():
         tex.append(line + r'\par')
         continue
     title = f'{n:02}　{names[n-1]}' + ('　续' if part > 1 else '')
-    heading(title)
+    heading(title + ('　常用公式与技巧' if n<=3 else ''))
 tex.append(r'\end{document}')
 src = cache/'chapters.tex'
 src.write_text('\n'.join(tex))

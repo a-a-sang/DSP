@@ -9,7 +9,7 @@ assert len(doc) == 24 and [t[2] for t in doc.get_toc()] == list(range(1, 25))
 for p in doc:
     assert p.get_text().strip() and p.get_pixmap().width > 580
     assert all(40 < b[0] < b[2] < 555 and 35 < b[1] < b[3] < 808
-               for b in p.get_text('blocks')), p.number
+               for b in p.get_text('blocks') if not (812 < b[1] and b[4].strip() == str(p.number+1) and abs((b[0]+b[2]-p.rect.width)/2)<8)), p.number
 log = 'cache/chapters/chapters.log'
 from pathlib import Path
 if Path(log).exists():

@@ -7,7 +7,7 @@
 \par \eq{-\pi/3+2k\pi\le 2\omega+\pi\le\pi/3+2k\pi}
 \par 取 $k=0,1$，主周期内
 \[
- H_1(e^{j\omega})=\begin{cases}1,&\pi/3\le|\omega|\le2\pi/3,\\0,&\text{其余}.\end{cases}
+ \lvert H_1(e^{j\omega})\rvert=\begin{cases}1,&\pi/3\le|\omega|\le2\pi/3,\\0,&\text{其余}.\end{cases}
 \]
 \two （1）先对 $h[n]$ 作 2 倍插零，偶数下标处取$h[k]$，奇数下标处为零，对应$H(z^2)$。再乘$e^{j\pi n/2}$，系统函数变为$H((ze^{-j\pi/2})^2)=H(-z^2)$。偶数下标处乘子为$e^{j\pi k}=(-1)^k$，故偶数下标处为$(-1)^kh[k]$，奇数下标处仍为零。
 \par （2）作 2 倍插零后通带半宽为 $(\pi/3)/2=\pi/6$。调制后通带中心为

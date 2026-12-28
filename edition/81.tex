@@ -1,4 +1,10 @@
-令 $h[n]=\varepsilon h[M-n]$。由 $H(z)=\varepsilon z^{-M}H(z^{-1})$ 得
+\one （1）利用理想低通频响的实偶性，
+\[
+ h_d[n]=\frac1{2\pi}\int_{-\pi/4}^{\pi/4}e^{jn\omega}\,d\omega
+ =\frac1\pi\int_0^{\pi/4}\cos(n\omega)\,d\omega
+ =\begin{cases}\dfrac{\sin(\pi n/4)}{\pi n},& n\ne0,\\1/4,&n=0.\end{cases}
+\]
+（2）令 $h[n]=\varepsilon h[M-n]$。由 $H(z)=\varepsilon z^{-M}H(z^{-1})$ 得
 \[
  (1-\varepsilon)H(1)=0,\qquad [1-\varepsilon(-1)^M]H(-1)=0 .
 \]
@@ -12,14 +18,7 @@ IV & 反对称 & 奇 & $1$ & 高通、带通
 \end{tabular}
 \end{center}
 表中高通要求 $|H(-1)|\ne0$，低通要求 $|H(1)|\ne0$。若还指定去掉线性延迟后的响应为实数，则须选对称型，反对称型另有 $\pm\pi/2$ 相移。
-
-\one （1）利用理想低通频响的实偶性，
-\[
- h_d[n]=\frac1{2\pi}\int_{-\pi/4}^{\pi/4}e^{jn\omega}\,d\omega
- =\frac1\pi\int_0^{\pi/4}\cos(n\omega)\,d\omega
- =\begin{cases}\dfrac{\sin(\pi n/4)}{\pi n},& n\ne0,\\1/4,&n=0.\end{cases}
-\]
-（2）要求直流通过，排除 III、IV 型。II 型强制的 $H(-1)=0$ 正在阻带，I 型两个端点均不受限，故都可用。选 I 型，使移位量为整数，保留中心抽头。
+要求直流通过，排除 III、IV 型。II 型强制的 $H(-1)=0$ 正在阻带，I 型两个端点均不受限，故都可用。选 I 型，使移位量为整数，保留中心抽头。
 
 （3）由 $\omega_c\mp\Delta\omega/2$ 得 $\omega_p=0.20\pi,\ \omega_s=0.30\pi$。要求 $\delta_s\le10^{-61/20}\approx0.00089125$。
 \[
@@ -39,4 +38,4 @@ IV & 反对称 & 奇 & $1$ & 高通、带通
  \delta_s=\max_{[0.30\pi,\pi]}\left|h[37]+2\sum_{k=1}^{37}h[37-k]\cos(k\omega)\right|
  \approx0.00085618<10^{-61/20}.
 \]
-通带误差约 $0.000928$，本题未给同等通带限制。若像第80题那样两侧同限，可取 $M=88$、中心 $44$，两侧误差分别约 $0.0006652,0.00076496$。
+通带误差约 $0.000928$，本题未给同等通带限制。

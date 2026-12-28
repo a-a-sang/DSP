@@ -66,7 +66,12 @@
  C&(1 -0.5 t)/D&368/105&9.3605
 \end{array}
 \]
-集中缩放取 $\beta=5\max_i\sqrt{E_i}=5\sqrt{368/105}$。分别缩放时，
+表中 $5\sqrt{E_Q}\simeq 4.5513$ 是单独归一化反馈和所需的因子。图中 $Q$ 只是反馈求和器，未单独存储或另设乘法器。为避免增加一次舍入，反馈和与状态共用 $\beta_w$，即
+\[
+ \widetilde Q=Q/\beta_w=(-0.75t-0.125t^2)\widetilde W,\quad
+ \widetilde W=X/\beta_w+\widetilde Q .
+\]
+因 $\beta_w>5\sqrt{E_Q}$，此接法也满足 $Q$ 点的约束。延迟器输入、输出尺度相同，反馈系数不变。集中缩放取 $\beta=5\max_i\sqrt{E_i}=5\sqrt{368/105}$。分别缩放时，
 \[
  \beta_w=5\sqrt{\frac{64}{35}},\qquad \beta_y=5\sqrt{\frac{368}{105}},\qquad r=\frac{\beta_w}{\beta_y}=\sqrt{\frac{12}{23}}.
 \]
@@ -75,11 +80,11 @@
  \widetilde W=X/\beta_w-(0.75t+0.125t^2)\widetilde W,\quad
  \widetilde Y=\frac{\beta_w}{\beta_y}(1-0.5t)\widetilde W,\quad Y=\beta_y\widetilde Y.
 \]
-这里 $r=\beta_w/\beta_y$，橙色误差加在乘积之后。
+输入乘 $1/\beta_w$、输出乘 $\beta_y$，两项反馈和两项前馈均为非单位乘法，共计六处舍入。与原图相比，新增输入压缩、直通前馈及输出恢复三处舍入。
 \figstart
 \tikzset{sum/.style={circle,draw,inner sep=1pt},del/.style={draw=a,fill=a!5,inner sep=2pt}}
 \node[sum](A)at(0,0){$+$};\node[above]at(0,.26){$A$};
-\node[sum](Q)at(-1,-1.6){$+$};\node[left]at(-1.24,-1.6){$Q$};
+\node[sum](Q)at(-1,-1.6){$+$};\node[left]at(-1.24,-1.6){$Q/\beta_w$};
 \draw[->](-4,0)node[left]{$x$}--node[above]{$1/\beta_w\ {\color{b}+e_{0}}$}(A);
 \draw[->](Q)--(-1,-.42)--(0,-.42)--(A);
 \draw[->](A)--(2,0)node[above]{$\widetilde w$};
@@ -109,9 +114,4 @@
 \[
  \sigma_{\rm dist}^2=(3\beta_w^2E_H+2\beta_y^2+1)\frac{2^{-2B}}{12}\bigg|_{B=10}
  \approx656.89116\,\frac{2^{-20}}{12}\approx5.22050\times10^{-5}.
-\]
-若改为统一缩放，第一项改用 $\beta_y$，前馈支路中系数为 1 的乘法不再产生舍入误差。第二项仅包含延迟支路中前馈乘法器的舍入噪声，故
-\[
- \sigma_{\rm once}^2=(3\beta_y^2 E_H+\beta_y^2+1)\frac{2^{-2B}}{12}
- \approx1009.87\,\frac{2^{-2B}}{12}.
 \]

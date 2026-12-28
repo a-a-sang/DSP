@@ -86,7 +86,18 @@
 \[
  G_{0,1,2}=\beta H,\quad E_{0,1,2}=\beta^2E_H;\qquad G_R=1,\quad E_R=1.
 \]
-独立白噪声各乘通路能量再相加，得
+\figstart
+\node[draw=a,minimum width=1.7cm,minimum height=.6cm](H)at(4,0){$\beta H(z)$};
+\node[draw,circle,inner sep=1pt](A)at(1.7,0){$+$};
+\node[draw,circle,inner sep=1pt](B)at(6.2,0){$+$};
+\draw[->](0,0)node[left,b]{$e_0$}--(A);
+\draw[->](1.7,.9)node[above,b]{$e_1$}--(A);
+\draw[->](1.7,-.9)node[below,b]{$e_2$}--(A);
+\draw[->](A)--(H);\draw[->](H)--(B);
+\draw[->](6.2,.9)node[above,b]{$e_R$}--(B);
+\draw[->](B)--(7.8,0)node[right]{$y_e$};
+\figend
+每个乘积舍入误差的方差为 $\sigma_e^2=2^{-2B}/12$。各源相互独立，故
 \[
  \sigma_f^2=(3\beta^2E_H+1)\frac{2^{-2B}}{12}
  =\left(3\cdot\frac{1600}{35}\cdot\frac{64}{35}+1\right)\frac{2^{-2B}}{12}.

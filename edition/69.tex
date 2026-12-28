@@ -3,20 +3,20 @@
  a(e^{-j(\alpha-t)\omega}+e^{-j(\alpha+t)\omega})
  =2ae^{-j\alpha\omega}\cos(t\omega).
 \]
-偶长时没有单独的中心项，$t$ 取半整数，这就是 II 型。提出线性相位因子后所得的 $H_r$ 为实函数，故幅频响应为 $|H_r|$。所有半整数余弦在 $\omega=\pi$ 都为零，所以该点不能再提供独立的系数条件。
+偶长时没有单独的中心项，$t$ 取半整数，这就是 II 型。提出线性相位因子后所得的 $H_r$ 为实函数，故幅频响应为 $|H_r|$。
 
 \one 由对称性，令 $h[0]=h[3]=a$，$h[1]=h[2]=b$。中心是 $3/2$，故
 \[
  H_r(e^{j\omega})=2a\cos(3\omega/2)+2b\cos(\omega/2).
 \]
-$H_r(e^{j\pi})=0$ 恒成立。取 $\omega=0,\pi/2$，得 $2(a+b)=1,\ \sqrt2(b-a)=1/2$，即
+取 $\omega=0,\pi/2$，得 $2(a+b)=1,\ \sqrt2(b-a)=1/2$，即
 \[
  a+b=\frac12,\qquad b-a=\frac{1}{2\sqrt2},
  \qquad a=\frac{2-\sqrt2}{8},\quad b=\frac{2+\sqrt2}{8}.
 \]
 故 $h[n]$ 依次为 $\frac18(2-\sqrt2,2+\sqrt2,2+\sqrt2,2-\sqrt2)$。
 
-\two 也可利用四点 DFT。已知实幅度时必须先恢复相位。记 $H_k=H(e^{j2\pi k/4})$，利用奈奎斯特零点和实序列的共轭对称，得
+\two 也可利用四点 DFT。已知实幅度时必须先恢复相位。所有半整数余弦在 $\omega=\pi$ 处均为零，因此该点不提供独立的系数条件。记 $H_k=H(e^{j2\pi k/4})$，利用奈奎斯特零点和实序列的共轭对称，得
 \[
  H_0=1,\quad H_1=\tfrac12e^{-j3\pi/4},\quad H_2=0,\quad H_3=\overline{H_1}.
 \]
@@ -24,4 +24,4 @@ $H_r(e^{j\pi})=0$ 恒成立。取 $\omega=0,\pi/2$，得 $2(a+b)=1,\ \sqrt2(b-a)
 \[
  h[n]=\frac14\left[1+\cos\left(\frac{\pi n}{2}-\frac{3\pi}{4}\right)\right],\quad 0\le n\le3.
 \]
-前后两点余弦为负，中间两点为正。若只规定 $|H_1|=1/2$，实幅度还可取 $-1/2$，差方程反号，内外两对系数互换也满足条件。
+前后两点余弦为负，中间两点为正。

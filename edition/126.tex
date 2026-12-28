@@ -1,5 +1,5 @@
 长度为 $N$ 的对称 FIR 在通带内的群延迟为 $(N-1)/2$ 个采样周期。各级按各自的采样率折算时间，$\tau=\sum_i \tau_{g,i}/F_i$。
-\par \one （1）插值后采样率为 $10L$ Hz。两个滤波器总延迟为整数个采样周期，故
+\par \one （1）插值后采样率为 $10L$ Hz。两只长度为 50 的 FIR 各延迟 $(50-1)/2=24.5$ 个高速采样周期，串联共延迟 49 个高速采样周期，再加上整数延迟 $M$，故
 \[
  2.38(10L)=\frac{119L}{5}\in\mathbb Z\quad\Rightarrow\quad 5\mid L\quad\Rightarrow\quad L_{\min}=5.
 \]

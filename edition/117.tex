@@ -82,16 +82,21 @@
 \draw[->](2,-1.6)--node[above]{$1$}(7,-1.6)--(C);
 \draw[->](C)--node[above]{$\beta\ {\color{b}+e_{R}}$}(10,0)node[right]{$y$};
 \figend
-分别压缩时，两条前馈支路均跨越 $A,C$，故
+表中 $5\sqrt{E_Q}\simeq 4.0774$ 是单独归一化反馈和所需的因子。图中 $Q$ 只是反馈求和器，未单独存储或另设乘法器。为避免增加一次舍入，反馈和与状态共用 $\beta_w$，即
+\[
+ \widetilde Q=Q/\beta_w=(0.7t-0.12t^2)\widetilde W,\quad
+ \widetilde W=X/\beta_w+\widetilde Q .
+\]
+因 $\beta_w>5\sqrt{E_Q}$，此接法也满足 $Q$ 点的约束。延迟器输入、输出尺度相同，反馈系数不变。分别压缩时，两条前馈支路均跨越 $A,C$，故
 \[
  \beta_w=5\sqrt{\frac{5000}{3003}},\qquad r=\frac{\beta_w}{\beta_y}=\frac2{\sqrt{13}},\qquad
  \widetilde y[n]=r\widetilde w[n]+r\widetilde w[n-1].
 \]
-两支路分别舍入，系统函数仍为 $\beta_y r H/\beta_w=H$。
+忽略舍入时总传递函数仍为 $\beta_y r H/\beta_w=H$。图中两个前馈乘积分别舍入，反馈和与状态共用同一尺度。
 \figstart
 \tikzset{sum/.style={circle,draw,inner sep=1pt},del/.style={draw=a,fill=a!5,inner sep=2pt}}
 \node[sum](A)at(0,0){$+$};\node[above]at(0,.26){$A$};
-\node[sum](Q)at(-1,-1.6){$+$};\node[left]at(-1.24,-1.6){$Q$};
+\node[sum](Q)at(-1,-1.6){$+$};\node[left]at(-1.24,-1.6){$Q/\beta_w$};
 \draw[->](-4,0)node[left]{$x$}--node[above]{$1/\beta_w\ {\color{b}+e_{0}}$}(A);
 \draw[->](Q)--(-1,-.42)--(0,-.42)--(A);
 \draw[->](A)--(2,0)node[above]{$\widetilde w$};

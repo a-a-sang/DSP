@@ -21,6 +21,23 @@
 \[
  y[n]=\sum_{r=0}^2\sum_k h[3k+r]v[3(n-k)-r].
 \]
+\figstart
+\begin{scope}[box/.style={draw=a,minimum width=1.14cm,minimum height=.56cm}]
+\draw[dashed,b](-.45,-1.6)rectangle(8.5,1.6);
+\node[b,above]at(4,1.6){虚线框内为 $H(z)$ 后接三倍抽取的等效实现};
+\node[draw,circle,inner sep=1pt](S)at(7.6,0){$+$};
+\node[box](U)at(-2,0){$\uparrow3$};
+\draw[->](-3.5,0)node[left]{$x$}--(U);\draw[->](U)--node[above]{$v$}(0,0);
+\fill(0,0)circle(1.6pt);
+\foreach \r/\y/\d in {0/1/1,1/0/z^{-1},2/-1/z^{-2}}{
+\node[box](D\r)at(1.2,\y){$\d$};
+\node[box](R\r)at(3.6,\y){$\downarrow3$};
+\node[box](H\r)at(5.9,\y){$E_{\r}(z)$};
+\draw[->](0,0)|-(D\r);\draw[->](D\r)--(R\r);\draw[->](R\r)--(H\r);}
+\draw[->](H0)-|(S);\draw[->](H1)--(S);\draw[->](H2)-|(S);
+\draw[->](S)--(9.3,0)node[right]{$y$};
+\end{scope}
+\figend
 延迟须放在抽取之前，才能分别取到 $v[3n],v[3n-1],v[3n-2]$。
 
 \textbf{（3）}高速采样率为 $3\,\mathrm{MHz}$，每相有 $150/3=50$ 个抽头，低速采样率为 $1\,\mathrm{MHz}$。按每个抽头一次实乘计，
@@ -32,4 +49,4 @@
  \text{整机化简}&E_0&50&50\cdot10^6
 \end{array}
 \]
-再利用前级插零，$v[3n-1]$ 和 $v[3n-2]$ 恒为零，可删去两路及升降采样器，只用 $E_0$ 处理 $x$，每秒 $50\times10^6$ 次。若改为保留高速输出 $3n+1$，等效核相应变成 $h[3r+1]$，只需第二相。
+再利用前级插零，$v[3n-1]$ 和 $v[3n-2]$ 恒为零，可删去两路及升降采样器，只用 $E_0$ 处理 $x$，每秒 $50\times10^6$ 次。

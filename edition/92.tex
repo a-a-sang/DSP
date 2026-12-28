@@ -1,9 +1,3 @@
-理想离散希尔伯特变换是线性时不变运算，$\widehat x[n]=(h*x)[n]$。在一个主值周期内，$H(e^{j\omega})$ 在 $0<\omega<\pi$ 取 $-j$，在 $-\pi<\omega<0$ 取 $j$。两段增益模均为一，相位分别为 $-\pi/2$ 与 $\pi/2$，保证实输入产生实输出。把逆变换中正负频率配对，
-\[
- h[n]=\frac1\pi\int_0^\pi\sin(n\omega)\,d\omega
- =\begin{cases}(1-(-1)^n)/(\pi n),&n\ne0,\\0,&n=0.\end{cases}
-\]
-
 \one 令 $\theta=\omega_0n+\varphi$，其中 $0<\omega_0<\pi$。正、负频率分别乘 $-j,j$，得
 \[
  \frac{e^{j\theta}+e^{-j\theta}}2
@@ -20,5 +14,3 @@
  x[n]+j\widehat x[n]=2e^{j0.2\pi n}+e^{j0.7\pi n}.
 \]
 取虚部就得到上式。负频消失发生在两路合成之后，单独的实序列 $\widehat x$ 仍有共轭频率对。
-
-若将第二项改成 $\sin(0.7\pi n)$，先写成相位为 $-\pi/2$ 的余弦，输出第二项变为 $-\cos(0.7\pi n)$。若另加常数，按奇核在直流取零的约定，变换输出不变，解析信号中常数保留一次。

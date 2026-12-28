@@ -1,13 +1,13 @@
 高通希尔伯特变换在正、负通带内分别取 $-j,j$，理想冲激响应为实奇序列。
 
-\textbf{（1）}令 $a=3\pi/4$。负频段作 $\omega\mapsto-\omega$，两侧合成
+\one （1）令 $a=3\pi/4$。负频段作 $\omega\mapsto-\omega$，两侧合成
 \[
  h_d[n]=\frac1{2\pi}\int_a^\pi(-je^{j\omega n}+je^{-j\omega n})\,d\omega
  =\begin{cases}\dfrac{\cos(an)-\cos(\pi n)}{\pi n},&n\ne0,\\0,&n=0.\end{cases}
 \]
 原点处两段等宽，常数积分互相抵消。
 
-\textbf{（2）}\one 利用 $\delta[n]\leftrightarrow 1$ 及理想低通变换对，得
+\textbf{（2）}利用 $\delta[n]\leftrightarrow 1$ 及理想低通变换对，得
 \[
  X(e^{j\omega})=1-\begin{cases}1,&|\omega|<\pi/2,\\0,&\pi/2<|\omega|<\pi\end{cases}
  =\begin{cases}0,&|\omega|<\pi/2,\\1,&\pi/2<|\omega|<\pi.\end{cases}
@@ -17,7 +17,19 @@
  Y(e^{j\omega})=H_d(e^{j\omega})X(e^{j\omega})=H_d(e^{j\omega}),\qquad y[n]=h_d[n].
 \]
 
-\two 由线性性，冲激单独作用给出 $h_d$，被减低通序列与滤波器通带无交集，响应为零。
+可见，被减去的低通分量全部位于滤波器的阻带。下图各行的有色线段分别表示非零频带，第三行是前两行的交集。
+\figstart
+\foreach \y/\lab/\lo/\cc in {1.5/X/2/a,0.9/H_d/3/b,0.3/Y/3/teal}{
+ \node[left] at (-4.25,\y) {$\lab$};
+ \draw[gray!40](-4,\y)--(4,\y);
+ \draw[line width=2pt,\cc] (-4,\y)--(-\lo,\y) (\lo,\y)--(4,\y);
+}
+\draw[->] (-4.2,-0.15)--(4.5,-0.15) node[right]{$\omega$};
+\foreach \x/\lab in {-4/{-\pi},-3/{-3\pi/4},-2/{-\pi/2},0/0,2/{\pi/2},3/{3\pi/4},4/{\pi}}{
+ \draw[dotted] (\x,1.7)--(\x,-0.15) node[below,font=\footnotesize]{$\lab$};
+}
+\figend
+
 \textbf{（3）}对称型去掉延迟后为实幅度，故需选反对称型。III 型在 $\pi$ 强制为零，选允许该处非零的偶长 IV 型。Hamming 窗典型峰值逼近误差约 $-53\,\mathrm{dB}$，能达到 $45\,\mathrm{dB}$ 等级，长度须另按过渡宽度选择并验算。
 
 \textbf{（4）}以 $0.70\pi,0.80\pi$ 为阻、通带边缘，允许阻带峰值 $10^{-45/20}$。Kaiser 参数为

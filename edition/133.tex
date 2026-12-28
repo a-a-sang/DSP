@@ -25,7 +25,19 @@
  e_1[k]&:\quad (1/2,1/8,1/32,1/128,1/512,1/2048).
  \end{aligned}
 \]
-按第 12-14 题，偶路直接作 2 倍抽取再接 $E_0(z)$，奇路先在高速端延迟一个采样周期，作 2 倍抽取后接 $E_1(z)$，两路输出相加。
+\figstart
+\begin{scope}[every node/.style={font=\small},box/.style={draw=a,minimum width=1.35cm,minimum height=.58cm}]
+\draw[->](-1,0) node[left]{$x[n]$}--(0,0)--(0,.62)--(3,.62)node[box,anchor=west](U){$\downarrow 2$};
+\fill(0,0)circle(1.6pt);
+\draw[->](0,0)--(0,-.62)--(.7,-.62)node[box,anchor=west](D){$z^{-1}$};
+\draw[->](D)--(3,-.62)node[box,anchor=west](V){$\downarrow 2$};
+\draw[->](U)--(6,.62)node[box,anchor=west](A){$E_0(z)$};
+\draw[->](V)--(6,-.62)node[box,anchor=west](B){$E_1(z)$};
+\node[draw,circle,inner sep=1pt](S)at(8.5,0){$+$};
+\draw[->](A)-|(S);\draw[->](B)-|(S);\draw[->](S)--(9.5,0)node[right]{$y[n]$};
+\end{scope}
+\figend
+一般多相结构使用两个六抽头子滤波器。按第 12-14 题，偶路直接作 2 倍抽取再接 $E_0(z)$，奇路先在高速端延迟一个采样周期，作 2 倍抽取后接 $E_1(z)$，两路输出相加。
 
 \two 由 $h[2k+1]=h[2k]/2$，可将两路合并。按抽头奇偶性拆分卷积，
 \[
@@ -40,4 +52,4 @@
  \text{奇路}&x[3]/2&x[1]/8&x[-1]/32
 \end{array}
 \]
-奇路首项为 $x[3]/2$，若抽取后才延迟，误取的是 $x[2]/2$。因 $E_1(z)=E_0(z)/2$，可先求 $x[2n]+x[2n-1]/2$，再共用 $E_0(z)$。若两组系数不成比例，仍可作多相分解，但不能这样合并。
+奇路首项为 $x[3]/2$，若抽取后才延迟，误取的是 $x[2]/2$。因 $E_1(z)=E_0(z)/2$，可先求 $x[2n]+x[2n-1]/2$，再共用一个六抽头子滤波器 $E_0(z)$。若两组系数不成比例，仍可作多相分解，但不能这样合并。

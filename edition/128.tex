@@ -4,6 +4,10 @@
  x[n]\xrightarrow{\uparrow 2}x_u[m]\xrightarrow{H(z)}v[m]\xrightarrow{\downarrow 3}y[n],
  \qquad H(e^{j\omega})=\begin{cases}2,&|\omega|<\pi/3,\\0,&\pi/3<|\omega|\le\pi.\end{cases}
 \]
+以 $2F$ 为参考采样率，抽取前的信号只占 $|\omega|<\pi/3$。因此对一般输入，主周期内仅有一个频谱副本参与求和，
+\[
+ Y(e^{j\omega})=\tfrac13 V(e^{j\omega/3})=\tfrac23 X(e^{j2\omega/3}),\qquad |\omega|<\pi .
+\]
 以单位峰高三角谱为例，插零后镜像间隔为 $2\pi/2$。各级基带参数如下。
 \[
 \begin{array}{l|ccc}
@@ -14,11 +18,12 @@
  \text{作 3 倍抽取}&2F/3&\pi&2/3
 \end{array}
 \]
-与 12-9 不同，本题由抗混叠条件确定截止频率。只保留输入的 $|\omega|<2\pi/3$，故
+仅对图示三角谱 $X(e^{j\theta})=1-|\theta|/\pi$（$|\theta|\le\pi$），上式化为
 \[
- Y(e^{j\omega})=\frac23 X(e^{j2\omega/3})=\frac23\left(1-\frac{2|\omega|}{3\pi}\right),\quad |\omega|<\pi,\quad Y(e^{j\pi^-})=\frac29.
+ Y(e^{j\omega})=\tfrac23\left(1-\frac{2|\omega|}{3\pi}\right),\quad |\omega|<\pi,\qquad
+ \lim_{\omega\to\pi^-}Y(e^{j\omega})=\frac29.
 \]
-
+$2/9$ 是单侧极限。端点值还取决于理想低通在截止频率处的定义。
 \par （2）插零后只有 $m=2k$ 处可能非零，故
 \[
  x_u[m]=\begin{cases}x[k],&m=2k,\\0,&\text{其余},\end{cases}

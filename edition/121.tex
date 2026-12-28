@@ -1,4 +1,4 @@
-抽取 $D$ 倍时，利用单位根之和选出下标为 $D$ 的整数倍的项，
+以下双边 $z$ 变换在各项共同收敛的区域内成立，取 $z^{I/D}=(z^{1/D})^I$。改变 $D$ 次根的分支只会置换求和项。单位圆上的表达式要求 DTFT 存在。抽取 $D$ 倍时，利用单位根之和选出下标为 $D$ 的整数倍的项，
 \[
  \frac1D\sum_{r=0}^{D-1}e^{j2\pi rk/D}=\begin{cases}1,&D\mid k,\\0,&D\nmid k.\end{cases}
 \]
@@ -20,6 +20,6 @@
 \par \eq{Y_1(z)=\tfrac1D\sum_r X(z^{I/D}e^{-j2\pi r/D}),\quad Y_2(z)=\tfrac1D\sum_r X(z^{I/D}e^{-j2\pi Ir/D})}
 \par \eq{Y_1(e^{j\omega})=\tfrac1D\sum_r X(e^{j(I\omega-2\pi r)/D})}
 \par \eq{Y_2(e^{j\omega})=\tfrac1D\sum_r X(e^{j(I\omega-2\pi Ir)/D})}
-\par 根取一致分支，双边变换在相应收敛域内成立，单位圆式要求DTFT存在。
+
 \par （2）$I=D>1$时第二路各项均为$X(e^{j\omega})$，第一路取平移平均，仅保留原下标为$D$倍数的样点，故不恒等。$I=D=1$时两路均原样输出。
 \par （3）若互素，$Ir$模$D$恰好遍历全部余数，两和相等。若$g=\gcd(I,D)>1$，取$x[n]=\delta[n-D/g]$，第一路抽取即丢失，第二路先移到$ID/g$再抽到$I/g$，故互素也是必要条件。

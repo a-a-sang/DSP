@@ -10,7 +10,19 @@
  Y(\omega)&=\tfrac13\left[X(\omega)+X(\omega-2\pi/3)+X(\omega+2\pi/3)\right].
 \end{aligned}
 \]
-两种输入的频谱参数为
+对 $x_b[n]$，先求 $\sin(\pi n/6)/(\pi n)$ 的频谱。由逆变换
+\[
+ \frac1{2\pi}\int_{-\pi/6}^{\pi/6}e^{j\omega n}\,d\omega
+ =\begin{cases}\sin(\pi n/6)/(\pi n),&n\ne0,\\1/6,&n=0,\end{cases}
+\]
+知其为高度 $1$、底宽 $\pi/3$ 的矩形。时域平方对应两个矩形在频域作周期卷积，再乘 $1/(2\pi)$。相距 $|\omega|$ 时的重叠长度为 $\max(\pi/3-|\omega|,0)$，故
+\[
+ X(\omega)=\begin{cases}
+ \dfrac{\pi/3-|\omega|}{2\pi},&|\omega|\le\pi/3,\\
+ 0,&\pi/3<|\omega|\le\pi .
+ \end{cases}
+\]
+因此半宽为两个矩形半宽之和 $\pi/6+\pi/6=\pi/3$。两种输入的频谱参数为
 \[
 \begin{array}{l|ccc}
  &X\ (F)&X_1\ (F/3)&Y\ (F)\\\hline
@@ -64,19 +76,7 @@
 
 
 
-对 $x_b[n]$，先求 $\sin(\pi n/6)/(\pi n)$ 的频谱。由逆变换
-\[
- \frac1{2\pi}\int_{-\pi/6}^{\pi/6}e^{j\omega n}\,d\omega
- =\begin{cases}\sin(\pi n/6)/(\pi n),&n\ne0,\\1/6,&n=0,\end{cases}
-\]
-知其为高度 $1$、底宽 $\pi/3$ 的矩形。时域平方对应两个矩形在频域作周期卷积，再乘 $1/(2\pi)$。相距 $|\omega|$ 时的重叠长度为 $\max(\pi/3-|\omega|,0)$，故
-\[
- X(\omega)=\begin{cases}
- \dfrac{\pi/3-|\omega|}{2\pi},&|\omega|\le\pi/3,\\
- 0,&\pi/3<|\omega|\le\pi .
- \end{cases}
-\]
-原谱在两端为零，作 3 倍抽取后各支路刚好相接。因此在主周期内
+由前面求得的矩形谱自卷积结果，原谱在两端为零，作 3 倍抽取后各支路刚好相接。因此在主周期内
 \[
  X_1(\omega)=\frac13X(\omega/3)
  =\frac13\frac{\pi/3-|\omega|/3}{2\pi}

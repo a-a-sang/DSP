@@ -1,6 +1,4 @@
-对 $y[n]=x[2n]$，先取出原序列中偶数时刻的样值。由于 $[1+(-1)^n]/2$ 在偶数处为一、奇数处为零，用 $m=2n$ 换元后有
-\par \eq{Y(e^{j\omega})=\sum_m\frac{1+(-1)^m}{2}x[m]e^{-j\omega m/2}=\frac12\left[X(e^{j\omega/2})+X(e^{j(\omega/2-\pi)})\right].}
-\par \one 由调制性质，
+\one 由调制性质，
 \par \eq{X(e^{j(\omega-\pi)})=\sum_n(-1)^nx[n]e^{-j\omega n}}
 \par 由题设 $X(e^{j(\omega-\pi)})=X(e^{j\omega})$，故
 \[
@@ -13,9 +11,20 @@
  \text{对应的输出下标}&0&-&1&-&2&-&3
 \end{array}
 \]
+\figstart
+\begin{scope}[x=1.07cm,y=.29cm]
+\draw[->](-.6,0)--(7,0)node[right]{$n$};
+\foreach \i/\h in {0/1,1/0,2/4,3/0,4/0,5/0,6/-2}{
+ \draw[a,thick] (\i,0)--(\i,\h);
+ \fill[a](\i,\h)circle(1.7pt);
+ \node[below]at(\i,-2.1){$\i$};}
+\foreach \i/\h in {0/1,2/4,6/-2}\node[right,b]at(\i,\h){$\h$};
+\node[left]at(-.6,1){$x[n]$};
+\end{scope}
+\figend
 故\par \eq{x[n]=\delta[n]+4\delta[n-2]-2\delta[n-6]}
 \two 由 2 倍抽取的频谱关系，输出频谱为原频谱在相隔 $\pi$ 的两点处的平均值。由题设，这两个频谱值相等，故
 \par \eq{Y(e^{j\omega})=\tfrac12[X(e^{j\omega/2})+X(e^{j(\omega/2-\pi)})]=X(e^{j\omega/2})}
 \par 对已知三个冲激作变换，得$Y(e^{j\omega})=1+4e^{-j\omega}-2e^{-j3\omega}$。把自变量换成$2\omega$即得
 \par \eq{X(e^{j\omega})=1+4e^{-j2\omega}-2e^{-j6\omega}}
-\par 逐项作逆变换，得 $x[n]=\delta[n]+4\delta[n-2]-2\delta[n-6]$。若无 $\pi$ 周期条件，抽取结果不能确定奇数下标处的样值。
+\par 逐项作逆变换，得 $x[n]=\delta[n]+4\delta[n-2]-2\delta[n-6]$。

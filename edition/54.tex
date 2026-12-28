@@ -15,7 +15,7 @@
  \sum_{n=0}^{\infty}h^2[n]=\frac1{2\pi}\int_{-\pi}^{\pi}|H(e^{j\omega})|^2\,d\omega=1.
 \]
 
-\two 令 $x[n]=\delta[n]$，由差分方程得
+\two 令 $x[n]=\delta[n]$，由初始静止条件先求前两项。其后输入项均为零，按同一公比递推，有
 \[
  h[0]=-\tfrac12,\quad h[1]=1+\tfrac12 h[0]=\tfrac34,\quad
  h[n]=\tfrac12 h[n-1]=\tfrac34(\tfrac12)^{n-1}\quad(n\ge2).
@@ -25,4 +25,3 @@
  \sum_{n\ge0}h^2[n]=\frac14+\frac9{16}\sum_{m=0}^\infty(1/4)^m
  =\frac14+\frac{9/16}{1-1/4}=1.
 \]
-若两处 $1/2$ 同改为实数 $a$ 且 $|a|<1$，尾段首项变为 $1-a^2$，能量为 $a^2+(1-a^2)^2/(1-a^2)=1$。只改反馈系数则模平方相等的依据随之消失。

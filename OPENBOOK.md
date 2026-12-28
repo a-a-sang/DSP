@@ -6,6 +6,7 @@
 python -m pip install -r requirements.txt
 python review_chapters.py
 python verify_review.py
+python make_transforms.py
 python openbook.py
 python check_openbook.py
 python study/make_guide.py
@@ -15,6 +16,7 @@ python study/test_fixed.py
 python study/make_exam.py
 python study/index.py
 python study/test_layout.py
+python study/test_transforms.py
 python study/test_exam.py
 python study/test_revision.py
 ```
@@ -32,3 +34,5 @@ study/fixed_examples.tex 为定点例题。study/index.py 同时输出 study/DSP
 cover.tex 绘制封面。layout.py 将 angles3.tex、angles4.tex、focus.tex 和 views.tex 中的 15 个法三合入相应题目。study/folios.py 在独立成册后编号，合订前移除分册页码。全部生成后运行 `python study/test_layout.py` 检查封面、章标题字号、方法顺序及页码。目录在第 2 至 4 页。
 
 考场速查册由 exam 目录生成。find.txt 的每行给出条件、第一步和题号，make_exam.py 从当前正文取实际页码。先生成正文再编译速查，最后合订。study/index.py 从正文、专题和考场速查册生成打印本、有限字长专册及多采样率专册。若专题调整顺序，须同步修改该脚本中抽取专册的页段。study/test_exam.py 核对反向索引、蝶形两套故障定位与分组滑窗的数值。
+
+开篇由 transforms/base.tex 和四份分稿构成。make_transforms.py 生成独立编号的 study/DSP-transforms.pdf，合订时去除独立页码，保留页顶四个跳转。十二分册仍按章节独立编号。更改开篇后重建正文、考场速查与索引。核对记录见 transforms 下的四份 Markdown。

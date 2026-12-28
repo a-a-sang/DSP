@@ -6,10 +6,10 @@ from collections import Counter
 d=fitz.open('DSP-openbook.pdf')
 tips={k:('提示',s) for path in Path('worked').glob('core*.tex')
       for k,s,_ in (row.split('|',2) for row in path.read_text().splitlines())}
-rows=['# 135 题检索','', '页码为当前合订本的 PDF 页码。提示栏列出各题的主要条件或计算方法，仅适用于所列条件。点击合订本中的提示即可跳到相应专题。','']
+rows=['# 135 题检索','','[开篇四种变换](DSP-transforms.pdf)　合订本第 5–9 页 DTFT，第 10–14 页 DFT，第 15–19 页 Z 变换，第 20–24 页 Hilbert 变换。','', '页码为当前合订本的 PDF 页码。提示栏列出各题的主要条件或计算方法，仅适用于所列条件。点击合订本中的提示即可跳到相应专题。','']
 entries=[]
 for level,t,n in d.get_toc():
-    if level==1 and n>2:
+    if level==1 and t[:2].isdigit():
         rows+=['','## '+t,'','题号 | 页 | 专题页 | 题目 | 提示','---|---:|---:|---|---']
     if level!=2 or not re.match(r'^\d+-\d+　',t):continue
     k,title=t.split('　',1)
@@ -84,7 +84,7 @@ number(d,base)
 d.save('study/DSP-print.pdf',garbage=3,deflate=True)
 final=fitz.open('study/DSP-print.pdf')
 assert len(final)==base+len(guide)+len(summary)+len(exam)
-assert len({link['page'] for p in range(1,4) for link in final[p].get_links() if link["page"]<base})==135
+assert len({link['page'] for p in range(1,4) for link in final[p].get_links() if 4<link["page"]<base})==135
 
 assert all(any(l.get("page")==base+dest(k)-1 for l in final[n-1].get_links()) for k,n in entries)
 for j in range(3):

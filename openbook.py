@@ -59,6 +59,12 @@ def build():
     out.insert_pdf(cover)
     for _ in range(3):out.new_page(width=W,height=H)
     toc=[[1,'逐题速查',2]]
+    opening=fitz.open('study/DSP-transforms.pdf')
+    from study.folios import unnumber
+    unnumber(opening)
+    toc.append([1,'四种变换的性质与典型变换对',5])
+    toc.extend([level+1,t,n+4] for level,t,n in opening.get_toc())
+    out.insert_pdf(opening)
     entries=[]
     for c,d in enumerate(chapters,1):
         first=len(out)
@@ -92,11 +98,15 @@ def build():
             page.show_pdf_page(fitz.Rect(51.14,39,544.14,39+493*box.height/box.width),original,k,clip=box,overlay=False)
 
     outline_index(out,entries)
+    for i in range(1,4):
+        page=out[i]
+        page.insert_text((243,39),'四种变换  5',fontname='china-s',fontsize=10,color=(.02,.38,.36))
+        page.insert_link(dict(kind=fitz.LINK_GOTO,page=4,**{'from':fitz.Rect(240,24,312,44)}))
     out.set_toc(toc,collapse=1)
     out.set_metadata({'title':'数字信号处理 · 开卷速查与逐题详解'})
     from study.folios import number
     import zipfile
-    boundaries=[n-1 for level,title,n in toc if level==1][1:]+[len(out)]
+    boundaries=[n-1 for level,title,n in toc if level==1 and title[:2].isdigit()]+[len(out)]
     with zipfile.ZipFile('DSP-chapters.zip','w') as archive:
         for c,(a,b) in enumerate(zip(boundaries,boundaries[1:]),1):
             part=fitz.open()

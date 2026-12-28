@@ -33,7 +33,7 @@ $\sum_n|x[n]|<\infty$ 保证绝对且一致收敛，频谱连续有界。若只�
 \sub{从同一组样值区分四种问题}
 以 $x[n]=\delta[n]+\delta[n-1]$ 为例。把频率看成连续变量，$X(\omega)=1+e^{-j\omega}$。只在 $\omega=k\pi/2$ 读数，得到四点 DFT 的 $2,1-j,0,1+j$。让半径也变化，得到 $X(z)=1+z^{-1}$，它在 $z=0$ 有极点。
 
-若只给频谱实部 $1+\cos\omega$，已知实因果时可由频域 Hilbert 关系补出 $-\sin\omega$。若给的是实序列本身，求时域 Hilbert 变换，则应对正负频率分别移相，所得为 $h_H[n]+h_H[n-1]$，其中 $h_H$ 为理想移相器的单位抽样响应。
+若只给频谱实部 $1+\cos\omega$，已知实因果时可由频域 Hilbert 关系补出 $-\sin\omega$。若给的是实序列本身，求时域 Hilbert 变换，则应对正负频率分别移相，所得为 $h_{\mathcal H}[n]+h_{\mathcal H}[n-1]$，其中 $h_{\mathcal H}$ 为理想移相器的单位抽样响应。
 
 \sheet{DTFT　运算性质与整周期积分}
 \sub{从变换定义直接换元　2-1、2-3、2-4、2-6}
@@ -104,8 +104,8 @@ $x_o[n]$ & $j\operatorname{Im}X(\omega)$ & 频谱与其共轭作半差\\\bottomr
 \sub{先移位再取实部，反转的是整个移位结果}
 设 $V(\omega)=e^{-jm\omega}X(\omega)$，先写 $v[n]=x[n-m]$，再代入 $-n$。
 \[
- \operatorname{Re}V(\omega)\ \longleftrightarrow
- \frac{x[n-m]+x^*[-n-m]}{2}\quad\text{（左为频域，右为时域）}.
+ \frac{x[n-m]+x^*[-n-m]}{2}\quad\longleftrightarrow\quad
+ \operatorname{Re}V(\omega).
 \]
 若改为 $e^{-jm\omega}\operatorname{Re}X$，对应 $x_e[n-m]$，第二项变为 $x^*[m-n]/2$。检查两项的对称中心即可判断次序是否写反。
 

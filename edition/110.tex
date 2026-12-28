@@ -3,7 +3,7 @@
  |v[n]|=\frac1\beta\left|\sum_{k=0}^\infty l[k]x[n-k]\right|
  \le\frac{\|x\|_\infty}{\beta}\sum_{k=0}^\infty |l[k]|.
 \]
-取 $x[n-k]$ 与 $l[k]$ 同号可逼近上界，故 $\beta_{\min}=\max_i\sum_k|l_i[k]|$。这里不另计舍入裕量。
+\pivot{取 $x[n-k]$ 与 $l[k]$ 同号可逼近上界}，故 $\beta_{\min}=\max_i\sum_k|l_i[k]|$。这里不另计舍入裕量。
 
 \textbf{（1）}\one  由 $w[n]=x[n]+\frac34w[n-1]$ 得
 \[
@@ -26,13 +26,13 @@
 \]
 故 $\beta=\max(4,3,8)=8$，可由移位实现的最大安全输入乘数为 $1/\beta=1/8$。若取 $\beta=4$，满幅恒定输入会使输出趋近两倍满幅。
 
-\two  设压缩后 $|x[n]/\beta|\le a$。由零初态归纳，
+\two  设压缩后 $|x[n]/\beta|\le a$。\pivot{由零初态归纳}，
 \[
  |w[n-1]|\le4a\ \Rightarrow\ |w[n]|\le a+\tfrac34(4a)=4a,\qquad |y[n]|\le4a+4a=8a.
 \]
 恒定输入可逼近两上界，故 $8a\le1$，即 $a_{\max}=1/8$。
 
-\textbf{（2）}原最低位权为 $2^{-11}$，除八后应为 $2^{-14}$，对应十六位总线的 $D_1$。按位权由低到高连线，
+\textbf{（2）}\pivot{原最低位权为 $2^{-11}$，除八后应为 $2^{-14}$}，对应十六位总线的 $D_1$。按位权由低到高连线，
 \[
  D_0=0,\qquad D_{i+1}=AD_i\ (0\le i\le10),\qquad
  D_{12}=D_{13}=D_{14}=D_{15}=AD_{11}.

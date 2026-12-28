@@ -2,7 +2,7 @@
 \par \eq{h[n]=\frac{A}{2\pi}\int_{-\omega_c}^{\omega_c}e^{j\omega n}d\omega=\begin{cases}A\sin(\omega_c n)/(\pi n),&n\ne0,\\A\omega_c/\pi,&n=0.\end{cases}}
 \par \par \one （1）$3000$ Hz采样使峰值变为$6\times3000=18000$，边界为$\pm2\pi/3$。记$(u)_+=\max(u,0)$，主周期内
 \par \eq{R(e^{j\omega})=18000(1-3\lvert\omega\rvert/(2\pi))_+,\quad X(e^{j\omega})=R(e^{j2\omega})}
-\par 将$R$按$2\pi$延拓后再代入。$X$在$k\pi$处画高$18000$的峰，左右各$\pi/3$处降到零，主周期两端各见半个镜像。
+\par \pivot{将$R$按$2\pi$延拓后再代入}。$X$在$k\pi$处画高$18000$的峰，左右各$\pi/3$处降到零，主周期两端各见半个镜像。
 \par （2）$T_2=T_1/2=1/6000$秒。\pivot{基带半宽 $\pi/3$，最近的镜像从 $2\pi/3$ 开始}。保留完整基带要求 $\omega_0\ge\pi/3$，滤除镜像要求 $\omega_0\le2\pi/3$。两带之间的频谱恒为零，且三角谱在带边也为零，故
 \[
  \boxed{\frac{\pi}{3}\le\omega_0\le\frac{2\pi}{3}}.
@@ -18,7 +18,7 @@
  s&2000&\pi&6000&12000
  \end{array}
 \]
-$x$ 还含有镜像，所以此时只有基带峰高能作比较。滤去镜像后整个谱才与直接采样谱成比例。\par （3）$T_3=3T_2=1/2000$秒。抽取后三角谱半宽为 $3(\pi/3)=\pi$，故
+$x$ 还含有镜像，所以此时只有基带峰高能作比较。滤去镜像后整个谱才与直接采样谱成比例。\par （3）$T_3=3T_2=1/2000$秒。\pivot{抽取后三角谱半宽为 $3(\pi/3)=\pi$}，故
 \[
  S(e^{j0})=\frac{18000}3=6000,\quad S_c(0)=T_3\cdot6000=3,\quad \beta=\frac36=\frac12.
 \]
@@ -26,5 +26,5 @@ $x$ 还含有镜像，所以此时只有基带峰高能作比较。滤去镜像�
 \par \eq{R(e^{j\omega})=18000\sum_k(1-3\lvert\omega-2k\pi\rvert/(2\pi))_+}
 \par \eq{X(e^{j\omega})=18000\sum_k(1-3\lvert\omega-k\pi\rvert/\pi)_+}
 \par 这里$(u)_+$取正部。前图峰距$2\pi$，作 2 倍插零后峰间距变为$\pi$，各底宽分别为$4\pi/3,2\pi/3$。
-\par （2）偶数下标处$x[2m]=r_c(m/3000)$确定$T_2=1/6000$秒。故$x[n]=r_c(nT_2)(1+(-1)^n)/2$。第一项占$\lvert\omega\rvert\le\pi/3$，第二项移到$\pi$附近。两项的频带分别为 $|\omega|\le\pi/3$ 和 $2\pi/3\le|\omega|\le\pi$。在两带之间任选截止频率，单位增益低通均只保留第一项，故$\alpha=1/2$。
-\par （3）直接代入$s[n]=y[3n]=r_c(n/2000)/2$。取$T_3=1/2000$秒，信号恰在奈奎斯特边界降为零，理想重构得$s_c(t)=r_c(t)/2$，故$\beta=1/2$。
+\par （2）偶数下标处$x[2m]=r_c(m/3000)$确定$T_2=1/6000$秒。故\pivot{$x[n]=r_c(nT_2)(1+(-1)^n)/2$}。第一项占$\lvert\omega\rvert\le\pi/3$，第二项移到$\pi$附近。两项的频带分别为 $|\omega|\le\pi/3$ 和 $2\pi/3\le|\omega|\le\pi$。在两带之间任选截止频率，单位增益低通均只保留第一项，故$\alpha=1/2$。
+\par （3）直接代入$s[n]=y[3n]=r_c(n/2000)/2$。取$T_3=1/2000$秒，\pivot{信号恰在奈奎斯特边界降为零}，理想重构得$s_c(t)=r_c(t)/2$，故$\beta=1/2$。

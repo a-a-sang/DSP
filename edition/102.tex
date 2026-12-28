@@ -1,6 +1,6 @@
 高通希尔伯特变换在正、负通带内分别取 $-j,j$，理想冲激响应为实奇序列。
 
-\one （1）令 $a=3\pi/4$。负频段作 $\omega\mapsto-\omega$，两侧合成
+\one （1）令 $a=3\pi/4$。\pivot{负频段作 $\omega\mapsto-\omega$}，两侧合成
 \[
  h_d[n]=\frac1{2\pi}\int_a^\pi(-je^{j\omega n}+je^{-j\omega n})\,d\omega
  =\begin{cases}\dfrac{\cos(an)-\cos(\pi n)}{\pi n},&n\ne0,\\0,&n=0.\end{cases}
@@ -30,14 +30,14 @@
 }
 \figend
 
-\textbf{（3）}对称型去掉延迟后为实幅度，故需选反对称型。III 型在 $\pi$ 强制为零，选允许该处非零的偶长 IV 型。Hamming 窗典型峰值逼近误差约 $-53\,\mathrm{dB}$，能达到 $45\,\mathrm{dB}$ 等级，长度须另按过渡宽度选择并验算。
+\textbf{（3）}对称型去掉延迟后为实幅度，故需选反对称型。\pivot{III 型在 $\pi$ 强制为零}，选允许该处非零的偶长 IV 型。Hamming 窗典型峰值逼近误差约 $-53\,\mathrm{dB}$，能达到 $45\,\mathrm{dB}$ 等级，长度须另按过渡宽度选择并验算。
 
 \textbf{（4）}以 $0.70\pi,0.80\pi$ 为阻、通带边缘，允许阻带峰值 $10^{-45/20}$。Kaiser 参数为
 \[
  \beta=0.5842(24)^{0.4}+0.07886(24)\approx3.97543,\qquad
  M_0=\frac{37}{2.285(0.1\pi)}\approx51.54.
 \]
-IV 型须取奇阶，$\lceil51.54\rceil=52$ 为偶数，故 $M=52+1=53,\ N=54$。令 $t=n-26.5$，
+\pivot{IV 型须取奇阶}，$\lceil51.54\rceil=52$ 为偶数，故 $M=52+1=53,\ N=54$。令 $t=n-26.5$，
 \[
  h[n]=\frac{I_0(\beta\sqrt{1-(t/26.5)^2})}{I_0(\beta)}
  \frac{\cos(3\pi t/4)-\cos(\pi t)}{\pi t},\quad 0\le n\le53.

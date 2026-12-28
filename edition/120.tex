@@ -15,7 +15,7 @@
  \frac1{2\pi}\int_{-\pi/6}^{\pi/6}e^{j\omega n}\,d\omega
  =\begin{cases}\sin(\pi n/6)/(\pi n),&n\ne0,\\1/6,&n=0,\end{cases}
 \]
-知其为高度 $1$、底宽 $\pi/3$ 的矩形。时域平方对应两个矩形在频域作周期卷积，再乘 $1/(2\pi)$。相距 $|\omega|$ 时的重叠长度为 $\max(\pi/3-|\omega|,0)$，故
+知其为高度 $1$、底宽 $\pi/3$ 的矩形。\pivot{时域平方对应两个矩形在频域作周期卷积}，再乘 $1/(2\pi)$。相距 $|\omega|$ 时的重叠长度为 $\max(\pi/3-|\omega|,0)$，故
 \[
  X(\omega)=\begin{cases}
  \dfrac{\pi/3-|\omega|}{2\pi},&|\omega|\le\pi/3,\\
@@ -52,7 +52,7 @@
 \two （1）逐级求频谱，得
 \[
  X_1(\omega)=\frac13\sum_{r=0}^{2} X\left(\frac{\omega-2\pi r}{3}\right),
- \qquad Y(\omega)=X_1(3\omega).
+ \qquad \pivot{Y(\omega)=X_1(3\omega)}.
 \]
 对 $x_a[n]=\cos(\pi n/4)$，直接代入得 $x_1[n]=\cos(3\pi n/4)$。由余弦的两个复指数分量，原谱在 $\pm\pi/4$ 各有权重 $\pi$ 的冲激。抽取后频率变成 $\pm3\pi/4$。以正频为例，
 \[
@@ -100,7 +100,7 @@
 \end{tikzpicture}\par}
 
 三图纵轴分别按所标峰值读数。由三角形面积还可得 $x_b[0]=(\tfrac12\cdot\tfrac{2\pi}3\cdot\tfrac16)/(2\pi)=1/36$，与题设一致。
-\par（2）若原谱在相差 $2\pi/3$ 的两个频率处同时非零，则抽取后三倍频率相差 $2\pi$，落在同一点。故一般条件为
+\par（2）若原谱在相差 $2\pi/3$ 的两个频率处同时非零，则\pivot{抽取后三倍频率相差 $2\pi$，落在同一点}。故一般条件为
 \[
  X(\omega)X(\omega-2r\pi/3)=0,\qquad r=1,2,\quad \text{对所有 }\omega
 \]

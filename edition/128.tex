@@ -24,7 +24,7 @@
  \lim_{\omega\to\pi^-}Y(e^{j\omega})=\frac29.
 \]
 $2/9$ 是单侧极限。端点值还取决于理想低通在截止频率处的定义。
-\par （2）插零后只有 $m=2k$ 处可能非零，故
+\par （2）\pivot{插零后只有 $m=2k$ 处可能非零}，故
 \[
  x_u[m]=\begin{cases}x[k],&m=2k,\\0,&\text{其余},\end{cases}
  \qquad y[n]=v[3n]=\sum_m x_u[m]h[3n-m]=\sum_k x[k]h[3n-2k].
@@ -34,7 +34,7 @@ $2/9$ 是单侧极限。端点值还取决于理想低通在截止频率处的�
  \sum_k x[k-1]h[3n-2k]=\sum_p x[p]h[3n-2p-2],\qquad
  y[n-1]=\sum_p x[p]h[3n-2p-3].
 \]
-取 $x[n]=\delta[n]$，在 $n=1$ 处分别得到 $h[1]=\frac{\sqrt3}{\pi}\ne h[0]=\frac23$，故系统时变。若输入延迟三个样值，则
+\pivot{取 $x[n]=\delta[n]$，在 $n=1$ 处}分别得到 $h[1]=\frac{\sqrt3}{\pi}\ne h[0]=\frac23$，故系统时变。若输入延迟三个样值，则
 \[
  \sum_k x[k-3]h[3n-2k]=\sum_p x[p]h[3(n-2)-2p]=y[n-2].
 \]
@@ -42,9 +42,9 @@ $2/9$ 是单侧极限。端点值还取决于理想低通在截止频率处的�
 \[
  \omega_c=\frac{2\pi}{2F}\min\left(\frac F2,\frac{2F}{6}\right)=\frac{\pi}{3}.
 \]
-常数 $1$ 插零后均值为 $1/2$，故通带增益为 $2$。
+\pivot{常数 $1$ 插零后均值为 $1/2$}，故通带增益为 $2$。
 \par （2）输入冲激 $\delta[n-k]$ 经插零变成 $\delta[m-2k]$，滤波后为 $h[m-2k]$。取 $m=3n$ 并按线性叠加得 $y[n]=\sum_k x[k]h[3n-2k]$。
-\par （3）输入延迟 $a$ 个采样周期与输出延迟 $b$ 个采样周期对应同一时间，须有
+\par （3）\pivot{输入延迟 $a$ 个采样周期与输出延迟 $b$ 个采样周期对应同一时间}，须有
 \[
  \frac aF=\frac b{2F/3}\iff 2a=3b\quad\Rightarrow\quad (a,b)_{\min}=(3,2).
 \]

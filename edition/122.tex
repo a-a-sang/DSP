@@ -1,5 +1,5 @@
 令 $z=e^{j\omega}$，求使原型频率落在通带内的 $\omega$。
-\par \one （1）分子分母同乘$e^{j\omega/2}$，得
+\par \one （1）\pivot{分子分母同乘$e^{j\omega/2}$}，得
 \par \eq{s=\frac2T\frac{2j\sin(\omega/2)}{2\cos(\omega/2)}=j\frac2T\tan(\omega/2)}
 \par 若模拟通带为$\lvert\Omega\rvert\le\Omega_c$，则在主周期有$\lvert\omega\rvert\le2\arctan(T\Omega_c/2)$。映射单调，直流通过，高频衰减，故仍为低通。
 \par （2）$-e^{j2\omega}=e^{j(2\omega+\pi)}$。设原型通带半宽为$\omega_c$，则
@@ -11,7 +11,7 @@
  \frac{\pi}{2}-\frac{\omega_c}2\le\omega\le\frac{\pi}{2}+\frac{\omega_c}2.
 \]
 故为带通，通带中心位于 $\pm\pi/2$，与原型截止频率无关。图中举例取 $\omega_c=\pi/2$，正频通带为 $[\pi/4,3\pi/4]$。第 12-6 题另取 $\omega_c=\pi/3$，正频通带变为 $[\pi/3,2\pi/3]$。
-\two （1）由 $z=(1+j\Omega T/2)/(1-j\Omega T/2)$ 得 $\omega=2\arctan(\Omega T/2)$。映射单调且 $\Omega=0$ 对应 $\omega=0$，故为低通。
-\par （2）令原型频率为$\theta$，解$-z^2=e^{j\theta}$得
+\two （1）由 $z=(1+j\Omega T/2)/(1-j\Omega T/2)$ 得 $\omega=2\arctan(\Omega T/2)$。\pivot{映射单调且 $\Omega=0$ 对应 $\omega=0$}，故为低通。
+\par （2）令原型频率为$\theta$，\pivot{解$-z^2=e^{j\theta}$}得
 \par \eq{z=\pm j e^{j\theta/2}}
 \par 当$\theta=0$时两根分别在正负虚轴。原型通带内$\theta$从$-\omega_c$扫到$\omega_c$，两根各绕中心转过左右各$\omega_c/2$。故在$\pm\pi/2$附近通过，$z=\pm1$均映到原阻带点$-1$，为带通。

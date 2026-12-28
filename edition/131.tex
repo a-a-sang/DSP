@@ -3,7 +3,7 @@
 \par \par \one （1）记模块四输入为$\tilde x[n]$，由\pivot{$j^n=e^{j\pi n/2}$}得
 \par \eq{X_4(e^{j\omega})=\sum_n\tilde x[n]e^{-j(\omega-\pi/2)n}=\tilde X(e^{j(\omega-\pi/2)})}
 \par （2）余弦分解成两个系数为$1/2$的指数。模块二滤去远端两带，在$F/\beta$轴保留中心$\pm0.625$、区间$[-1.125,-0.125],[0.125,1.125]$，峰高均为$1/2$。
-\par 模块三以 $f_s=2.5\beta$ 采样，$\omega/\pi=2F/f_s=0.8F/\beta$。模块三至五的参考采样率均为 $2.5\beta$，模块六为 $1.25\beta$。模块四右移 $\pi/2$。以 $\omega/\pi$ 为横轴，正频带依次为
+\par 模块三以 $f_s=2.5\beta$ 采样，\pivot{$\omega/\pi=2F/f_s=0.8F/\beta$}。模块三至五的参考采样率均为 $2.5\beta$，模块六为 $1.25\beta$。模块四右移 $\pi/2$。以 $\omega/\pi$ 为横轴，正频带依次为
 \[
  [0.1,0.9]\longrightarrow[0.6,1.4]\equiv[0.6,1]\cup[-1,-0.6].
 \]
@@ -19,8 +19,8 @@
 \end{array}
 \]
 经 2 倍抽取后，采样率为 $f_s/2$，带边仍是 $0.8(f_s/2)/2=0.2f_s$，与抽取前的 $0.4f_s/2$ 一致。以 $\omega/\pi$ 为横坐标，各离散时间信号的频谱周期均为 2。输出谱峰位于频带中心的左侧。
-\two （1）输入单频$e^{j\theta n}$乘$j^n$成为$e^{j(\theta+\pi/2)n}$，故输出$\omega$处取自输入$\omega-\pi/2$，叠加得$X_4(e^{j\omega})=\tilde X(e^{j(\omega-\pi/2)})$。
-\par （2）以 $u$ 表示相对频带中心的频偏与 $\beta$ 的比值，$-1/2\le u\le1/2$。逐级代入，模块二用 $F/\beta$，其后用 $\omega/\pi$，
+\two （1）输入单频$e^{j\theta n}$乘$j^n$成为$e^{j(\theta+\pi/2)n}$，故\pivot{输出$\omega$处取自输入$\omega-\pi/2$}，叠加得$X_4(e^{j\omega})=\tilde X(e^{j(\omega-\pi/2)})$。
+\par （2）\pivot{以 $u$ 表示相对频带中心的频偏与 $\beta$ 的比值}，$-1/2\le u\le1/2$。逐级代入，模块二用 $F/\beta$，其后用 $\omega/\pi$，
 \[
  -0.625+u\xrightarrow{\text{采样}}-0.5+0.8u\xrightarrow{\times j^n}0.8u
  \xrightarrow{\text{低通}}0.8u\xrightarrow{\downarrow2}1.6u.

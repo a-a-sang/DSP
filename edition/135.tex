@@ -5,7 +5,7 @@
  U(e^{j\omega})=\frac13\sum_{\ell=-1}^1X(e^{j(\omega-2\pi\ell/3)}).
 \]
 三份频谱互不重叠，在 $|\omega|<\pi/3$ 内 $U=X/3$。取截止频率 $\pi/3$、通带增益 $3$ 的理想低通即可恢复。
-\two （1）从损坏序列只取 $v[m]=x[3m]$，再作 3 倍插零，最后接理想插值低通。对 $|\theta|<\pi$，
+\two （1）\pivot{从损坏序列只取 $v[m]=x[3m]$}，再作 3 倍插零，最后接理想插值低通。对 $|\theta|<\pi$，
 \[
  V(e^{j\theta})=\frac13\sum_{\ell=0}^2 X(e^{j(\theta-2\pi\ell)/3})
  =\frac13X(e^{j\theta/3}).
@@ -17,7 +17,7 @@
  \qquad x_{\mathrm{rec}}[n]=\sum_{m\in\mathbb Z}x[3m]h_I[n-3m].
 \]
 当 $n=3k$ 时，只有 $m=k$ 一项非零，故可准确恢复该处的样值。
-\par\textbf{（2）有限长逼近（两法共用）}\quad $\pi/3$ 为通带边缘，理想低通的截止频率取过渡带中点。按通带增益 $3$ 归一化，
+\par\textbf{（2）有限长逼近（两法共用）}\quad \pivot{$\pi/3$ 为通带边缘，理想低通的截止频率取过渡带中点}。按通带增益 $3$ 归一化，
 \[
  \omega_c=\frac{\pi}3+\frac{0.05\pi}2=\frac{43\pi}{120},\quad
  \delta=0.01,\quad A=-20\log_{10}\delta=40\,\mathrm{dB}.
@@ -47,8 +47,8 @@ $B(\pi/3)\approx0.9908293$，边缘损失小于 $1\%$。若误差超限，可将
  y[3m+45]=\sum_{k=-15}^{15} h[45+3k]x[3(m-k)],\qquad
  h[45]=\frac{3\omega_c}{\pi}=\frac{43}{40}=1.075 .
 \]
-若要保持任意可靠样值，应有 $h[45+3k]=\delta[k]$。仅中心抽头就不满足这一条件，故有限长设计一般连原有可靠样值也只能近似恢复。
-\par\textbf{（3）多相实现}\quad 由 $n=3m+r$ 得
+\pivot{若要保持任意可靠样值，应有 $h[45+3k]=\delta[k]$}。仅中心抽头就不满足这一条件，故有限长设计一般连原有可靠样值也只能近似恢复。
+\par\textbf{（3）多相实现}\quad \pivot{由 $n=3m+r$ 得}
 \[
  E_r(z)=\sum_{k=0}^{\lfloor(90-r)/3\rfloor}h[3k+r]z^{-k},\qquad
  y[3m+r]=\sum_k h[3k+r]v[m-k],\quad r=0,1,2.

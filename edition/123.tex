@@ -1,4 +1,4 @@
-\one （1）由 $0\le3m\le N-1$，抽头数为 $K=\lfloor(N-1)/3\rfloor+1=\lceil N/3\rceil$。故
+\one （1）\pivot{由 $0\le3m\le N-1$}，抽头数为 $K=\lfloor(N-1)/3\rfloor+1=\lceil N/3\rceil$。故
 \par \eq{H(e^{j\omega})=\sum_{m=0}^{K-1}e^{-j3m\omega}=e^{-j3(K-1)\omega/2}\frac{\sin(3K\omega/2)}{\sin(3\omega/2)}}
 \par 上式的正弦比只适用于 $3\omega\ne 2k\pi$；\pivot{公比为 1 时单独计算}，
 \[
@@ -13,8 +13,8 @@
 \end{array}
 \]
 当 $\omega=0,\pm2\pi/3$ 时，$|H|_{\max}=4$。分子零点剔除上述三点，剩下$\pm\pi/6,\pm\pi/3,\pm\pi/2,\pm5\pi/6,\pm\pi$。幅度偶对称，每隔$2\pi/3$重复，相邻零点间画一瓣。
-\two （1）取长$K$的全一矩形，作 3 倍插零后末项位置$3(K-1)$应小于$N$，下一项位置$3K$应不小于$N$，故$K=\lceil N/3\rceil$。矩形谱中把$\omega$换成$3\omega$得
+\two （1）取长$K$的全一矩形，作 3 倍插零后末项位置$3(K-1)$应小于$N$，下一项位置$3K$应不小于$N$，故$K=\lceil N/3\rceil$。\pivot{矩形谱中把$\omega$换成$3\omega$}得
 \par \eq{H(e^{j\omega})=1+e^{-j3\omega}+\cdots+e^{-j3(K-1)\omega}}
-\par （2）四个抽头在$0,3,6,9$，两两配成
+\par （2）\pivot{四个抽头在$0,3,6,9$，两两配成}
 \par \eq{H=(1+e^{-j3\omega})(1+e^{-j6\omega}),\quad\lvert H\rvert=4\lvert\cos(3\omega/2)\cos3\omega\rvert}
 \par 两余弦绝对值同时为一给出峰$4$，位置$0,\pm2\pi/3$。首因子零于$\pm\pi/3,\pm\pi$，次因子零于$\pm\pi/6,\pm\pi/2,\pm5\pi/6$。在零频两侧首零之间画主瓣，至下一主瓣前画两个小瓣，再以$2\pi/3$为周期复制。

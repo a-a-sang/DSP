@@ -3,13 +3,13 @@
 \par \one （1）将$-z^2$代入每一个延迟项得
 \par \eq{H_1(z)=\sum_k h[k](-z^2)^{-k}=\pivot{\sum_k(-1)^kh[k]z^{-2k}}}
 \par 比较各次幂，得 $h_1[2k]=(-1)^kh[k],\ h_1[2k+1]=0$。
-\par （2）单位圆上原型看到的角度为$2\omega+\pi$。通带须满足
+\par （2）\pivot{单位圆上原型看到的角度为$2\omega+\pi$}。通带须满足
 \par \eq{-\pi/3+2k\pi\le 2\omega+\pi\le\pi/3+2k\pi}
 \par 取 $k=0,1$，主周期内
 \[
  \lvert H_1(e^{j\omega})\rvert=\begin{cases}1,&\pi/3\le|\omega|\le2\pi/3,\\0,&\text{其余}.\end{cases}
 \]
-\two （1）先对 $h[n]$ 作 2 倍插零，偶数下标处取$h[k]$，奇数下标处为零，对应$H(z^2)$。再乘$e^{j\pi n/2}$，系统函数变为$H((ze^{-j\pi/2})^2)=H(-z^2)$。偶数下标处乘子为$e^{j\pi k}=(-1)^k$，故偶数下标处为$(-1)^kh[k]$，奇数下标处仍为零。
+\two （1）先对 $h[n]$ 作 2 倍插零，偶数下标处取$h[k]$，奇数下标处为零，对应$H(z^2)$。再乘$e^{j\pi n/2}$，系统函数变为$H((ze^{-j\pi/2})^2)=H(-z^2)$。\pivot{偶数下标处乘子为$e^{j\pi k}=(-1)^k$}，故偶数下标处为$(-1)^kh[k]$，奇数下标处仍为零。
 \par （2）作 2 倍插零后通带半宽为 $(\pi/3)/2=\pi/6$。调制后通带中心为
 \[
  0+\pi/2=\pi/2,\qquad \pi+\pi/2=3\pi/2\equiv-\pi/2\pmod{2\pi}.

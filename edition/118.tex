@@ -27,7 +27,7 @@
 \end{tikzpicture}
 \end{center}
 
-\textbf{（3）}\one  部分分式系数为 $4,-3$，故 $h[n]=[4(-0.5)^n-3(-0.25)^n]u[n]$。把每个误差放在乘积之后，
+\textbf{（3）}\one  部分分式系数为 $4,-3$，故 $h[n]=[4(-0.5)^n-3(-0.25)^n]u[n]$。\pivot{把每个误差放在乘积之后}，
 \[
  w[n]=x[n]-0.75w[n-1]-0.125w[n-2]+e_1[n]+e_2[n],\quad y[n]=w[n]-0.5w[n-1]+e_3[n].
 \]
@@ -50,7 +50,7 @@
 \[
  B_{\min}=\lceil9.41318\rceil=10,\qquad B_{\rm total}=10+1=11.
 \]
-\textbf{（4）}状态 $A$ 与反馈和 $Q$ 的传递函数分别为 $1/D,1/D-1$。由于反馈支路的单位冲激响应在 $n=0$ 处为零，故
+\textbf{（4）}状态 $A$ 与反馈和 $Q$ 的传递函数分别为 $1/D,1/D-1$。由于\pivot{反馈支路的单位冲激响应在 $n=0$ 处为零}，故
 \[
  E_w=\frac{1.125}{0.875(1.125^2-0.75^2)}=\frac{64}{35},\qquad E_Q=\frac{29}{35},\quad E_C=E_H=\frac{368}{105}.
 \]
@@ -80,7 +80,7 @@
  \widetilde W=X/\beta_w-(0.75t+0.125t^2)\widetilde W,\quad
  \widetilde Y=\frac{\beta_w}{\beta_y}(1-0.5t)\widetilde W,\quad Y=\beta_y\widetilde Y.
 \]
-输入乘 $1/\beta_w$、输出乘 $\beta_y$，两项反馈和两项前馈均为非单位乘法，共计六处舍入。与原图相比，新增输入压缩、直通前馈及输出恢复三处舍入。
+输入乘 $1/\beta_w$、输出乘 $\beta_y$，\pivot{两项反馈和两项前馈均为非单位乘法}，共计六处舍入。与原图相比，新增输入压缩、直通前馈及输出恢复三处舍入。
 \figstart
 \tikzset{sum/.style={circle,draw,inner sep=1pt},del/.style={draw=a,fill=a!5,inner sep=2pt}}
 \node[sum](A)at(0,0){$+$};\node[above]at(0,.26){$A$};

@@ -3,13 +3,13 @@ I 型 FIR 为奇长对称序列，整数延迟为 $M/2$。
 \one （1）已知理想截止频率 $\omega_c=0.2\pi$。由逆 DTFT，
 \[
  h_d[n]=\frac1{2\pi}\int_{-0.2\pi}^{0.2\pi}e^{jn\omega}\,d\omega
- =\frac1\pi\int_0^{0.2\pi}\cos(n\omega)\,d\omega
+ =\pivot{\frac1\pi\int_0^{0.2\pi}\cos(n\omega)\,d\omega}
  =\begin{cases}\dfrac{\sin(0.2\pi n)}{\pi n},&n\ne0,\\
  0.2,&n=0.\end{cases}
 \]
 （2）按窗法的典型峰值逼近误差选窗，矩形窗约为 $-21\,\mathrm{dB}$，故按经验选窗不选矩形窗。加长矩形窗使主瓣变窄，跳变附近的吉布斯振荡峰值仍不会随长度趋于零。但\pivot{该峰值的位置也随主瓣变窄而接近跃变点}。对从 $0.225\pi$ 开始的固定阻带，不能据此断言任意长度都达不到 45 dB。这里比较的是滤波器误差，窗谱相对旁瓣的 $-13\,\mathrm{dB}$ 属于另一指标。
 
-（3）$\omega_{p,s}=\omega_c\mp\Delta\omega/2=(0.2\mp0.025)\pi$，故 $\omega_p=0.175\pi,\ \omega_s=0.225\pi$。取 $A=45\,\mathrm{dB}$，
+（3）$\pivot{\omega_{p,s}=\omega_c\mp\Delta\omega/2}=(0.2\mp0.025)\pi$，故 $\omega_p=0.175\pi,\ \omega_s=0.225\pi$。取 $A=45\,\mathrm{dB}$，
 \[
  \beta=0.5842(45-21)^{0.4}+0.07886(45-21)\approx3.97543,
  \quad M_0=\left\lceil\frac{45-8}{2.285(0.05\pi)}\right\rceil=104.

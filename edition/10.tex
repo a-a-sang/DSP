@@ -1,8 +1,8 @@
 实序列的 DFT 满足 $X[k]=X^*[(-k)\bmod N]$。反之，$x^*[n]$ 的 DFT 正是 $X^*[(-k)\bmod N]$。若上式成立，由 DFT 的唯一性可知 $x[n]=x^*[n]$。
 \one （1）\pivot{$X[0]=2,\ X[2]=0$ 均为实数，且 $X[1]=1+j=X^*[3]$}，故 $X[k]=X^*[(-k)\bmod4]$，即 $x[n]$ 为实序列。
 
-（2）由 IDFT 定义，$\displaystyle x[0]=\frac14\sum_{k=0}^3X[k]=\frac{2+(1+j)+0+(1-j)}4=1$。
-\two （1）设 $x[n]=a[n]+jb[n]$，其中 $a,b$ 为实序列。由 $X[k]=A[k]+jB[k]$ 及实序列的共轭对称性，
+（2）由 IDFT 定义，$\displaystyle \pivot{x[0]=\frac14\sum_{k=0}^3X[k]}=\frac{2+(1+j)+0+(1-j)}4=1$。
+\two （1）\pivot{设 $x[n]=a[n]+jb[n]$}，其中 $a,b$ 为实序列。由 $X[k]=A[k]+jB[k]$ 及实序列的共轭对称性，
 \eq{2jB[k]=X[k]-X^*[(-k)\bmod4]=0\quad\Rightarrow\quad b[n]=0.}
-（2）将四个正变换相加，利用复指数正交性，
+（2）\pivot{将四个正变换相加，利用复指数正交性}，
 \eq{4=\sum_{k=0}^3X[k]=\sum_{n=0}^3x[n]\sum_{k=0}^3W_4^{kn}=4x[0]\quad\Rightarrow\quad x[0]=1.}

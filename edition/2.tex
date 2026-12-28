@@ -17,7 +17,7 @@
 \draw[a,thick](-2,0)--(-2,.2)--(-1,.2)--(0,1)--(1,.2)--(2,.2)--(2,0);
 \end{scope}\end{scope}}
 \end{tikzpicture}\par}
-因为原谱为实偶函数，只需计算 $0<\omega<\pi$。此时 $\omega$ 落在原谱的斜边上，$\omega-2\pi$ 落在负频一侧的平台上。其余各项均为零，故
+因为原谱为实偶函数，只需计算 $0<\omega<\pi$。此时 \pivot{$\omega$ 落在原谱的斜边上，$\omega-2\pi$ 落在负频一侧的平台上}。其余各项均为零，故
 \[
  \X=10^4\left[1-\frac{1-0.2}{\pi}\omega+0.2\right]
  =12000-\frac{8000}{\pi}\omega .
@@ -35,7 +35,7 @@
 \node[above right] at (.5,2){$8000$};
 \node[above left] at (0,3){$12000$};
 \end{tikzpicture}\par}
-\two 将原图分成高为 $0.2$、宽为 $4\pi$ 的矩形和高为 $0.8$、宽为 $2\pi$ 的三角形（横轴已换为 $\omega$）。矩形每隔 $2\pi$ 复制一次，恰好有两层重叠。三角形则首尾相接。因此在一个主周期内
+\two 将原图分成高为 $0.2$、宽为 $4\pi$ 的矩形和高为 $0.8$、宽为 $2\pi$ 的三角形（横轴已换为 $\omega$）。\pivot{矩形每隔 $2\pi$ 复制一次，恰好有两层重叠。三角形则首尾相接}。因此在一个主周期内
 \[
  \X=\underbrace{10^4\times 2\times0.2}_{4000}
  +\underbrace{10^4\times0.8}_{8000}\left(1-\frac{|\omega|}{\pi}\right),\quad |\omega|\leq\pi .

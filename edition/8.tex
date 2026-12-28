@@ -1,4 +1,4 @@
-\one （1）由逆变换，$\displaystyle\int_{-\pi}^{\pi}X(e^{j\omega})\,d\omega=2\pi x[0]=-2\pi$。
+\one （1）由逆变换，$\displaystyle\int_{-\pi}^{\pi}X(e^{j\omega})\,d\omega=\pivot{2\pi x[0]}=-2\pi$。
 \par （2）乘 $e^{-2j\omega}$ 对应右移两点，再取频谱实部，即\pivot{取移位序列的共轭对称部分}。
 \[e^{-j2\omega}X(e^{j\omega})\longleftrightarrow x[n-2],\qquad y[n]=\frac{x[n-2]+x^*[-n-2]}2.\]
 \[\begin{array}{c|rrrrrrr} n&-3&-2&-1&0&1&2&3\\\hline
@@ -7,7 +7,7 @@ y[n]&-1&-1/2&1&2&1&-1/2&-1\end{array}\]
 其余各项均为零。
 \two （1）将各冲激变换得
 \par \eq{X=e^{3j\omega}+2e^{2j\omega}+e^{j\omega}-1-2e^{-j\omega}.}
-\par 非零整数次指数在整周期上积分为零，留下$\int_{-\pi}^{\pi}(-1)d\omega=-2\pi$。
+\par \pivot{非零整数次指数在整周期上积分为零}，留下$\int_{-\pi}^{\pi}(-1)d\omega=-2\pi$。
 \par （2）指数次数都减二后取实部，得
 \par \eq{\Re(e^{-2j\omega}X)=2+2\cos\omega-\cos2\omega-2\cos3\omega.}
-\par 由$\cos(r\omega)=(e^{jr\omega}+e^{-jr\omega})/2$，每项系数均分给$\pm r$。所以$y[0]=2,y[\pm1]=1,y[\pm2]=-1/2,y[\pm3]=-1$，其余为零。
+\par 由$\cos(r\omega)=(e^{jr\omega}+e^{-jr\omega})/2$，\pivot{每项系数均分给$\pm r$}。所以$y[0]=2,y[\pm1]=1,y[\pm2]=-1/2,y[\pm3]=-1$，其余为零。

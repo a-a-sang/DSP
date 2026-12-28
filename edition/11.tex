@@ -1,11 +1,11 @@
 以 $x=(a,b)$ 为例，末尾补零得到 $(a,b,0,0)$，中间插零得到 $(a,0,b,0)$。将插零后的序列与它延迟一点的序列相加，才得到 $(a,a,b,b)$。
 \one 记 $W_M=e^{-j2\pi/M}$。（1）后半段为零，所以只需对前$N$项求和。取偶数序号频点得
 \par \eq{X_{2N}[2k]=\sum_{n=0}^{N-1}x[n]W_{2N}^{2kn}=\sum_{n=0}^{N-1}x[n]W_N^{kn}=X_N[k],\quad 0\le k<N.}
-\par （2）把一对相邻样值的贡献合写，得
+\par （2）\pivot{把一对相邻样值的贡献合写}，得
 \par \eq{Y_{2N}[k]=\sum_{n=0}^{N-1}x[n](W_{2N}^{2kn}+W_{2N}^{(2n+1)k}).}
 \par 由 \pivot{$W_{2N}^{2kn}=W_N^{kn}$} 得 \eq{Y_{2N}[k]=(1+W_{2N}^k)X_N[k\bmod N].}
 由（1）知\par \eq{Y_{2N}[k]=(1+W_{2N}^k)X_{2N}[2(k\bmod N)],\quad 0\le k<2N.}
-\two （1）对同一 DTFT 取样，$\displaystyle\frac{2\pi r}{2N}=\frac{2\pi k}{N}\Rightarrow r=2k$，故 $X_N[k]=X_{2N}[2k]$。
+\two （1）\pivot{对同一 DTFT 取样}，$\displaystyle\frac{2\pi r}{2N}=\frac{2\pi k}{N}\Rightarrow r=2k$，故 $X_N[k]=X_{2N}[2k]$。
 
-（2）插零后频谱为 $X(e^{j2\omega})$。延迟一个采样周期再相加，在 $\omega=\pi k/N$ 处取样，得
+（2）\pivot{插零后频谱为 $X(e^{j2\omega})$。延迟一个采样周期再相加}，在 $\omega=\pi k/N$ 处取样，得
 \eq{Y_{2N}[k]=(1+e^{-j\pi k/N})X(e^{j2\pi k/N})=(1+W_{2N}^k)X_{2N}[(2k)\bmod(2N)].}

@@ -2,6 +2,6 @@
 \eq{\frac1{2\pi}\int_{-\pi}^{\pi}XY\,d\omega=(x*y)[0]=\sum_{m=-\infty}^{\infty}x[m]y[-m]=x[0]y[0].}
 \par 对两个因子分别用逆变换得到
 \par \eq{x[0]y[0]=\left(\frac1{2\pi}\int_{-\pi}^{\pi}X\,d\omega\right)\left(\frac1{2\pi}\int_{-\pi}^{\pi}Y\,d\omega\right).}
-\two 由因果性，两个正变换均从零求和。绝对值的二重和等于两个绝对和之积且有限，因而可交换积分与求和。左边等于
+\two 由因果性，\pivot{两个正变换均从零求和}。绝对值的二重和等于两个绝对和之积且有限，因而可交换积分与求和。左边等于
 \par \eq{\sum_{m=0}^{\infty}\sum_{r=0}^{\infty}x[m]y[r]\frac1{2\pi}\int_{-\pi}^{\pi}e^{-j(m+r)\omega}\,d\omega.}
-\par 当$m+r>0$时积分为零，当$m+r=0$时归一化积分为一，故左边为$x[0]y[0]$。右边第一个积分逐项保留$m=0$，第二个保留$r=0$，乘积也是$x[0]y[0]$，等式成立。
+\par \pivot{当$m+r>0$时积分为零}，当$m+r=0$时归一化积分为一，故左边为$x[0]y[0]$。右边第一个积分逐项保留$m=0$，第二个保留$r=0$，乘积也是$x[0]y[0]$，等式成立。

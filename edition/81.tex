@@ -1,4 +1,4 @@
-\one （1）利用理想低通频响的实偶性，
+\one （1）\pivot{利用理想低通频响的实偶性}，
 \[
  h_d[n]=\frac1{2\pi}\int_{-\pi/4}^{\pi/4}e^{jn\omega}\,d\omega
  =\frac1\pi\int_0^{\pi/4}\cos(n\omega)\,d\omega
@@ -20,12 +20,12 @@ IV & 反对称 & 奇 & $1$ & 高通、带通
 表中高通要求 $|H(-1)|\ne0$，低通要求 $|H(1)|\ne0$。若还指定去掉线性延迟后的响应为实数，则须选对称型，反对称型另有 $\pm\pi/2$ 相移。
 要求直流通过，排除 III、IV 型。II 型强制的 $H(-1)=0$ 正在阻带，I 型两个端点均不受限，故都可用。选 I 型，使移位量为整数，保留中心抽头。
 
-（3）由 $\omega_c\mp\Delta\omega/2$ 得 $\omega_p=0.20\pi,\ \omega_s=0.30\pi$。要求 $\delta_s\le10^{-61/20}\approx0.00089125$。
+（3）由 \pivot{$\omega_c\mp\Delta\omega/2$} 得 $\omega_p=0.20\pi,\ \omega_s=0.30\pi$。要求 $\delta_s\le10^{-61/20}\approx0.00089125$。
 \[
  \beta=0.1102(61-8.7)=5.76346,\quad
  M=\left\lceil\frac{61-8}{2.285(0.1\pi)}\right\rceil=74,\qquad N=75.
 \]
-（4）记 $t=n-37$，以零阶第一类修正贝塞尔函数 $I_0$ 表示 Kaiser 窗。两实偶因子移至同一中心，得
+（4）记 $t=n-37$，以零阶第一类修正贝塞尔函数 $I_0$ 表示 Kaiser 窗。\pivot{两实偶因子移至同一中心}，得
 \[
  h[n]=\begin{cases}
  \dfrac{\sin(\pi t/4)}{\pi t}

@@ -2,5 +2,5 @@
 \[\sum_{n=0}^\infty n|x[n]|\le\sum_{n=0}^\infty n|a|^n=\frac{|a|}{(1-|a|)^2}<\infty.\]
 故可逐项求导。\pivot{利用 DTFT 的周期性}，
 \[\int_{-\pi}^{\pi}Y(e^{j\omega})\,d\omega=X(e^{j\pi})-X(e^{-j\pi})=0.\]
-\two 由 $y[n]=-jnx[n]$，在逆变换中令 $n=0$，得
+\two \pivot{由 $y[n]=-jnx[n]$，在逆变换中令 $n=0$}，得
 \[\int_{-\pi}^{\pi}Y(e^{j\omega})\,d\omega=2\pi y[0]=0.\]

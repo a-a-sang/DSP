@@ -27,7 +27,7 @@ def artwork(chapters,tmp):
 
 def arrange(i,s):
     # Method order and all reasoning live in the exercise source.
-    assert s.count(r'\pivot{') == 1, i
+    assert r'\pivot{' in s, i
     s=tidy(s)
     assert len(re.findall(r'\\one\b',s))==1, i
     if not re.search(r'\\two\b',s):

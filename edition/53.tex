@@ -14,12 +14,12 @@
  0,&0.25\pi<|\omega|<0.3\pi .
  \end{cases}
 \]
-积分不随有限个频点的函数值改变，故仅凭上述输入、输出不能严格确定单频响应。按通常约定，设 $H$ 在 $\pm0.1\pi$ 处连续，则由邻域内的表达式得 $H(e^{\pm j0.1\pi})=\tfrac52e^{\mp j2\pi}=\tfrac52$，故
+积分不随有限个频点的函数值改变，故仅凭上述输入、输出不能严格确定单频响应。按通常约定，\pivot{设 $H$ 在 $\pm0.1\pi$ 处连续}，则由邻域内的表达式得 $H(e^{\pm j0.1\pi})=\tfrac52e^{\mp j2\pi}=\tfrac52$，故
 \[
  y_0[n]=\tfrac52\cos[0.1\pi(n-20)]=\tfrac52\cos(0.1\pi n).
 \]
 
-\par 也可把已知输入、输出写成余弦的叠加，
+\par 也可\pivot{把已知输入、输出写成余弦的叠加}，
 \[
  x[n]=\frac4\pi\int_0^{0.3\pi}\cos(\omega n)\,d\omega,\qquad
  y[n]=\frac{10}\pi\int_0^{0.25\pi}\cos[\omega(n-20)]\,d\omega.

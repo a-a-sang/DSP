@@ -3,11 +3,11 @@
 \par （2）记$x_n=x[n],X_k=X[k]$。下图先按行右乘$F$，逐点乘旋转矩阵后按列左乘$F$，输入矩阵第 $b$ 行第 $a$ 列为 $x[3a+b]$，输出矩阵第 $c$ 行第 $d$ 列为 $X[3c+d]$，均由零起算。
 \par \eq{F=\begin{pmatrix}1&1&1\\1&W_3&W_3^2\\1&W_3^2&W_3\end{pmatrix},\qquad D=\begin{pmatrix}1&1&1\\1&W_9&W_9^2\\1&W_9^2&W_9^4\end{pmatrix}.}
 \par \eq{\begin{pmatrix}x_0&x_3&x_6\\x_1&x_4&x_7\\x_2&x_5&x_8\end{pmatrix}\xrightarrow{\times F}A\xrightarrow{\odot D}B\xrightarrow{FB}\begin{pmatrix}X_0&X_1&X_2\\X_3&X_4&X_5\\X_6&X_7&X_8\end{pmatrix}.}
-\par （3）前后两级各含三个三点蝶形，每个蝶形按矩阵 $F$ 需 4 次非平凡复乘。级间仅 $b,d$ 均非零时需乘权，分别为 $W_9,W_9^2,W_9^2,W_9^4$。故$6\times4+4=28$次。
-\par （4）补 $16-9=7$ 个零。分裂基 FFT 含一个半长变换和两个四分之一长变换，除去乘 $\pm1,\pm j$，复乘次数为
+\par （3）前后两级各含三个三点蝶形，每个蝶形按矩阵 $F$ 需 4 次非平凡复乘。\pivot{级间仅 $b,d$ 均非零时需乘权}，分别为 $W_9,W_9^2,W_9^2,W_9^4$。故$6\times4+4=28$次。
+\par （4）补 $16-9=7$ 个零。\pivot{分裂基 FFT 含一个半长变换和两个四分之一长变换}，除去乘 $\pm1,\pm j$，复乘次数为
 \eq{C(N)=C(N/2)+2C(N/4)+2(N/4-1),\quad C(2)=C(4)=0.}
 故 $C(8)=2,\ C(16)=2+2\times0+2(4-1)=8$，少 $28-8=20$ 次。两种长度的频率采样点重合须有 $k/9=l/16$，即 $16k=9l$。因 $9,16$ 互素，故只有直流点重合。
-\two （1）令$w=e^{-j2\pi/9},u=w^3$。取出$n=b,b+3,b+6$三项，贡献为$w^{bk}(x[b]+u^kx[b+3]+u^{2k}x[b+6])$。括号对$k$以3为周期，记为$A_b[k\bmod3]$。令$k=d+3c$，则
+\two （1）令$w=e^{-j2\pi/9},u=w^3$。取出$n=b,b+3,b+6$三项，贡献为$w^{bk}(x[b]+u^kx[b+3]+u^{2k}x[b+6])$。\pivot{括号对$k$以3为周期}，记为$A_b[k\bmod3]$。令$k=d+3c$，则
 \par \eq{X[d+3c]=A_0[d]+u^cw^dA_1[d]+u^{2c}w^{2d}A_2[d].}
 \par （2）把每个三点蝶形展开为$T(a,b,c)=(a+b+c,a+ub+u^2c,a+u^2b+uc)$。以下三进三出连线中$a_d,b_d,c_d$分别为三组输出。
 \par \eq{(x[r],x[r+3],x[r+6])\xrightarrow{T}\begin{cases}(a_0,a_1,a_2)&r=0\\(b_0,b_1,b_2)&r=1\\(c_0,c_1,c_2)&r=2\end{cases}}

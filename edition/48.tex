@@ -8,7 +8,7 @@
 
 （2）设实际采样 $M$ 点。矩形窗的频谱为
 \eq{W(e^{j\omega})=\sum_{n=0}^{M-1}e^{-j\omega n}=e^{-j\omega(M-1)/2}\frac{\sin(M\omega/2)}{\sin(\omega/2)}.}
-中心至第一个零点的距离为 $2\pi/M$，对应 $f_s/M$ Hz。按半主瓣宽度判据，
+\pivot{中心至第一个零点的距离为 $2\pi/M$}，对应 $f_s/M$ Hz。按半主瓣宽度判据，
 \eq{\frac{5000}{M}\le1022-1002=20\quad\Rightarrow\quad M_{\min}=250,\qquad T_{\rm obs}=\frac{250}{5000}=0.05\,{\rm s}.}
 若保留全部数据，$N\ge M$，故最少作 $250$ 点 DFT。
 
@@ -24,6 +24,6 @@
 \]
 故这两个频率不补零也满足要求。
 
-若要求对任意频率均保证误差不超过 $2$ Hz，则
+\pivot{若要求对任意频率均保证误差不超过 $2$ Hz}，则
 \eq{\frac{\Delta f}{2}=\frac{5000}{2N}\le2\quad\Rightarrow\quad\boxed{N_{\min}=1250,\qquad N-M=1000.}}
 在原记录后补 $1000$ 个零即可。此时 $1002/4=250.5,\ 1022/4=255.5$，两频率均处于相邻采样点的正中，误差恰为 $2$ Hz。

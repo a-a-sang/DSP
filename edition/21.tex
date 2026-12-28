@@ -2,8 +2,8 @@
 \eq{\widehat x[n]=\begin{cases}x[n+M],&0\le n<M,\\x[n-M],&M\le n<N\end{cases}=\pivot{x[((n-M))_N]}.}
 故\par \eq{\widehat X[k]=e^{-j2\pi k(N/2)/N}X[k]=(-1)^kX[k],\qquad 0\le k<N.}
 \par 即偶数频点原值不变，奇数频点变号。
-\two 记$W_N=e^{-j2\pi/N}$。在原变换与交换后的变换中，都把后半段下标改写成$n+N/2$。因$W_N^{kN/2}=(-1)^k$，有
+\two 记$W_N=e^{-j2\pi/N}$。在原变换与交换后的变换中，都把后半段下标改写成$n+N/2$。因\pivot{$W_N^{kN/2}=(-1)^k$}，有
 \par \eq{X[k]=\sum_{n=0}^{N/2-1}\bigl(x[n]+(-1)^kx[n+N/2]\bigr)W_N^{nk},}
 \par \eq{\widehat X[k]=\sum_{n=0}^{N/2-1}\bigl(x[n+N/2]+(-1)^kx[n]\bigr)W_N^{nk}.}
 \par 两式比较，$0\le r<N/2$ 时有\par \eq{\widehat X[2r]=X[2r],\qquad \widehat X[2r+1]=-X[2r+1].}
-\three 把输入拆成两半相加的分量与两半相减的分量，即 $x_\pm[n]=(x[n]\pm x[(n+N/2)\bmod N])/2$。由上面的分组公式，$x_+[n+N/2]=x_+[n]$ 使奇数序号频点的两项抵消；$x_-[n+N/2]=-x_-[n]$ 使偶数序号频点的两项抵消。交换操作把 $x_++x_-$ 变为 $x_+-x_-$，故只翻转奇数序号频点的符号。
+\three \pivot{把输入拆成两半相加的分量与两半相减的分量}，即 $x_\pm[n]=(x[n]\pm x[(n+N/2)\bmod N])/2$。由上面的分组公式，$x_+[n+N/2]=x_+[n]$ 使奇数序号频点的两项抵消；$x_-[n+N/2]=-x_-[n]$ 使偶数序号频点的两项抵消。交换操作把 $x_++x_-$ 变为 $x_+-x_-$，故只翻转奇数序号频点的符号。

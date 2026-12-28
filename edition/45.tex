@@ -1,5 +1,5 @@
 低通采样要求 $f_s\ge2f_{\max}$。矩形窗频谱的主瓣半宽为 $2\pi/M$，折合 $f_s/M$ Hz。
-\one （1）由 $f_{\max}\le f_s-f_{\max}$，按题给临界约定取
+\one （1）由 \pivot{$f_{\max}\le f_s-f_{\max}$}，按题给临界约定取
 \[
  f_s=2\cdot2000=4000\,\mathrm{Hz},\qquad T_s=0.25\,\mathrm{ms}.
 \]
@@ -13,5 +13,5 @@
 （3）\eq{M_{\min}=4000\times0.2=800,\qquad 2^9<800\le2^{10}\quad\Rightarrow\quad N_{\min}=1024.}
 末尾补 $1024-800=224$ 个零，频率采样间隔为 $4000/1024=3.90625$ Hz。补零仅使频率采样点加密，并未改变由观测时长决定的 5 Hz 分辨率。
 \two 将采样和分辨率条件联立，
-\eq{2f_{\max}\le f_s\le5M\quad\Rightarrow\quad4000\le5M\quad\Rightarrow\quad M\ge800.}
+\eq{\pivot{2f_{\max}\le f_s\le5M}\quad\Rightarrow\quad4000\le5M\quad\Rightarrow\quad M\ge800.}
 取 $M=800$ 时只能取 $f_s=4000$ Hz。若取 $M=512$，则 $f_s\le2560$ Hz，与采样条件矛盾。

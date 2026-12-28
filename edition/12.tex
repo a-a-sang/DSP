@@ -6,6 +6,6 @@
 三实参数均可任取，故不能唯一恢复。即使给出 $x[0]$，由 $32x[0]=\sum_k X[k]$ 也只能确定 $2a+c$。
 \two 设两组实序列的已知频谱相同。差谱满足 $\Delta X[k]=\Delta X^*[(-k)\bmod32]$，故
 \eq{\Delta X[30]=\Delta X[26]=\Delta X[12]=0\quad\Rightarrow\quad \Delta X[2]=\Delta X[6]=\Delta X[20]=0.}
-而在时域叠加实序列 $\Delta x[n]=\cos(2\pi\cdot7n/32)+(-1)^n$，由复指数正交性，
+而\pivot{在时域叠加实序列 $\Delta x[n]=\cos(2\pi\cdot7n/32)+(-1)^n$}，由复指数正交性，
 \eq{\Delta X[k]=16\delta[k-7]+16\delta[k-25]+32\delta[k-16],\qquad 0\le k<32.}
 已知频谱均不变，故 $7,25,16$ 三点无法唯一确定。

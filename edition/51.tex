@@ -4,12 +4,12 @@ X^{(2)}[k]=\sum_{n=0}^{N-1}x[n+M]W_N^{kn}=W_N^{-kM}\sum_{l=M}^{N+M-1}x[l]W_N^{kl
 \]
 原窗移出前 $M$ 点，末尾移入 $M$ 点。因 $W_N^{k(N+r)}=W_N^{kr}$，
 \[X^{(2)}[k]=W_N^{-kM}\left[X^{(1)}[k]+\sum_{r=0}^{M-1}(x[N+r]-x[r])W_N^{kr}\right].\]
-\two 将旧窗先循环左移 $M$ 位，所得频谱为 $W_N^{-kM}X^{(1)}[k]$。末尾 $M$ 项仍为原窗的前 $M$ 项，故在位置 $N-M+r$ 加上 $x[N+r]-x[r]$。它在频域的贡献为
+\two 将旧窗先循环左移 $M$ 位，所得频谱为 $W_N^{-kM}X^{(1)}[k]$。末尾 $M$ 项仍为原窗的前 $M$ 项，故\pivot{在位置 $N-M+r$ 加上 $x[N+r]-x[r]$}。它在频域的贡献为
 \[
  (x[N+r]-x[r])W_N^{k(N-M+r)}=W_N^{-kM}(x[N+r]-x[r])W_N^{kr}.
 \]
 对 $r$ 求和，再加上已循环左移的旧窗频谱，即得（1）。
-\par \textbf{（2）两种推导共用的运算量计算}　修正项只有 $M$ 项。为使用 $M$ 点 FFT，利用 $W_N^{N/M}=W_M$，令 $k=q+sN/M$，其中 $0\le q<N/M$，$0\le s<M$。于是
+\par \textbf{（2）两种推导共用的运算量计算}　修正项只有 $M$ 项。为使用 $M$ 点 FFT，\pivot{利用 $W_N^{N/M}=W_M$，令 $k=q+sN/M$}，其中 $0\le q<N/M$，$0\le s<M$。于是
 \[
  W_N^{kr}=W_N^{(q+sN/M)r}=W_N^{qr}(W_N^{N/M})^{sr}
  = W_N^{qr} W_M^{sr}.

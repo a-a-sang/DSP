@@ -1,8 +1,6 @@
 """Reflow the answer sources and recover embedded figures from the original vector editions."""
 from pathlib import Path
 import re,fitz,subprocess
-from windows import results
-from window_details import wt
 
 def tidy(s):
     return re.sub(r'\\citep\{[^}]*\}',r'\\par ',s).replace(r'\textbf{复习}\quad','').replace('按课件 09 第 35 至 37 页计算。','').replace('按课件从','从').replace('课件第 06 讲第 9 页','课堂例题').replace('课件 09 第 35 至 37 页','窗函数公式').replace('另解','法二')
@@ -36,7 +34,7 @@ def arrange(i,s):
         s=s.replace(r'\one',r'\solved',1)
     return s.replace(r'\textbf{（',r'\textbf{\color{a}（')
 
-def render(chapters,tmp,boxes,knowledge,charts,deep):
+def render(chapters,tmp,boxes,charts):
     pre=Path('round.tex').read_text().split('记 $W_{2N}')[0]
     pre=pre.replace('paperwidth=510bp,paperheight=1300bp,margin=10bp','a4paper,left=52.64bp,right=52.64bp,top=39bp,bottom=39bp').replace(r'\usepackage{fontspec',r'\usepackage{needspace,fontspec')
     pre+=r'''
@@ -62,13 +60,11 @@ def render(chapters,tmp,boxes,knowledge,charts,deep):
 \renewcommand{\three}{\method{法三}}
 '''
     from worked import load
-    explanations,_=load()
-    bridges=dict(row.split('|',1) for row in Path('worked/bridges.tex').read_text().splitlines())
-    assert bridges.keys() <= explanations.keys()
-    shortcuts={k:v for k,_,v in (row.split('|',2) for row in Path('shortcuts.txt').read_text().splitlines())}
+    hints, variants = load()
     images=artwork(chapters,tmp)
-    windows={}
-    for row in results():windows[row[0]]=windows.get(row[0],'')+r'\par '+tidy(wt(row))
+    # These questions now contain their own diagrams next to the derivation.
+    for number in (119, 133, 134):
+        images.pop(number, None)
     thirds={}
     for f in ('angles3','angles4','focus','views'):
         for block in re.split(r'\\(?:newpage|medskip)',Path(f+'.tex').read_text()):
@@ -84,24 +80,35 @@ def render(chapters,tmp,boxes,knowledge,charts,deep):
         # Keep subquestion numbers with the method, without sharing the first line of reasoning.
         s=re.sub(r'\\textbf\{\\color\{a\}(（\d）)\}\\one\b',r'\\one \\textbf{\\color{a}\1}\\quad ',s)
         mark=r'\one' if r'\two' in s else r'\solved'
-        tip=explanations[code]
-        formula=bridges.get(code,shortcuts[code])
-        # Avoid repeating conclusions already derived in the rewritten hints.
-        repeated = {'2-2','2-4','4-2','4-18','6-3','6-9','7-5','7-6','9-4','12-3'}
-        if code not in repeated and '$' in formula and formula not in tip:
-            tip+=r'\par '+formula
-        s=s.replace(mark,mark+r' {\color{extra}\textbf{提示}\quad '+tip+r'\par} ',1)
-        # Keep the solution sequence together, with diagrams and extensions after it.
-        if code in thirds:
+        if code in thirds and mark==r'\one' and r'\three' not in s:
             s+='\n'+thirds[code]
         if i in images:
-            if i==28: # The first solution explicitly introduces the matrix diagram.
-                s=s.replace(r'\two ','\n'+images[i]+'\n'+r'\two ',1)
+            figure = '\n'+images[i]+'\n'
+            if i==30:
+                figure=figure.replace('478bp','389bp')
+            if i==131:
+                figure=figure.replace('478bp','448bp')
+            if i in (5,22,28,29,30,123,131,135) and r'\two' in s:
+                s=s.replace(r'\two',figure+r'\two',1)
+            elif i==11:
+                s=s.replace(mark,figure+mark,1)
             else:
-                s+='\n'+images[i]+'\n'
-        reserve=''
+                s+=figure
         s=re.sub(r'第(\d{2,3})题',lambda m:'第 '+titles[int(m[1])-1].split()[0]+' 题',s)
-        parts.extend([r'\clearpage\begingroup\label{q'+str(i)+r'}\vspace*{'+str(h+1)+'bp}',reserve,r'\par{\color{extra}'+knowledge[i-1]+r'\par}',r'\par '+charts.get(code,''),r'\par '+s,r'{\color{extra}'+windows.get(i,'')+r'\par}' if i in windows else '',r'\par\Needspace{'+('230' if i==118 else '240' if i==113 else '44')+r'bp}\color{extra}{\color{note}\textbf{进一步讨论　'+code+r'}}\quad '+deep[code],r'\par\endgroup'])
+        intro, method, answer = s.partition(mark)
+        assert method, code
+        parts.extend([
+            r'\clearpage\begingroup\label{q'+str(i)+r'}\vspace*{'+str(h+1)+'bp}',
+            # Tighten only inter-line and display spacing when a short comparison
+            # would otherwise occupy a separate sheet. Keep the original type size.
+            (r'\fontsize{10.5}{14.4}\selectfont\parskip=1pt\abovedisplayskip=3pt'
+             r'\belowdisplayskip=3pt\abovedisplayshortskip=2pt\belowdisplayshortskip=2pt'
+             if i in (30,31,80,100,102,118,120,123,131) else ''),
+            r'\par{\color{extra}\textbf{提示　'+code+r'}\quad '+hints[code]+r'\par}',
+            r'\par '+charts.get(code,''),
+            intro, method+answer,
+            r'\par\smallskip\noindent\begin{minipage}{\linewidth}\color{extra}\textbf{变式　'
+            +code+r'}\quad '+variants[code]+r'\end{minipage}\par\endgroup'])
     parts.append(r'\end{document}')
     (tmp/'body.tex').write_text('\n'.join(parts))
     subprocess.run(['xelatex','-no-shell-escape','-interaction=nonstopmode','-halt-on-error','body.tex'],cwd=tmp,stdout=subprocess.DEVNULL,check=True)

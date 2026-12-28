@@ -4,8 +4,9 @@ import fitz, re
 from pathlib import Path
 from collections import Counter
 d=fitz.open('DSP-openbook.pdf')
-tips={k:(method,s) for k,method,s in (row.split('|',2) for row in Path('shortcuts.txt').read_text().splitlines())}
-rows=['# 135 题检索','', '页码为当前合订本的 PDF 页码。提示栏列出各题的主要条件或计算方法，仅适用于所列条件。点击合订本中的知识总结即可跳到相应专题。','']
+tips={k:('提示',s) for path in Path('worked').glob('core*.tex')
+      for k,s,_ in (row.split('|',2) for row in path.read_text().splitlines())}
+rows=['# 135 题检索','', '页码为当前合订本的 PDF 页码。提示栏列出各题的主要条件或计算方法，仅适用于所列条件。点击合订本中的提示即可跳到相应专题。','']
 entries=[]
 for level,t,n in d.get_toc():
     if level==1 and n>2:
@@ -16,13 +17,13 @@ for level,t,n in d.get_toc():
     v='—'
     if k in tips:
         method,tip=tips[k]
-        assert '知识总结' in d[n-1].get_text(),k
+        assert '提示' in d[n-1].get_text(),k
         v=tip.replace('|',r'\|')
     rows.append(f'{k} | {n} | {len(d)+dest(k)} | {title} | {v}')
 assert len(entries)==135 and set(tips)<=dict(entries).keys()
 for j,(key,start) in enumerate(entries):
     stop=entries[j+1][1] if j+1<len(entries) else len(d)+1
-    body=''.join(d[n-1].get_text() for n in range(start,stop)).split('进一步讨论')[0]
+    body=''.join(d[n-1].get_text() for n in range(start,stop)).split('变式')[0]
     single = r'\two' not in Path(f'edition/{j+1}.tex').read_text()
     assert body.count('法一：快解')==int(not single) and '快解·' not in body,key
     if not single:assert body.index('法二')>body.index('法一：快解'),key
@@ -39,6 +40,13 @@ toc=d.get_toc()
 d.insert_pdf(guide)
 toc.append([1,'按题型查解法',base+1])
 toc.extend([2,t,base+n] for _,t,n in guide.get_toc())
+summary=fitz.open('study/DSP-summary.pdf')
+assert len(summary)==6 and len(summary.get_toc())==12
+unnumber(summary)
+summary_start=len(d)
+d.insert_pdf(summary)
+toc.append([1,'十二专题公式与判据',summary_start+1])
+toc.extend([2,t,summary_start+n] for _,t,n in summary.get_toc())
 exam=fitz.open('study/DSP-exam.pdf')
 unnumber(exam)
 exam_start=len(d)
@@ -59,7 +67,7 @@ for page in range(1,4):
 assert len(d[base].get_links())==19
 for k,n in entries:
     p=d[n-1]
-    goto(p,p.search_for('知识总结')[0],base+dest(k))
+    goto(p,p.search_for('提示')[0],base+dest(k))
 positions=dict(entries)
 for i in range(base+1,len(d)):
     p=d[i]
@@ -75,7 +83,7 @@ from folios import number
 number(d,base)
 d.save('study/DSP-print.pdf',garbage=3,deflate=True)
 final=fitz.open('study/DSP-print.pdf')
-assert len(final)==base+len(guide)+len(exam)
+assert len(final)==base+len(guide)+len(summary)+len(exam)
 assert len({link['page'] for p in range(1,4) for link in final[p].get_links() if link["page"]<base})==135
 
 assert all(any(l.get("page")==base+dest(k)-1 for l in final[n-1].get_links()) for k,n in entries)
@@ -103,5 +111,5 @@ def booklet(chapter,name,sections):
     book.save(f'study/DSP-{name}.pdf',garbage=4,deflate=True)
     print(name,len(book))
 assert len(exam)==34
-booklet(11,'fixed',[(guide,20,23),(guide,31,33),(exam,27,30)])
-booklet(12,'rates',[(guide,24,27),(guide,37,37),(exam,31,34)])
+booklet(11,'fixed',[(guide,20,23),(guide,31,33),(summary,6,6),(exam,27,30)])
+booklet(12,'rates',[(guide,24,27),(guide,37,37),(summary,6,6),(exam,31,34)])

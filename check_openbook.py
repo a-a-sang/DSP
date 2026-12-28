@@ -12,9 +12,9 @@ norm=lambda s: ''.join(s.split()).replace('‑','-')
 for i,(code,n) in enumerate(zip(codes,links)):
     k,r=boxes[code]
     assert norm(original[k].get_text(clip=r)) in norm(text[n]),code
-    assert '知识总结'+code in norm(text[n]),code
+    assert '提示'+code in norm(text[n]),code
     stop=links[i+1] if i<134 else len(doc)
-    assert '进一步讨论'+code in norm(''.join(text[n:stop])), code
+    assert '进一步讨论' not in text[n], code
     assert "变式"+code in norm("".join(text[n:stop])),code
 for p in doc:
     pix=p.get_pixmap(matrix=fitz.Matrix(.6,.6),colorspace=fitz.csGRAY)
@@ -31,7 +31,7 @@ for code,n in zip(codes,links):
     k,r=boxes[code]
     page=original[k]
     full=fitz.Rect(0,r.y0,page.rect.width,r.y1)
-    assert norm(page.get_text(clip=full))==norm(text[n].split('知识总结')[0]),code
+    assert norm(page.get_text(clip=full))==norm(text[n].split('提示')[0]),code
     px=page.get_pixmap(clip=full,matrix=fitz.Matrix(2,2),colorspace=fitz.csGRAY)
     ys,xs=np.where(np.frombuffer(px.samples,np.uint8).reshape(px.height,-1)<230)
     assert xs.min()>2*r.x0 and xs.max()<2*r.x1-1 and ys.min()>0 and ys.max()<px.height-1,code

@@ -1,0 +1,189 @@
+\topic{01　数字频谱分析　采样、截窗与频率采样}
+\q{1-3、4-28　先判混叠}对实余弦取 $f_a=\min_{\ell\in\mathbb Z}|f-\ell f_s|$。对于带通信号，还须把整个正频带放在同一折叠区间。允许端点相接时，
+\[
+mf_s/2\le f_L<f_H\le(m+1)f_s/2.
+\]
+宽度 $B=f_H-f_L$ 只能给出 $f_s\ge2B$。若折叠后相位也有要求，须同时跟踪正、负频率，不能对复指数直接取绝对值。
+\q{4-19、4-24、4-29　再判能否分辨}实采 $M$ 点、作 $N\ge M$ 点 DFT。只对频率采样，不改变窗函数时，补零只影响后两项。
+\begin{center}\begin{tabular}{lll}\toprule
+量 & 计算式 & 适用条件\\\midrule
+记录长度 & $M/f_s$ & 以窗长计\\
+中心到首零距离 & $f_s/M$ & 矩形窗，海明窗约为其两倍\\
+频率采样间隔 & $f_s/N$ & 不等于两谱峰的分辨限\\
+最近频点误差上界 & $f_s/(2N)$ & 任意频率，不包含谱峰偏移\\\bottomrule
+\end{tabular}\end{center}
+设 $W$ 为窗谱，$\omega_k=2\pi k/N$。每个余弦 $A\cos(\omega_0n+\phi)$ 对第 $k$ 点的贡献为
+\[
+\tfrac A2[e^{j\phi}W(\omega_k-\omega_0)+e^{-j\phi}W(\omega_k+\omega_0)].
+\]
+4-19 中只取 160 Hz 时第 20、21 点幅度分别为 21.48、19.26。将四项的复频谱相加后再取模，得 19.90、20.51，较大的频点发生变化。
+\medskip\hrule\medskip
+\topic{02　DTFT 积分　先确定被积函数对应的序列}
+记 $\langle F\rangle=(2\pi)^{-1}\int_{-\pi}^{\pi}F(\omega)\,d\omega$。由 $\langle e^{jm\omega}\rangle=\delta[m]$ 得
+\begin{center}\begin{tabular}{lll}\toprule
+被积式 & 保留的项 & 结果\\\midrule
+$Xe^{jm\omega}$ & $n=m$ & $x[m]$\\
+$XY$ & $n+r=0$ & $\sum_n x[n]y[-n]$\\
+$XY^*$ & $n-r=0$ & $\sum_n x[n]y^*[n]$\\
+$|X|^2$ & 同序号项 & $\sum_n|x[n]|^2$\\
+$|X'|^2$ & $X'\leftrightarrow-jnx[n]$ & $\sum_n n^2|x[n]|^2$\\\bottomrule
+\end{tabular}\end{center}
+\q{2-1、2-3、2-6}若 $X$ 连续可微，$\langle X'\rangle=0$ 来自周期端点相等。若求导后再取模平方，则不能用端点相减。题中若没有归一化因子，表中结果还应乘 $2\pi$。
+\newpage
+\topic{03　DFT 对称性　由已知频点判断能否恢复}
+\q{3-1、3-3}实序列满足 $X[(-k)\bmod N]=X^*[k]$。由逆变换把互为共轭的两项合并，每对对 $x[n]$ 的贡献为
+\[
+\frac{2}{N}\operatorname{Re}\{X[k]e^{j2\pi kn/N}\}
+=\frac2N\left(a\cos\frac{2\pi kn}{N}-b\sin\frac{2\pi kn}{N}\right),\quad X[k]=a+jb.
+\]
+\begin{center}\begin{tabular}{lll}\toprule
+缺失情况 & 未知实参数个数 & 可用条件\\\midrule
+一对仅缺一项 & 0 & 取另一项的共轭\\
+一对全缺 & 2 & 用已知时域样值列两个独立方程\\
+直流点缺失 & 1 & 已知全部样值之和即可确定\\
+偶数长度的 $N/2$ 点缺失 & 1 & 已知交替和即可确定\\\bottomrule
+\end{tabular}\end{center}
+在 3-3 中，$X[2],X[6],X[20]$ 可由 $X[30],X[26],X[12]$ 恢复。余下的 $X[7],X[25],X[16]$ 共含三个实参数。例如只给 $x[0],x[16]$，两个正弦项都为零，仍不能确定 $X[7]$ 的虚部。一般须检查实系数矩阵是否满列秩。
+\medskip\hrule\medskip
+\topic{04　FFT 特殊结构　从所求频点选择蝶形}
+令 $N=2M$，$W_N=e^{-j2\pi/N}$。在 DFT 定义中将后半段序号改为 $n+M$，由 $W_N^{kM}=(-1)^k$ 得
+\[
+X[k]=\sum_{n=0}^{M-1}\left(x[n]+(-1)^kx[n+M]\right)W_N^{kn}.
+\]
+\begin{center}\begin{tabular}{ll}\toprule
+已知条件 & 第一步与理由\\\midrule
+奇偶样值交织 & DIT 分别求偶、奇序列的 $M$ 点 DFT\\
+只求偶频或奇频 & DIF 前后半段求和，或作差后乘 $W_N^n$\\
+两半相同或互为相反数 & 分别有奇频或偶频为零\\
+仅保留偶或奇下标样值 & 频谱为 $(X[k]\pm X[k+M])/2$\\
+两组实序列合成 $z=x+jy$ & 利用 $Z[k]$ 与 $Z^*[(-k)\bmod N]$ 的和差\\
+已知蝶形两输出 $u,v$ & 若 $u=A+wB,v=A-wB$，则 $B=(u-v)/(2w)$\\
+给出端口号 & 区分原序号和存储地址，再作定长二进制倒位\\\bottomrule
+\end{tabular}\end{center}
+\q{3-7 与 4-7}若保留原序号、偶频置零，逆变换为 $y[n]=(x[n]-x[(n+M)\bmod N])/2$。若把奇频按顺序重排后作 $M$ 点 IDFT，则 $x_1[n]=2W_N^ny[n]$。倍数来自逆变换长度，旋转因子来自奇频的起始偏移。
+\newpage
+\topic{05　快速卷积　输入分段与输出拼接}
+设输入长 $P$、滤波器长 $M$、FFT 长 $N\ge M$，取最大步长 $L=N-M+1$。要求完整线性卷积，输出下标为 $0,\ldots,P+M-2$。
+\begin{center}\begin{tabular}{lll}\toprule
+比较项 & 重叠相加法 OLA & 重叠保留法 OLS\\\midrule
+每段输入 & $L$ 个新样值，末尾补零 & $M-1$ 个旧样值和 $L$ 个新样值\\
+依据 & 每段线性卷积长不超过 $N$ & 序号 $i\ge M-1$ 时无循环混叠\\
+每段输出 & 平移 $rL$ 后逐点相加 & 舍去前 $M-1$ 点，其余顺次拼接\\
+IFFT 次数 $B$ & $\lceil P/L\rceil$ & $\lceil(P+M-1)/L\rceil$\\
+末段 & 保留最后一个输入的响应 & 必要时继续补零至输出完整\\\bottomrule
+\end{tabular}\end{center}
+\q{4-13、4-17}取 $P=2000,M=49,N=128$，得 $L=80$。第 $r$ 段从零计数。相加法第 24 段可输出至 $24\cdot80+127=2047$；保留法第 24 段只输出至 $24\cdot80+79=1999$，故分别需要 25 和 26 次 IFFT。
+\begin{center}\begin{tikzpicture}[x=.072cm,y=.65cm,font=\small]
+\foreach \y/\lab in {2/OLA 第 24 段,1/OLS 第 24 段,0/OLS 第 25 段}{
+\node[anchor=east] at(-2,\y){\lab};}
+\foreach \y/\l/\r/\v in {2/0/128/1920 至 2047,1/0/80/1920 至 1999,0/80/128/2000 至 2047}{
+\draw[a,fill=a!8](\l,\y-.4)rectangle(\r,\y+.4)node[midway]{\v};}
+\draw[dashed,b](80,-.45)--(80,2.5);
+\end{tikzpicture}\end{center}
+\q{4-12、4-14、4-18}若滤波器频谱未预存，须另作一次 FFT。按每个基二蝶形计一次复乘，单次变换复乘数 $C=(N/2)\log_2N$，共 $(2B+1)C+BN$ 次，归一化单列。
+\medskip\hrule\medskip
+\topic{06　最小相位与全通　先区分系统函数与幅度}
+\q{6-8 至 6-16}固定有理式时，改变收敛域只改变序列的左右支撑。稳定要求收敛域含单位圆，因果要求在最外极点之外。若允许等幅替换，利用
+\[
+ |1-ae^{-j\omega}|=|a|\left|1-\frac{e^{-j\omega}}{a^*}\right|.
+\]
+将圆外零点反射至 $1/a^*$ 后，增益乘 $|a|$；反射圆外极点时增益除以 $|a|$。单位圆上的零点不能由反射消除，因果稳定逆系统此时不存在。
+\q{10-1　由功率谱求谱因子}若输入为单位方差白噪声，$S_y=|H|^2$。例如 $1.25-\cos\omega=|1-0.5e^{-j\omega}|^2$。外零点解 $0.5-z^{-1}$ 也满足该式，但逆系统不可能既因果又稳定。要求严格分解时还须核验 $H_{\min}A=H$，纯延迟归入全通因子。
+\newpage
+\topic{07　四类线性相位 FIR　由相位和端点选择长度}
+设实系数 $h[n]=\varepsilon h[M-n]$，支撑从 0 到 $M$，长度 $N=M+1$。反序求和得 $H(z)=\varepsilon z^{-M}H(z^{-1})$。分别取 $z=\pm1$，
+\[
+(1-\varepsilon)H(1)=0,\qquad [1-\varepsilon(-1)^M]H(-1)=0.
+\]
+\begin{center}\begin{tabular}{lllll}\toprule
+类型 & 对称性 & 阶数、长度 & 强制为零的频率 & 群延迟\\\midrule
+I & 对称 & 偶阶、奇长 & 无 & 整数\\
+II & 对称 & 奇阶、偶长 & $\pi$ & 半整数\\
+III & 反对称 & 偶阶、奇长 & $0,\pi$ & 整数\\
+IV & 反对称 & 奇阶、偶长 & $0$ & 半整数\\\bottomrule
+\end{tabular}\end{center}
+\q{7-10、7-14}关于中心 $M/2$ 配对，对称序列产生余弦和，反对称序列产生乘有 $j$ 的正弦和。因此先看去掉线性相位后要求实响应还是纯虚响应，再排除通带内有强制零点的类型。
+\begin{center}\begin{tabular}{lcccc}\toprule
+设计要求 & I & II & III & IV\\\midrule
+普通低通、普通带通 & 可 & 可 & 否 & 否\\
+普通高通、普通带阻 & 可 & 否 & 否 & 否\\
+带通希尔伯特变换器 & 否 & 否 & 可 & 可\\
+高通希尔伯特变换器、微分器（$\pi$ 端非零） & 否 & 否 & 否 & 可\\\bottomrule
+\end{tabular}\end{center}
+若只给出幅度模值，表中关于实响应和纯虚响应的约束未必成立。群延迟也只在频响非零且相位可微处讨论。
+\medskip\hrule\medskip
+\topic{08　补全零点　哪些根重合，哪些条件仍然缺少}
+\q{7-1、7-3、7-4}由实系数和反序关系，非零根 $a$ 对应 $a^*,1/a,1/a^*$。对同一组已知根先去除重复位置，再按已知重数计数。实根只需补倒数，单位圆上的非实根只需补共轭，$\pm1$ 自身即为倒数。
+\[
+0.8e^{j3\pi/4}\ \Longrightarrow\ \{0.8e^{\pm j3\pi/4},\ 1.25e^{\pm j3\pi/4}\}.
+\]
+若首个非零样值在 $d$，末个在 $M$，则 $z^MH(z)$ 的次数为 $M-d$。故原点极点的重数只能确定末项位置。7-4 的六个非端点根若配 III 型，再补 $\pm1$；若在七阶 IV 型前加一拍延迟，只需再补 $1$。二者都有八重原点极点。求系统函数还须利用增益条件确定比例常数。
+\newpage
+\topic{09　Kaiser 窗　题设误差与实际验算}
+\q{7-11 至 7-14}先确定所给频率是通带边缘、阻带边缘还是理想截止频率。低通设计通常取 $\omega_c=(\omega_p+\omega_s)/2$，$\Delta\omega=\omega_s-\omega_p$。若给定多个过渡带，以最窄者估阶。通带目标归一为 1，若只限阻带，取 $\delta=10^{-A_s/20}$；若还限通带，取两个线性误差上限的较小者。
+\[
+ A=-20\log_{10}\delta,\quad M_0=\left\lceil\frac{A-8}{2.285\Delta\omega}\right\rceil,\qquad
+ \beta=\begin{cases}0.1102(A-8.7),&A>50,\\
+ 0.5842(A-21)^{0.4}+0.07886(A-21),&21\le A\le50,\\
+ 0,&A<21.\end{cases}
+\]
+按所选类型调整阶数 $M$，以 $t=n-M/2$ 为自变量。低通核的中心值取极限 $\omega_c/\pi$。在 $0\le n\le M$ 内，
+\[
+ h[n]=\frac{\sin(\omega_ct)}{\pi t}
+ \frac{I_0\bigl(\beta\sqrt{1-(2t/M)^2}\bigr)}{I_0(\beta)}.
+\]
+\q{7-13}取 $\Delta\omega=0.05\pi$、$A=60$ dB，估得 $M_0=145$。若要求整数延迟，先试 146 阶，通带最大误差约 $0.001058$，虽阻带达标仍须调整。168 阶时两带误差均低于 $0.001$。数值验算要包含带边和带内极值点，估阶式不能证明最短长度。
+\medskip\hrule\medskip
+\topic{10　希尔伯特变换器　移相符号与延迟配合}
+\q{9-6、9-8、9-12}正频带 $a<\omega<b$ 上取 $-j$，负频带取 $+j$。合并逆变换中正负两项，得
+\[
+h_d(t)=\frac1\pi\int_a^b\sin(\omega t)\,d\omega
+=\begin{cases}\dfrac{\cos(at)-\cos(bt)}{\pi t},&t\ne0,\\0,&t=0.\end{cases}
+\]
+若正频带取 $+j$，整体反号。高通取 $b=\pi$，若 $\pi$ 端幅度非零，只能用 IV 型。先代入 $t=n-M/2$，再利用 $\cos(\pi t)=0$。若先用整数下标化简，便不能正确得到半整数延迟的样值。
+\begin{center}\begin{tabular}{llll}\toprule
+题号 & 仅限阻带 40 dB & 阻带峰值 & 另限通带误差不超过 0.01\\\midrule
+9-8 & 45 阶 & 0.009320 & 47\\
+9-12 & 45 阶 & 0.009829 & 47\\
+9-13 & 46 阶 & 0.007263（实路） & 48\\\bottomrule
+\end{tabular}\end{center}
+\q{9-9 与 9-13}两路须有相同延迟。若原信号已带限且延迟为整数，实路可直接延迟。若存在带外干扰，实路也须带通滤波。解析输出正频带增益为 2，验算时按目标增益归一化，并检查整个负频带。
+\newpage
+\topic{11　有限字长　从状态方程到字长}
+\q{11-6、11-9、11-12}由框图标出输入、状态、各乘积的舍入点及输出。令 $G_i$ 为输入到节点的传递函数，$E_i=\sum_n|g_i[n]|^2$。若 $\|x\|_2\le1$，则 $|v_i[n]|\le\sqrt{E_i}$。输入乘数 $s$ 与压缩除数 $\beta$ 互为倒数，
+\[
+s_{\max}=\frac1{\sqrt{\max_i E_i}},\qquad s=2^{\lfloor\log_2s_{\max}\rfloor}\ \text{（仅允许移位时）}.
+\]
+若指定五倍裕量，先将允许的乘数除以 5。若约束是任意逐点满幅输入，则改用 $\sum_n|g_i[n]|$。设 $\widetilde v_i=v_i/\beta_i$，原支路 $i\to j$ 的系数 $c_{ji}$ 改为 $c_{ji}\beta_i/\beta_j$。同尺度反馈系数不变，输出端再乘 $\beta_y$。
+\[
+G(z)=\frac{b_0+b_1z^{-1}}{1+a_1z^{-1}},\qquad
+E_G=\frac{b_0^2+b_1^2-2a_1b_0b_1}{1-a_1^2}\quad(|a_1|<1,\ \text{实系数}).
+\]
+\q{11-10　舍入是否共用}同一误差 $e$ 经两路到达输出时，输出噪声功率为 $qE_{H_1+H_2}$。若两乘积各自舍入且误差不相关，则为 $q(E_{H_1}+E_{H_2})$。这里 $H_i$ 从误差注入点算至最终输出，含恢复增益。每个小数位数为 $B$ 的均匀舍入源方差为 $q=2^{-2B}/12$。
+\[
+P_n=P_0+qK,\qquad
+B\ge\frac12\log_2\frac{K}{12(P_s10^{-S/10}-P_0)} .
+\]
+$S$ 为所需信噪比（dB），$P_0$ 为固定噪声。括号内的功率余量须为正，最后取满足不等式的整数。若严格大于指标，须检查等号。
+\medskip\hrule\medskip
+\topic{12　多采样率　实际占用频带与有效抽头}
+\q{12-9、12-12}插零 $L$ 倍得 $V(\omega)=X(L\omega)$。普通频谱高度不变，冲激权重须除以 $L$。滤波后记为 $U$，抽取 $M$ 倍得
+\[
+Y(\omega)=\frac1M\sum_{r=0}^{M-1}U\left(\frac{\omega-2\pi r}M\right).
+\]
+12-12 的时钟为 $3000\to6000\to2000$ Hz。二倍插零后，基带至 $\pi/3$，最近镜像从 $2\pi/3$ 开始。截止频率即使取 $\pi/2$，滤后仍只占 $|\omega|\le\pi/3$，三倍抽取无混叠。低通增益为 1 时，峰值 $18000\to6000$，重构后为 3。
+\begin{center}
+\begin{tikzpicture}[x=6cm,y=1cm,font=\small]
+\foreach \l/\r in {-1/-.667,.667/1}{\fill[b!14](\l,0)rectangle(\r,1);}
+\foreach \l/\r in {-.667/-.333,.333/.667}{\fill[teal!10](\l,0)rectangle(\r,1);}
+\fill[a!18](-.333,0)--(0,1)--(.333,0)--cycle;
+\draw[a,thick](-.333,0)--(0,1)--(.333,0);
+\draw[b,thick](-1,1)--(-.667,0) (.667,0)--(1,1);
+\draw[->](-1.08,0)--(1.09,0)node[right]{$\omega/\pi$};
+\foreach \x/\lab in {-1/-1,-.667/-2/3,-.333/-1/3,0/0,.333/1/3,.667/2/3,1/1}{\node[below]at(\x,0){$\lab$};}
+\foreach \x in {-.5,.5}{\draw[densely dashed,teal](\x,0)--(\x,1.14);}
+\node[above]at(0,1){基带};\node[above]at(.5,1.14){截止取 $1/2$};
+\node[above]at(-.84,1){镜像};\node[above]at(.84,1){镜像};
+\end{tikzpicture}
+\end{center}
+\q{12-15 至 12-17}先插零、滤波再抽取时，$y[n]=\sum_k x[k]h[Mn-Lk]$。令 $Mn=Lq+r$，每个输出只用第 $r$ 相。12-16 的 $L=M=3$ 只用零相。12-17 要恢复全部样值，须保留三相。有限长窗法只保证近似指标；若还要求已知样值不变，须检验补偿延迟后 $h[D+3k]=\delta[k]$。

@@ -1,6 +1,6 @@
 # 数字信号处理 · 135 题开卷资料
 
-**[下载教师打印包穿插版（305 页）](https://raw.githubusercontent.com/a-a-sang/DSP/main/teacher-print/DSP-teacher-interleaved.pdf)**　[穿插版题号索引](teacher-print/INDEX.md)　[新旧页码对照](teacher-print/page-map.csv)　原书末尾 79 页已分入各章及相关题目之间。下方原版仍保留原页序。
+**[下载教师打印包穿插版（305 页）](https://raw.githubusercontent.com/a-a-sang/DSP/main/teacher-print/DSP-teacher-interleaved.pdf)**　[79 页专题目录](teacher-print/TOPICS.md)　[穿插版题号索引](teacher-print/INDEX.md)　[新旧页码对照](teacher-print/page-map.csv)　原书末尾 79 页已分入各章及相关题目之间。下方原版仍保留原页序。
 
 **[下载扩展本（305 页）](https://raw.githubusercontent.com/a-a-sang/DSP/main/study/DSP-print.pdf)**　[下载精讲本（226 页）](https://raw.githubusercontent.com/a-a-sang/DSP/main/DSP-openbook.pdf)　[按题号查页码](study/INDEX.md)
 

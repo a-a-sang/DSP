@@ -84,6 +84,19 @@ for n,row in links.items():
                       color=color,morph=(pt,fitz.Matrix(scale,1)))
         masks[n].append((min(left,box.x0)-1,box.y0-1,max(left+width*scale,box.x1)+1,box.y1+1))
 d.select([n-1 for n in order])
+topics=dict(enumerate(Path('topics.txt').read_text().splitlines(),227))
+assert len(set(topics.values()))==len(topics)==79
+labels={n:'专题总结：'+s for n,s in topics.items()}
+face=subset.load_font('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',subset.Options(font_number=2))
+sub=subset.Subsetter(options=subset.Options(retain_gids=True))
+sub.populate(text=''.join(labels.values()))
+sub.subset(face)
+buffer=io.BytesIO()
+face.save(buffer)
+label_font=fitz.Font(fontbuffer=buffer.getvalue())
+for n,label in labels.items():
+    assert label_font.text_length(label,fontsize=12)<485
+    titles[n]=[(1 if n==227 else 2,label)]
 bookmarks=[]
 for i,n in enumerate(order):
     p=d[i]
@@ -93,19 +106,26 @@ for i,n in enumerate(order):
                       num,fontsize=10,color=(.19,.28,.36))
     for l in links[n]:
         p.insert_link({'kind':1,'from':l['from'],'page':new[l['page']+1]-1,'to':l['to'],'zoom':l['zoom']})
-    if n==227:bookmarks.append([1,'全书题型索引',i+1])
+    if n in labels:
+        writer=fitz.TextWriter(p.rect)
+        writer.append((52.64,26),labels[n],font=label_font,fontsize=12)
+        writer.write_text(p,color=(.03,.32,.39))
+        masks[n].append((50,10,540,32))
     for lv,t in titles.get(n,[]):
-        bookmarks.append([lv,t if n<227 else '专题　'+t,i+1])
+        bookmarks.append([lv,t,i+1])
 d.set_toc(bookmarks,collapse=1)
 out='DSP-teacher-interleaved.pdf'
 d.save(out,garbage=4,deflate=True)
-# Compare original and output after masking only replaced page numbers.
+# Compare original and output after masking the new running titles and replaced page numbers.
 orig=fitz.open(stream=source,filetype='pdf')
 final=fitz.open(out)
 assert len(final)==len(orig)
 assert final.get_toc()==bookmarks
 for i,n in enumerate(order):
     p=final[i]
+    if n in labels:
+        assert labels[n] in p.get_text(),(n,p.get_text()[-70:])
+        assert orig[n-1].get_pixmap(clip=(0,0,595,35)).is_unicolor
     assert Counter((l['page'],tuple(round(x,1) for x in l['from'])) for l in p.get_links())==Counter(
         (new[l['page']+1]-1,tuple(round(x,1) for x in l['from'])) for l in links[n]),n
     nums=[w[4] for w in p.get_text('words') if w[1]>812 and abs((w[0]+w[2])/2-p.rect.width/2)<9]
@@ -131,3 +151,9 @@ def change(m):
 idx,num=re.subn(r'^(\d+-\d+) \| (\d+) \| (\d+) \|',change,original_index,flags=re.M)
 assert num==135,num
 Path('INDEX.md').write_text(idx.replace('DSP-transforms.pdf',out).replace('合订本','穿插版').replace('# 135 题检索','# 135 题检索 · 教师打印包穿插版'))
+
+index=['# 79 页专题总结目录','', '[下载穿插版](https://raw.githubusercontent.com/a-a-sang/DSP/main/teacher-print/DSP-teacher-interleaved.pdf) · [按题号检索](INDEX.md)','', '新版页码 | 专题总结 | 原页码','---:|---|---:']
+for n in order:
+    if n in topics:
+        index.append(f'{new[n]} | {topics[n]} | {n}')
+Path('TOPICS.md').write_text('\n'.join(index)+'\n')

@@ -3,7 +3,7 @@
  X_w(e^{j\omega})=\frac1{2\pi}\int_{-\pi}^{\pi}
  X(e^{j\theta})W(e^{j(\omega-\theta)})\,d\theta.
 \]
-\one 强分量 $Ae^{j\omega_1n}$ 在弱分量频率 $\omega_2$ 处的贡献为 $AW(e^{j(\omega_2-\omega_1)})$。等长窗分别按各自的 $W(e^{j0})$ 归一化后，有
+\one 强分量 $Ae^{j\omega_1n}$ 在弱分量频率 $\omega_2$ 处的贡献为 $AW(e^{j(\omega_2-\omega_1)})$。记窗谱为 $W(\omega)$，定义归一化幅频响应 $A_w(\omega)=\lvert W(\omega)\rvert/\lvert W(0)\rvert$。比较等长窗的 $20\log_{10}A_w(\omega)$ 得
 \[
 \begin{array}{c|ccc}
  &\text{峰值旁瓣电平}&\text{主瓣全宽}&\text{分辨间距（按半主瓣）}\\\hline
@@ -12,11 +12,11 @@
 \end{array}
 \]
 表中为近似值。若弱分量比强分量低 $30$ dB，则两窗的最高旁瓣相对弱分量分别为 $-13+30=17$ dB 和 $-43+30=-13$ dB。故弱分量在强分量主瓣以外时，Hamming 窗可减轻旁瓣遮蔽，但其主瓣较宽，邻近谱线更难分辨。
-\two 从窗的构造解释这一取舍。记矩形窗为 $r[n]$，取对称 Hamming 窗，令 $\alpha=2\pi/(M-1)$，则
+\two 从窗的构造解释这一取舍。记矩形窗为 $r[n]$，其 DTFT 为 $R(\omega)$，取对称 Hamming 窗，令 $\alpha=2\pi/(M-1)$，则
 \[
  \begin{gathered}
  w[n]=r[n](0.54-0.46\cos\alpha n),\\
  W(\omega)=0.54R(\omega)-0.23R(\omega-\alpha)-0.23R(\omega+\alpha).
  \end{gathered}
 \]
-移位的窗谱在部分旁瓣区相互抵消，同时使中心主瓣展宽。若像第47题取 $f_s=5000$ Hz、$M=1250$，两窗的分辨间距分别为 $4$ 和约 $8$ Hz。测幅时还应按 $W(0)=\sum_n w[n]$ 校正频率恰在 DFT 采样点上的复指数峰值。
+移位的窗谱在部分旁瓣区相互抵消，同时使中心主瓣展宽。测幅时还应按 $W(0)=\sum_n w[n]$ 校正频率恰在 DFT 采样点上的复指数峰值。

@@ -1,11 +1,13 @@
-\one 由 $X'(e^{j\omega})$（对 $\omega$ 求导）对应 $-jnx[n]$，列出
-\[\begin{array}{c|rrrr}n&0&1&2&3\\\hline x[n]&1&2&-4&5\\nx[n]&0&2&-8&15\end{array}\]
-由帕塞瓦尔定理，
-\par \eq{\text{（1）}\quad \int_{-\pi}^{\pi}\lvert X(e^{j\omega})\rvert^2d\omega=2\pi[1^2+2^2+(-4)^2+5^2]=92\pi.}
-\par \eq{\text{（2）}\quad \int_{-\pi}^{\pi}\left\lvert\frac{dX}{d\omega}\right\rvert^2d\omega=2\pi(4+64+225)=586\pi.}
-\two （1）令$q=e^{-j\omega}$，由定义$X=1+2q-4q^2+5q^3$。乘共轭时$q^*=q^{-1}$，频差为一的系数是$2-8-20=-26$，频差为二、三的是$-4+10=6$和$5$。故
-\par \eq{\lvert X\rvert^2=46-52\cos\omega+12\cos2\omega+10\cos3\omega.}
-\par 各余弦在$[-\pi,\pi]$上的积分均为零，得$46\cdot2\pi=92\pi$。
-\par （2）求导得$-j(2q-8q^2+15q^3)$，同法相乘得
-\par \eq{\lvert X'\rvert^2=293+2(-16-120)\cos\omega+60\cos2\omega.}
-\par 保留常数项积分，结果为$293\cdot2\pi=586\pi$。
+\one 频谱 $X$ 及其导数 $X'$ 分别对应 $x[n]$ 和 $-jnx[n]$。计算两序列的能量，得
+\[\begin{array}{c|rrrr|c}n&0&1&2&3&\text{合计}\\\hline
+ x[n]&1&2&-4&5&\\
+ nx[n]&0&2&-8&15&\\
+ |x[n]|^2&1&4&16&25&46\\
+ |nx[n]|^2&0&4&64&225&293
+\end{array}\]
+由帕塞瓦尔定理，两问的结果分别为
+\[\int_{-\pi}^{\pi}|X|^2d\omega=2\pi\cdot46=92\pi,\qquad
+\int_{-\pi}^{\pi}|X'|^2d\omega=2\pi\cdot293=586\pi.\]
+\two 令 $q=e^{-j\omega}$，由定义得
+\[X=1+2q-4q^2+5q^3,\qquad X'=-j(2q-8q^2+15q^3).\]
+因 $q^*=q^{-1}$，两式分别与其共轭相乘，只有指数相同的项产生常数。其余项为非零整数次谐波，整周期积分为零。因此只需求两个常数项 $1+4+16+25=46$ 和 $4+64+225=293$，分别乘 $2\pi$ 即得上述结果。

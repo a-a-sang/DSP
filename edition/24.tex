@@ -23,4 +23,9 @@
 \[
  X[2r+1]=V[2r]=2\sum_{n=0}^{N/2-1}v[n]W_{N/2}^{nr}.
 \]
+\figstart
+\node at(0,0){$x[n]$};\node[draw](pre) at(2.6,0){取前半段，乘 $W_N^n$};
+\node[draw](fft)at(6.4,0){$N/2$ 点 DFT};\node[draw](post)at(10.1,0){乘 $2$，偶位补零};
+\draw[->](.46,0)--(pre);\draw[->](pre)--(fft);\draw[->](fft)--(post);\draw[->](post)--(12.9,0)node[right]{$X[k]$};
+\figend
 故也可令 A 输出 $y[n]=x[n]W_N^n$，B 输出 $X[2r]=0,\ X[2r+1]=2Y[r]$。这里把倍数 $2$ 留到输出端，前后只应乘一次。第 4-6 题未给出前、后两半互为相反数的条件，故仍须计算 $x[n]-x[n+N/2]$。

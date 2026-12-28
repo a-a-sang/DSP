@@ -1,9 +1,9 @@
 由 $W_9^3=W_3$，将九点序列按 $n=3a+b$ 分为三组，则\par \eq{W_9^{(3a+b)k}=W_3^{ak}W_9^{bk},\quad W_3^{a(k+3)}=W_3^{ak}.}
 \par \one （1）同一组三点 DFT 的结果可用于 $k=d,d+3,d+6$。令 $k=3c+d$，其中 $a,b,c,d$ 均取 $0,1,2$，由 $W_9^{(3a+b)(3c+d)}=W_3^{ad}W_9^{bd}W_3^{bc}$ 得\par \eq{A_{bd}=\sum_{a=0}^2x[3a+b]W_3^{ad},\qquad X[3c+d]=\sum_{b=0}^2A_{bd}W_9^{bd}W_3^{bc}.}
-\par （2）记$x_n=x[n],X_k=X[k]$。下图先按行右乘$F$，逐点乘旋转矩阵后按列左乘$F$，每个矩阵元素给出对应连线权。
+\par （2）记$x_n=x[n],X_k=X[k]$。下图先按行右乘$F$，逐点乘旋转矩阵后按列左乘$F$，输入矩阵第 $b$ 行第 $a$ 列为 $x[3a+b]$，输出矩阵第 $c$ 行第 $d$ 列为 $X[3c+d]$，均由零起算。
 \par \eq{F=\begin{pmatrix}1&1&1\\1&W_3&W_3^2\\1&W_3^2&W_3\end{pmatrix},\qquad D=\begin{pmatrix}1&1&1\\1&W_9&W_9^2\\1&W_9^2&W_9^4\end{pmatrix}.}
 \par \eq{\begin{pmatrix}x_0&x_3&x_6\\x_1&x_4&x_7\\x_2&x_5&x_8\end{pmatrix}\xrightarrow{\times F}A\xrightarrow{\odot D}B\xrightarrow{FB}\begin{pmatrix}X_0&X_1&X_2\\X_3&X_4&X_5\\X_6&X_7&X_8\end{pmatrix}.}
-\par （3）$F$各有4个非平凡权，共用6次，$D$另计4次，故$6\times4+4=28$次。
+\par （3）前后两级各含三个三点蝶形，每个蝶形按矩阵 $F$ 需 4 次非平凡复乘。级间仅 $b,d$ 均非零时需乘权，分别为 $W_9,W_9^2,W_9^2,W_9^4$。故$6\times4+4=28$次。
 \par （4）补 $16-9=7$ 个零。分裂基 FFT 含一个半长变换和两个四分之一长变换，除去乘 $\pm1,\pm j$，复乘次数为
 \eq{C(N)=C(N/2)+2C(N/4)+2(N/4-1),\quad C(2)=C(4)=0.}
 故 $C(8)=2,\ C(16)=2+2\times0+2(4-1)=8$，少 $28-8=20$ 次。两种长度的频率采样点重合须有 $k/9=l/16$，即 $16k=9l$。因 $9,16$ 互素，故只有直流点重合。

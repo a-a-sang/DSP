@@ -1,7 +1,4 @@
-将 $2N$ 点求和按 $n=2r,2r+1$ 分组，因 $W_{2N}^{2rk}=W_N^{rk}$，两组各自都只需 $N$ 点变换。若两路分别记为 $A[k],B[k]$，它们关于 $k$ 以 $N$ 为周期。
-\par \eq{\begin{pmatrix}Y[k]\\Y[k+N]\end{pmatrix}=\begin{pmatrix}1&W_{2N}^k\\1&-W_{2N}^k\end{pmatrix}\begin{pmatrix}A[k]\\B[k]\end{pmatrix}.}
-\par 两列正交且模平方均为 $2$，故逆矩阵为原矩阵的共轭转置乘 $1/2$。
-\one $z[n]$ 由 $y[n]$ 交换奇、偶位置而得。将最后一级蝶形逆运算，即可分别求得两路频谱。记 $X_1,X_2$ 为两列的 $N$ 点 DFT。以下 $0\le k<N$。
+\one 记 $W_L=e^{-j2\pi/L}$，$X_1[k],X_2[k]$ 分别为 $x_1[n],x_2[n]$ 的 $N$ 点 DFT，$Y[k],Z[k]$ 为两种交织序列的 $2N$ 点 DFT。按奇、偶下标分组，利用 $W_{2N}^{2rk}=W_N^{rk}$ 和 $W_{2N}^{k+N}=-W_{2N}^k$，对 $0\le k<N$ 有
 \[
 \begin{gathered}
 Y[k]=\sum_{r=0}^{N-1}(x_1[r]W_{2N}^{2rk}+x_2[r]W_{2N}^{(2r+1)k})

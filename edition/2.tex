@@ -3,6 +3,20 @@
  \Omega_1T=\pi,\qquad \Omega_2T=2\pi,\qquad
  \X=\frac1T\sum_{k=-\infty}^{\infty}X_a\left(j\frac{\omega-2k\pi}{T}\right).
 \]
+令 $U(\omega)=X_a(j\omega/T)$。下图横轴为 $\omega/\pi$，虚线为移位后的副本，叠加前尚未乘 $1/T$。
+\par{\centering\begin{tikzpicture}[x=.94cm,y=1.05cm,>=stealth,font=\small]
+\foreach \u/\lab in {0/{尺度变换 $U(\omega)$},8/{周期复制 $U(\omega-2k\pi)$}}{
+\begin{scope}[xshift=\u cm]
+\draw[->](-3.15,0)--(3.3,0);
+\foreach \k in {-2,-1,0,1,2}{\draw(\k,0)--++(0,-.06)node[below]{$\k$};}
+\node at (0,1.39){\lab};
+\begin{scope}\clip(-3,0)rectangle(3,1.1);
+\ifnum\u=8
+\foreach \k in {-2,2}{\draw[b,dashed,thick]({\k-2},0)--({\k-2},.2)--({\k-1},.2)--(\k,1)--({\k+1},.2)--({\k+2},.2)--({\k+2},0);}
+\fi
+\draw[a,thick](-2,0)--(-2,.2)--(-1,.2)--(0,1)--(1,.2)--(2,.2)--(2,0);
+\end{scope}\end{scope}}
+\end{tikzpicture}\par}
 因为原谱为实偶函数，只需计算 $0<\omega<\pi$。此时 $\omega$ 落在原谱的斜边上，$\omega-2\pi$ 落在负频一侧的平台上。其余各项均为零，故
 \[
  \X=10^4\left[1-\frac{1-0.2}{\pi}\omega+0.2\right]

@@ -1,12 +1,6 @@
-\one （1）题给连续复指数取样后为 $x[n]=e^{j(2\pi nT+\varphi_0)}$。与分析指数相乘，相邻项相差固定因子 $e^{j2\pi(T-k/N)}$。公比为一时直接相加，其他情况用等比求和，得
-\[
- X[k]=e^{j\varphi_0}\sum_{n=0}^{N-1}e^{j2\pi n(T-k/N)}
- =\begin{cases}
- Ne^{j\varphi_0},&T-k/N\in\mathbb Z,\\[2pt]
- e^{j\varphi_0}\dfrac{1-e^{j2\pi NT}}{1-e^{j2\pi(T-k/N)}},&T-k/N\notin\mathbb Z .
- \end{cases}
-\]
-（2）若非零值在 $k_0$，逆变换只剩
+\one （1）当 $N\ge2$ 时，充要条件为 $NT\in\mathbb Z$。此时 $k_0=(NT)\bmod N$，且 $X[k_0]=Ne^{j\varphi_0}$。若 $N=1$，则任意 $T>0$ 均有 $X[0]=e^{j\varphi_0}$。
+
+（2）设 $N\ge2$。若唯一非零系数为 $X[k_0]$，则由 IDFT 得
 \[
  x[n]=\frac{X[k_0]}N e^{j2\pi k_0n/N}.
 \]
@@ -15,17 +9,17 @@
  \frac{x[1]}{x[0]}=e^{j2\pi T}=e^{j2\pi k_0/N}
  \quad\Longleftrightarrow\quad NT=k_0+qN,\quad q\in\mathbb Z .
 \]
-反过来，满足此式时原序列正好等于上面单个系数的逆变换，充分性也成立。若 $N=1$，只有 $X[0]=e^{j\varphi_0}$，任意 $T>0$ 均可。
-\two （1）将总和错开一项相减，
+反过来，满足此式时原序列正好等于上面单个系数的逆变换，充分性也成立。
+\two 从正变换出发，将各项的公比记为 $q=e^{j2\pi(T-k/N)}$。当 $q=1$ 时各项同相，须直接求和。否则利用等比级数，有
 \[
- (1-e^{j2\pi(T-k/N)})X[k]=e^{j\varphi_0}(1-e^{j2\pi NT}).
+ X[k]=e^{j\varphi_0}\sum_{n=0}^{N-1}e^{j2\pi n(T-k/N)}
+ =\begin{cases}
+ Ne^{j\varphi_0},&T-k/N\in\mathbb Z,\\[2pt]
+ e^{j\varphi_0}\dfrac{1-e^{j2\pi NT}}{1-e^{j2\pi(T-k/N)}},&T-k/N\notin\mathbb Z .
+ \end{cases}
 \]
-因 $e^{-j2\pi k}=1$，右端与 $k$ 无关。
-（2）若 $NT$ 为整数，将它写为 $NT=qN+k_0$，$0\le k_0<N$。只有 $k=k_0$ 时公比等于 $1$，应直接把 $N$ 项相加。其余 $k$ 的分子为零，分母非零。故
-\[
- k_0=((NT))_N,\qquad X[k_0]=Ne^{j\varphi_0},\qquad X[k]=0\quad(k\ne k_0).
-\]
-反之，若 $NT$ 不是整数，没有一个公比等于一，等式右边也不为零，故 $N$ 个系数全非零。对 $N\ge2$，所求充要条件即 $NT\in\mathbb Z$。
+
+若 $NT$ 为整数，则 $q=1$ 仅在 $k=(NT)\bmod N$ 处成立，其余频点分子为零、分母非零。若 $NT$ 不是整数，则所有频点均有 $q\ne1$ 且分子非零，共有 $N$ 个非零系数。故 $N\ge2$ 时恰有一个非零系数当且仅当 $NT\in\mathbb Z$。
 \figstart
 \foreach \s/\k/\t in {0/2/{k=2},5/1/{k=1},10/0/{k=0}}{
 \begin{scope}[shift={(\s,0)}]

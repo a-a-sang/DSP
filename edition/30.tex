@@ -1,4 +1,4 @@
-分裂基 DIF 将偶数频点交给一个 $N/2$ 点 DFT，奇数频点分为 $4r+1$ 和 $4r+3$ 两组，分别作 $N/4$ 点 DFT。
+设 $N$ 能被 4 整除。分裂基 DIF 将偶数频点交给一个 $N/2$ 点 DFT，奇数频点分为 $4r+1$ 和 $4r+3$ 两组，分别作 $N/4$ 点 DFT。
 \one （1）记$M=N/2,Q=N/4,W_N=e^{-j2\pi/N}$。在$X[k]=\sum_{n=0}^{N-1}x[n]W_N^{nk}$中合并$n,n+M$，后者多乘$(-1)^k$。令$s_n=x[n]+x[n+M],d_n=x[n]-x[n+M]$，$0\le n<M$。
 \par \eq{X[2r]=\sum_{n=0}^{M-1}s_nW_M^{nr},\quad 0\le r<M.}
 \par 奇数频点取差 $d_n$。因 $W_N^4=W_Q$，合并 $n,n+Q$ 两项，利用 $W_N^{Q(4r+1)}=-j,\ W_N^{Q(4r+3)}=j$，对 $0\le r<Q$ 有\par \eq{X[4r+1]=\sum_{n=0}^{Q-1}(d_n-jd_{n+Q})W_N^nW_Q^{nr},\quad X[4r+3]=\sum_{n=0}^{Q-1}(d_n+jd_{n+Q})W_N^{3n}W_Q^{nr}.}

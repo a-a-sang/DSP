@@ -1,16 +1,12 @@
-
 \figstart
-
-\foreach \y/\fs in {1.55/4.5,0/5}{
-\draw[->](-.8,\y)--(11,\y)node[right]{$f\;(\mathrm{kHz})$};
-\node[left]at(-.85,\y+.35){$f_s=\fs$};
-\draw[thick,a](0,\y)rectangle(4,\y+.48);
-\draw[thick,b,dashed]({4*\fs-16},\y+.05)rectangle({4*\fs-12},\y+.61);
-\foreach \x/\v in {0/3,2/4,4/5,6/6,8/7}{\draw(\x,\y)--++(0,-.08)node[below]{$\v$};}}
-\node at(6.6,2.48){负频带右移 $2f_s$};
-\node at(1,2.48){原正频带};
-\fill[b,opacity=.18](2,1.55)rectangle(4,2.03);
-\node at (9.28,1.91){重叠 $1$ kHz};
-\node at (9.32,.36){仅端点相接};
-
+\foreach \u/\f/\d/\lab in {0/4.5/1/重叠 1 kHz,8.1/5/2/端点相接}{
+\begin{scope}[xshift=\u cm,x=1.32cm]
+\draw[->](-.35,0)--(4.6,0)node[right]{$f$};
+\draw[a,thick](0,0)rectangle(2,.81);
+\draw[b,dashed,thick](\d,0)rectangle({\d+2},1.05);
+\fill[b,opacity=.15](\d,0)rectangle(2,.81);
+\foreach \k in {0,...,4}{\draw(\k,0)--++(0,-.08)node[below]{\pgfmathparse{int(\k+3)}\pgfmathresult};}
+\node at(2,1.45){$f_s=\f$ kHz，\lab};
+\end{scope}}
+\node at(7,-.93){{\color{a}实线为原正频带}\qquad{\color{b}虚线为负频带右移 $2f_s$ 的结果}（横轴单位为 kHz）};
 \figend

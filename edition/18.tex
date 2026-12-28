@@ -1,5 +1,5 @@
 设 $c[n]=(x_1*x_2)[n]$。
-\one 两序列的支撑区间相加，得 $-3=0-3\le n\le31+8=39$。故\par \eq{y[n]=\sum_{\ell\in\mathbb Z}c[n+32\ell]=c[n-32]+c[n]+c[n+32],\quad 0\le n\le31.}
+\one 将两个可能非零区间相加，得到线性卷积的可能非零范围 $-3=0-3\le n\le31+8=39$。端点样值为零或中间各项相消时，实际非零集合可更小。由于题目要求结论与样值无关，应按整个区间判断。故\par \eq{y[n]=\sum_{\ell\in\mathbb Z}c[n+32\ell]=c[n-32]+c[n]+c[n+32],\quad 0\le n\le31.}
 \par 两端折回的区间分别为 $[32,39]\mapsto[0,7]$ 和 $[-3,-1]\mapsto[29,31]$。若要求对任意样值均有 $y[n]=c[n]$，须满足
 \eq{n+32>39,\quad n-32<-3\quad\Rightarrow\quad \boxed{8\le n\le28},\qquad 28-8+1=21\text{ 点}.}
 \two 按第二列下标$r$求和，循环卷积为

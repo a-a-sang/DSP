@@ -1,4 +1,4 @@
-\one 在长度为偶数的序列中，\pivot{位置$2r$进入偶支路的位置$r$，位置$2r+1$进入奇支路的位置$r$}。跟踪23在逐次缩短的序列中的位置，得到
+\one 在长度为偶数的序列中，\pivot{位置$2r$进入偶支路的位置$r$，位置$2r+1$进入奇支路的位置$r$}。故下一级组内位置为 $\lfloor n/2\rfloor$，例如 $23=2\times11+1$。分组 $\log_2 128-1=6$ 次后只剩两点，得到
 \par \eq{23\xrightarrow{\text{奇}}11\xrightarrow{\text{奇}}5\xrightarrow{\text{奇}}2\xrightarrow{\text{偶}}1\xrightarrow{\text{奇}}0\xrightarrow{\text{偶}}0.}
 \par 此时已知样值位于二点组的位置 $0$。由位置 $1$ 反推另一输入的原下标，偶支路取 $2r$，奇支路取 $2r+1$，得\par \eq{1\to2\to5\to10\to21\to43\to87.}
 \par 故另一个输入的原序号为$m=87$。

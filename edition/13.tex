@@ -5,4 +5,4 @@
 \eq{Z[k]=\left(\sum_{m=0}^{N-1}x[m]W_N^{km}\right)\left(\sum_{r=0}^{N-1}y^*[r]W_N^{-kr}\right)=X[k]Y^*[k].}
 \two \pivot{对 $X[k]Y^*[k]$ 作 IDFT，只展开 $X[k]$}，
 \eq{\frac1N\sum_{k=0}^{N-1}X[k]Y^*[k]W_N^{-kn}=\sum_{m=0}^{N-1}x[m]\left(\frac1N\sum_{k=0}^{N-1}Y[k]W_N^{-k(m-n)}\right)^*.}
-括号内为 $y[((m-n))_N]$，故逆变换为 $\sum_{m=0}^{N-1}x[m]y^*[((m-n))_N]=z[n]$，即 $Z[k]=X[k]Y^*[k]$。
+因 $Y[k]$ 的 IDFT 为 $y[l]=\frac1N\sum_kY[k]W_N^{-kl}$，取 $l=m-n$，括号内为 $y[((m-n))_N]$，故逆变换为 $\sum_{m=0}^{N-1}x[m]y^*[((m-n))_N]=z[n]$，即 $Z[k]=X[k]Y^*[k]$。

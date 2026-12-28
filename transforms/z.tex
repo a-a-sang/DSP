@@ -17,8 +17,8 @@
  \displaystyle-\frac{z/a}{1-z/a}=-\sum_{k=1}^{\infty}a^{-k}z^k,&|z|<|a|.
  \end{cases}
 \]
-\sub{常用变换对　取 $u[0]=1$，$q=z^{-1}$，$0<\omega_0<\pi$}
-记 $D_b=1-2bq\cos\omega_0+b^2q^2$，$b>0$。表中同一行列出两个序列时，收敛域按先后次序对应。
+\sub{常用变换对　取 $u[0]=1$，$0<\omega_0<\pi$}
+记 $D_b=1-2bz^{-1}\cos\omega_0+b^2z^{-2}$，$b>0$。表中同一行列出两个序列时，收敛域按先后次序对应。
 \begin{center}
 \renewcommand{\arraystretch}{1.72}
 \begin{tabular}{@{}lll@{}}
@@ -26,13 +26,13 @@
 $x[n]$ & $X(z)$ & 收敛域\\
 \midrule
 $\delta[n]$ & $1$ & 全平面，含无穷远\\
-$\delta[n-m]$ & $q^m$ & $m>0$ 除 $0$，$m<0$ 除 $\infty$\\
-$u[n]$，$-u[-n-1]$ & $\dfrac1{1-q}$ & $r>1$，$r<1$\\[3pt]
-$a^nu[n]$，$-a^nu[-n-1]$ & $\dfrac1{1-aq}$ & $r>|a|$，$r<|a|$\\[3pt]
-$na^nu[n]$，$-na^nu[-n-1]$ & $\dfrac{aq}{(1-aq)^2}$ & $r>|a|$，$r<|a|$\\[3pt]
-$b^n\cos(\omega_0 n)u[n]$ & $\dfrac{1-bq\cos\omega_0}{D_b}$ & $r>b$\\[3pt]
-$b^n\sin(\omega_0 n)u[n]$ & $\dfrac{bq\sin\omega_0}{D_b}$ & $r>b$\\[3pt]
-$a^n(u[n]-u[n-N])$，$N\ge2$ & $\dfrac{1-(aq)^N}{1-aq}$ & $r>0$，含无穷远\\[3pt]
+$\delta[n-m]$ & $z^{-m}$ & $m>0$ 除 $0$，$m<0$ 除 $\infty$\\
+$u[n]$，$-u[-n-1]$ & $\dfrac1{1-z^{-1}}$ & $r>1$，$r<1$\\[3pt]
+$a^nu[n]$，$-a^nu[-n-1]$ & $\dfrac1{1-az^{-1}}$ & $r>|a|$，$r<|a|$\\[3pt]
+$na^nu[n]$，$-na^nu[-n-1]$ & $\dfrac{az^{-1}}{(1-az^{-1})^2}$ & $r>|a|$，$r<|a|$\\[3pt]
+$b^n\cos(\omega_0 n)u[n]$ & $\dfrac{1-bz^{-1}\cos\omega_0}{D_b}$ & $r>b$\\[3pt]
+$b^n\sin(\omega_0 n)u[n]$ & $\dfrac{bz^{-1}\sin\omega_0}{D_b}$ & $r>b$\\[3pt]
+$a^n(u[n]-u[n-N])$，$N\ge2$ & $\dfrac{1-(az^{-1})^N}{1-az^{-1}}$ & $r>0$，含无穷远\\[3pt]
 \bottomrule
 \end{tabular}
 \end{center}
@@ -93,7 +93,7 @@ $a^n(u[n]-u[n-N])$，$N\ge2$ & $\dfrac{1-(aq)^N}{1-aq}$ & $r>0$，含无穷远\\
 极点要从乘积判定。例如 $X(z)=z/(z-a)$，$r>|a|>0$，求 $x[-1]$ 时被积式为 $1/[z(z-a)]$。原点和 $a$ 处的留数分别为 $-1/a$、$1/a$，相加为零。只看 $X(z)$ 会漏掉原点。
 
 \sub{部分分式　先分离有限项，再逐极点选左右}
-用 $q=z^{-1}$ 作多项式除法，商 $\sum_k d_k q^k$ 对应 $\sum_k d_k\delta[n-k]$。若先按 $z$ 作除法，则 $z^k$ 对应 $\delta[n+k]$。对非零单极点 $p$，系数可直接求出。
+按 $z^{-1}$ 的升幂作多项式除法，商 $\sum_k d_k z^{-k}$ 对应 $\sum_k d_k\delta[n-k]$。若先按 $z$ 作除法，则 $z^k$ 对应 $\delta[n+k]$。对非零单极点 $p$，系数可直接求出。
 \[
  X(z)=\sum_k d_k z^{-k}+\sum_p\frac{C_p}{1-pz^{-1}},\qquad
  C_p=\left.(1-pz^{-1})X(z)\right|_{z=p}.

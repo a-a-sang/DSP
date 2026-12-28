@@ -10,7 +10,7 @@
  \quad\Longleftrightarrow\quad NT=k_0+qN,\quad q\in\mathbb Z .
 \]
 反过来，满足此式时原序列正好等于上面单个系数的逆变换，充分性也成立。
-\two 从正变换出发，将各项的公比记为 $q=e^{j2\pi(T-k/N)}$。\pivot{当 $q=1$ 时各项同相，须直接求和}。否则利用等比级数，有
+\two 从正变换出发，各项公比为 $e^{j2\pi(T-k/N)}$。\pivot{当 $T-k/N\in\mathbb Z$ 时各项同相，须直接求和}。否则利用等比级数，有
 \[
  X[k]=e^{j\varphi_0}\sum_{n=0}^{N-1}e^{j2\pi n(T-k/N)}
  =\begin{cases}
@@ -19,7 +19,7 @@
  \end{cases}
 \]
 
-若 $NT$ 为整数，则 $q=1$ 仅在 $k=(NT)\bmod N$ 处成立，其余频点分子为零、分母非零。若 $NT$ 不是整数，则所有频点均有 $q\ne1$ 且分子非零，共有 $N$ 个非零系数。故 $N\ge2$ 时恰有一个非零系数当且仅当 $NT\in\mathbb Z$。
+若 $NT$ 为整数，则公比为一仅在 $k=(NT)\bmod N$ 处成立，其余频点分子为零、分母非零。若 $NT$ 不是整数，则所有频点的公比均不为一，且分子非零，共有 $N$ 个非零系数。故 $N\ge2$ 时恰有一个非零系数当且仅当 $NT\in\mathbb Z$。
 \figstart
 \foreach \s/\k/\t in {0/2/{k=2},5/1/{k=1},10/0/{k=0}}{
 \begin{scope}[shift={(\s,0)}]

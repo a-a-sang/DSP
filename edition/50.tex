@@ -8,7 +8,7 @@
 
 \pivot{DFT 仅在 $\omega_k=2\pi k/N$ 处取样}。峰值若位于两采样点之间，读出的幅度可能偏低，频率估计也有偏差，即栅栏效应。只计最近频率采样点的误差，有
 \eq{X[k]=X_w(e^{j2\pi k/N}),\qquad \Delta f=\frac{f_s}{N},\qquad |\widehat f-f_0|\le\frac{f_s}{2N}.}
-也可用峰值附近的样点插值估频。
+若要求对任意频率的最近频点误差不超过 $\varepsilon$，则 $N\ge\lceil f_s/(2\varepsilon)\rceil$。例如 $f_s=5000$ Hz、$\varepsilon=2$ Hz 时需 $N\ge\lceil5000/4\rceil=1250$。也可用峰值附近的样点插值估频。
 \two 从整周期记录看两者为何容易混淆。取矩形窗且 $N=M$，若 $\omega_0=2\pi k_0/M$，则
 \[
  X[k]=\sum_{n=0}^{M-1}e^{-j2\pi(k-k_0)n/M}

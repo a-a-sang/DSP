@@ -9,12 +9,18 @@ I 型 FIR 为奇长对称序列，整数延迟为 $M/2$。
 \]
 （2）按窗法的典型峰值逼近误差选窗，矩形窗约为 $-21\,\mathrm{dB}$，故按经验选窗不选矩形窗。加长矩形窗使主瓣变窄，跳变附近的吉布斯振荡峰值仍不会随长度趋于零。但\pivot{该峰值的位置也随主瓣变窄而接近跃变点}。对从 $0.225\pi$ 开始的固定阻带，不能据此断言任意长度都达不到 45 dB。这里比较的是滤波器误差，窗谱相对旁瓣的 $-13\,\mathrm{dB}$ 属于另一指标。
 
-（3）$\pivot{\omega_{p,s}=\omega_c\mp\Delta\omega/2}=(0.2\mp0.025)\pi$，故 $\omega_p=0.175\pi,\ \omega_s=0.225\pi$。取 $A=45\,\mathrm{dB}$，
+（3）$\pivot{\omega_{p,s}=\omega_c\mp\Delta\omega/2}=(0.2\mp0.025)\pi$，故 $\omega_p=0.175\pi,\ \omega_s=0.225\pi$。阻带要求 $A=45\,\mathrm{dB}$，即 $\delta_s=10^{-A/20}=10^{-45/20}\approx0.005623$。取 $21\le A\le50$ 的 Kaiser 公式，
 \[
- \beta=0.5842(45-21)^{0.4}+0.07886(45-21)\approx3.97543,
- \quad M_0=\left\lceil\frac{45-8}{2.285(0.05\pi)}\right\rceil=104.
+ \begin{aligned}
+ \beta&=0.5842(A-21)^{0.4}+0.07886(A-21)=0.5842(24)^{0.4}+0.07886(24)\approx3.97543,\\
+ M_0&=\frac{A-8}{2.285\,\Delta\omega}=\frac{45-8}{2.285(0.05\pi)}\approx103.09.
+ \end{aligned}
 \]
-正好为偶阶，取 $N=105$。由于 $w[52]=1$，中心系数应取 $h[52]=\lim_{t\to0}\sin(0.2\pi t)/(\pi t)=0.2$。令 $t=n-52$，$I_0$ 表示零阶第一类修正贝塞尔函数，最终
+I 型取偶阶 $M=2\lceil M_0/2\rceil=104$，$N=M+1=105$，中心 $\alpha=M/2=52$。由于 $w[52]=1$，中心系数应取 $h[52]=\lim_{t\to0}\sin(0.2\pi t)/(\pi t)=0.2$。令 $t=n-52$，$I_0$ 表示零阶第一类修正贝塞尔函数，取同一中心对准窗和理想响应，
+\[
+ h[n]=h_d[n-\alpha]\frac{I_0(\beta\sqrt{1-[(n-\alpha)/\alpha]^2})}{I_0(\beta)}.
+\]
+代入 $\alpha=52$ 得
 \[
  h[n]=\begin{cases}
  \dfrac{\sin(0.2\pi t)}{\pi t}
@@ -23,4 +29,4 @@ I 型 FIR 为奇长对称序列，整数延迟为 $M/2$。
  0,&\text{其余}.
  \end{cases}
 \]
-数值验算得 $\max_{[0.225\pi,\pi]}|H(e^{j\omega})|\approx0.00522<10^{-45/20}\approx0.005623$。
+用 $H(e^{j\omega})=\sum_{n=0}^{104}h[n]e^{-j\omega n}$ 在闭阻带验算，得 $\max_{[0.225\pi,\pi]}|H(e^{j\omega})|\approx0.00522<10^{-45/20}\approx0.005623$。

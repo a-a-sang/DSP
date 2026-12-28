@@ -20,4 +20,4 @@
  =X(e^{j\omega_k}).
 \]
 
-\two 从多项式求值也可构造输入。令 $P(t)=\sum_{n=0}^{626}x[n]t^n$，目标点 $t_k=e^{-j\omega_0}W_{128}^k$ 都满足 \pivot{$t_k^{128}=e^{-j128\omega_0}$}。将 $P$ 除以 $t^{128}-e^{-j128\omega_0}$，余式的第 $r$ 项系数为 $\sum_q x[r+128q]e^{-j128q\omega_0}$。再乘 $e^{-jr\omega_0}$ 后作一次 FFT 即可。仅当 $e^{-j128\omega_0}=1$ 时，才可先无权相加。
+\two 从多项式求值也可构造输入。在 $z_k=e^{j(\omega_0+2\pi k/128)}$ 处，\pivot{$z_k^{-128}=e^{-j128\omega_0}e^{-j2\pi k}=e^{-j128\omega_0}$}。因此 $X(z)=\sum_{n=0}^{626}x[n]z^{-n}$ 中的 $z^{-(r+128q)}$ 在这些点均等于 $z_k^{-r}e^{-j128q\omega_0}$，按 $z_k^{-r}$ 合并后的系数为 $\sum_q x[r+128q]e^{-j128q\omega_0}$。再乘 $e^{-jr\omega_0}$ 后作一次 FFT 即可。仅当 $e^{-j128\omega_0}=1$ 时，才可先无权相加。

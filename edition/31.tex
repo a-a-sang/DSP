@@ -1,8 +1,8 @@
 重叠相加法将输入分为互不重叠的各段。由卷积的线性和移位性质，
 \eq{x[n]=\sum_r x_r[n-rL]\quad\Longrightarrow\quad y[n]=\sum_r (x_r*h)[n-rL].}
-\one 设每段输入长度为 $L$。用 $256$ 点循环卷积求线性卷积，应满足
-\eq{\pivot{L+97-1\le256}\quad\Rightarrow\quad L_{\max}=160,\qquad \left\lceil\frac{5000}{160}\right\rceil=32.}
-取 $L=160$，则 $5000=31\times160+40$。各序列均补零至 $256$ 点。
+\one 设输入每段长 $L$，滤波器长 $M$。由 $L+M-1\le N$，代入 $M=97,N=256$ 得
+\eq{\pivot{L+97-1\le256}\quad\Rightarrow\quad L_{\max}=N-M+1=160,\qquad b=\left\lceil\frac{L_x}{L_{\max}}\right\rceil=\left\lceil\frac{5000}{160}\right\rceil=32.}
+取 $L=160$，总长 $L_x=5000=31\times160+40$。各序列均补零至 $256$ 点。
 \[
 \begin{array}{c|ccc}
  &\text{实际长度}&\text{补零数}&\text{FFT 次数}\\\hline

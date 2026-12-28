@@ -1,18 +1,12 @@
-解析信号只在正频率保留原谱的两倍。若用一条实滤波支路产生虚部，需使 $S=(1+jH_d)X$。因实输入两侧共轭对称，实系数滤波器也满足 $H_d(-\omega)=H_d^*(\omega)$，可先求正频带内的响应，再由共轭对称性求出负频带内的响应。
+解析信号只保留正频率并将其加倍。先在 $X\ne0$ 处求 $H_d=Y/X$，带外再按最窄通带要求选取。
 
 \textbf{（1）}\one 由 \pivot{$X+jY=(1+jH_d)X$}，在信号频带内有
 \[
  1+jH_d=2\Rightarrow H_d=-j\quad(\omega>0),\qquad
  1+jH_d=0\Rightarrow H_d=j\quad(\omega<0).
 \]
-带外 $X=0$，为使通带最窄，取 $H_d=0$。令 $a=\pi/4,\ b=2\pi/3$，
-\[
- H_d(e^{j\omega})=\begin{cases}
- -j,&a\le\omega\le b,\\
- j,&-b\le\omega\le-a,\\
- 0,&\text{其余}.
- \end{cases}
-\]
+带外取零。令 $a=\pi/4,\ b=2\pi/3$，则 $a\le|\omega|\le b$ 时 $H_d=-j\,\mathrm{sgn}(\omega)$，其余为零。
+
 将负半轴积分换元为正频率，正负指数之差给出正弦，
 \[
  h_d[n]=\frac1\pi\int_a^b\sin(n\omega)\,d\omega
@@ -23,19 +17,21 @@
 
 \textbf{（2）}矩形窗的典型阻带衰减约 $21\,\mathrm{dB}$，低于 $45\,\mathrm{dB}$，故按经验不选矩形窗。\pivot{两端都有阻带}，选奇长度反对称 III 型，使直流和 $\pi$ 自然为零。
 
-\textbf{（3）}过渡区向外扩展，阻带边缘为 $0.15\pi,23\pi/30$。\pivot{取各段中点作为设计跃变点}
+\textbf{（3）}取 $\Delta\omega=0.1\pi$，向外扩展得阻带边缘 $a-\Delta\omega=0.15\pi$、$b+\Delta\omega=23\pi/30$。\pivot{取各段中点作为设计跃变点}，$a_c=a-\Delta\omega/2=0.20\pi$，$b_c=b+\Delta\omega/2=43\pi/60$。取 $A=45$，
 \[
- a_c=0.20\pi,\quad b_c=43\pi/60,\qquad
- \beta=0.5842(24)^{0.4}+0.07886(24)\approx3.97543.
+ \begin{aligned}
+ \beta&=0.5842(A-21)^{0.4}+0.07886(A-21)=0.5842(24)^{0.4}+0.07886(24)\approx3.97543,\\
+ M_0&=\frac{A-8}{2.285\,\Delta\omega}=\frac{45-8}{2.285(0.1\pi)}\approx51.54.
+ \end{aligned}
 \]
-由 $M_0=(45-8)/(2.285\cdot0.1\pi)\approx51.54$，III 型从偶阶 $52$ 起试算。取两个阻带上的最大幅度 $\delta_s$，有
+III 型从偶阶 $2\lceil M_0/2\rceil=52$ 起试算。令 $\delta_s=\max_{\text{两阻带}}|\sum_{n=0}^M h[n]e^{-jn\omega}|$，得
 \[
  \begin{array}{c|ccccc}
  M&52&54&56&58&60\\\hline
  \delta_s&0.006168&0.005768&0.005874&0.005630&0.005230
  \end{array}
 \]
-阻带误差不随阶数单调减小。在上列结果中，60 阶首次满足 $\delta_s<10^{-45/20}\approx0.0056234$，故取 $M=60,\ N=61$。令 $t=n-30$，
+误差不单调，上表中 $M=60$ 首次满足 $\delta_s<10^{-45/20}\approx0.0056234$，故取 $M=60,\ N=61$。令 $t=n-30$，
 \[
  h[n]=\frac{I_0(\beta\sqrt{1-(t/30)^2})}{I_0(\beta)}
  \frac{\cos(a_ct)-\cos(b_ct)}{\pi t},\qquad 0\le n\le60,\quad n\ne30.

@@ -5,7 +5,7 @@
 \par \eq{(x[n],x[n+4])\xrightarrow{B}(s_n,d_n),\quad n=0,1,2,3.}
 \par \eq{B(s_0,s_2)=(a,b),\quad B(s_1,s_3)=(c,d),\quad B(a,c)=(X_0,X_4),\quad B(b,-jd)=(X_2,X_6).}
 \par \eq{B(d_0-jd_2,W_8(d_1-jd_3))=(X_1,X_5),\quad B(d_0+jd_2,W_8^3(d_1+jd_3))=(X_3,X_7).}
-\par （3）和差及乘$\pm j$不计，只有$W_8,W_8^3$各一次，共2次复乘。
+\par （3）和差及乘$\pm j$不计，$n=0$ 时两路权值都为一，$n=1$ 时分别为 $W_8,W_8^3$，共 $2(Q-1)=2$ 次复乘。
 \two （1）设$Q=N/4,\ W_N=e^{-j2\pi/N}$。\pivot{将DFT按$n$除以$Q$的余数改写}。
 \par \eq{X[k]=\sum_{n=0}^{Q-1}W_N^{nk}\sum_{t=0}^3x[n+tQ](-j)^{tk}.}
 \par 依次记四个输入为$a,b,c,d$。取$k=2r$，内和为$(a+c)+(-1)^r(b+d)$，恰是半长DFT前后两项合并。令$s_n=a+c,s_{n+Q}=b+d$，得$X[2r]=\mathrm{DFT}_{2Q}(s)[r]$，$0\le r<2Q$。

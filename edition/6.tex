@@ -1,6 +1,6 @@
-\one 因 $0<|a|<1$，负下标仅有五项，且
+\one 等比级数 $\sum_{n=0}^\infty r^n=1/(1-r)$ 对 $r$ 求导后乘 $r$，得 $\sum_{n=0}^\infty nr^n=r/(1-r)^2$（$0\le r<1$）。取 $r=|a|$。因 $0<|a|<1$，负下标仅有五项，且
 \[\sum_{n=0}^\infty n|x[n]|\le\sum_{n=0}^\infty n|a|^n=\frac{|a|}{(1-|a|)^2}<\infty.\]
 故可逐项求导。\pivot{利用 DTFT 的周期性}，
 \[\int_{-\pi}^{\pi}Y(e^{j\omega})\,d\omega=X(e^{j\pi})-X(e^{-j\pi})=0.\]
 \two \pivot{由 $y[n]=-jnx[n]$，在逆变换中令 $n=0$}，得
-\[\int_{-\pi}^{\pi}Y(e^{j\omega})\,d\omega=2\pi y[0]=0.\]
+\[\int_{-\pi}^{\pi}Y(e^{j\omega})\,d\omega=2\pi y[0]=2\pi(-j)\cdot0\cdot x[0]=0.\]

@@ -11,12 +11,14 @@
  =\begin{cases}\dfrac{\sin(bt)-\sin(at)}{\pi t},&t\ne0,\\
  (b-a)/\pi=0.225,&t=0.\end{cases}
 \]
-取整数延迟的 I 型。由阻带峰值上限 $0.01$ 得
+取整数延迟的 I 型。$A=-20\log_{10}\delta_s=-20\log_{10}0.01=40\,\mathrm{dB}$，$\Delta\omega=0.1\pi$，
 \[
- \beta=0.5842(19)^{0.4}+0.07886(19)\approx3.39532,\qquad
- M_0=\frac{32}{2.285(0.1\pi)}\approx44.58.
+ \begin{aligned}
+ \beta&=0.5842(A-21)^{0.4}+0.07886(A-21)=0.5842(19)^{0.4}+0.07886(19)\approx3.39532,\\
+ M_0&=\frac{A-8}{2.285\,\Delta\omega}=\frac{40-8}{2.285(0.1\pi)}\approx44.58.
+ \end{aligned}
 \]
-向上取偶阶 $46$ 时阻带峰值约 $0.007263$，满足题设的阻带衰减。故取 $M=46$、长度 $47$。令 $t=n-23$，
+取偶阶 $M=2\lceil M_0/2\rceil=46$ 时阻带峰值约 $0.007263$，满足题设的阻带衰减。长度 $N=M+1=47$。令 $t=n-M/2=n-23$，
 \[
  w[n]=\frac{I_0(\beta\sqrt{1-(t/23)^2})}{I_0(\beta)},\qquad
  g[n]=w[n]g_d(t),\quad 0\le n\le46.

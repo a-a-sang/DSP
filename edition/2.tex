@@ -1,6 +1,6 @@
-\one 采样周期 $T=1/10^4=10^{-4}\,\mathrm{s}$。\pivot{把图中的两个转折频率换成数字角频率}，有
+\one 采样周期 $T=1/f_s=1/10^4=10^{-4}\,\mathrm{s}$。\pivot{把图中的两个转折频率换成数字角频率}，有
 \[
- \Omega_1T=\pi,\qquad \Omega_2T=2\pi,\qquad
+ \Omega_1T=10^4\pi\cdot10^{-4}=\pi,\quad \Omega_2T=2\cdot10^4\pi\cdot10^{-4}=2\pi,\quad
  \X=\frac1T\sum_{k=-\infty}^{\infty}X_a\left(j\frac{\omega-2k\pi}{T}\right).
 \]
 令 $U(\omega)=X_a(j\omega/T)$。下图横轴为 $\omega/\pi$，虚线为移位后的副本，叠加前尚未乘 $1/T$。
@@ -19,7 +19,7 @@
 \end{tikzpicture}\par}
 因为原谱为实偶函数，只需计算 $0<\omega<\pi$。此时 \pivot{$\omega$ 落在原谱的斜边上，$\omega-2\pi$ 落在负频一侧的平台上}。其余各项均为零，故
 \[
- \X=10^4\left[1-\frac{1-0.2}{\pi}\omega+0.2\right]
+ \X=\frac{U(\omega)+U(\omega-2\pi)}T=10^4\left[1-\frac{1-0.2}{\pi}\omega+0.2\right]
  =12000-\frac{8000}{\pi}\omega .
 \]
 由偶对称性及周期性，$\X=12000-8000|\omega|/\pi$（$|\omega|\le\pi$，端点取相邻区间的极限），再作 $2\pi$ 周期延拓。

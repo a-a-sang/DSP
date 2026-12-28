@@ -1,5 +1,5 @@
-\one 重叠相加法中每段作一次 IFFT。为使循环卷积等于线性卷积，每段输入长度 $L$ 应满足
-\eq{\pivot{L+49-1\le128}\quad\Rightarrow\quad L_{\max}=80,\qquad N_{\rm IFFT}=\left\lceil\frac{2000}{80}\right\rceil=25.}
+\one 重叠相加法中每段作一次 IFFT。为使循环卷积等于线性卷积，每段输入长度 $L$ 应满足 $L+M-1\le N$，其中 $M=49,N=128$，输入总长 $L_x=2000$。故
+\eq{\pivot{L+49-1\le128}\quad\Rightarrow\quad L_{\max}=N-M+1=80,\quad N_{\rm IFFT}=\left\lceil\frac{L_x}{L_{\max}}\right\rceil=\left\lceil\frac{2000}{80}\right\rceil=25.}
 各段补 $128-80=48$ 个零，短序列补 $128-49=79$ 个零。各段与短序列作 FFT，频谱逐点相乘后作 IFFT。第$r$段从$80r$处叠加，前后段重合 48 点。若后一段的段内序号为 $i$，则同一输出在前一段的序号为 $i+80$，其中 $0\le i<48$。末段起点为 $24\times80=1920$。在最后两段写出全局下标，
 \eq{\begin{array}{c|c|c|c}r&\text{读入}&\text{块卷积覆盖}&\text{须与前块相加}\\\hline23&1840\sim1919&1840\sim1967&1840\sim1887\\24&1920\sim1999&1920\sim2047&1920\sim1967\end{array}}
 末段第 $80$ 至 $127$ 点给出 $y[2000]$ 至 $y[2047]$，已包含卷积尾部，故共需 $25$ 次 IFFT。

@@ -4,9 +4,9 @@
 \]
 由 $0\le i-m\le N-1\ (0\le m<M)$ 得 $M-1\le i\le N-1$，故每段可保留 $B=N-M+1$ 个有效输出样值。
 
-\one （1）$M=49$，每段保留 $B=128-49+1=80$ 点。需输出全部线性卷积，故
-\eq{N_{\rm IFFT}=\pivot{\left\lceil\frac{2000+49-1}{80}\right\rceil}=\left\lceil\frac{2048}{80}\right\rceil=26.}
-（2）设段号 $r$ 从 0 开始，取 $x_r[i]=x[80r-48+i]$，$0\le i\le127$，越界取零。第一段由 $48$ 个零和 $x[0]$ 至 $x[79]$ 组成。将各段的 DFT 与滤波器的 DFT 逐点相乘，作逆变换后，舍去段内序号为 $0$ 至 $47$ 的样值。因 \pivot{$i=47$ 时 $i-48=-1\equiv127\bmod128$}，而 $i=48$ 时 $i-48=0$，故从 $i=48$ 起顺次拼接输出。
+\one （1）$M=49$，每段保留 $B=128-49+1=80$ 点。需输出长为 $L_x+M-1$ 的全部线性卷积，故
+\eq{N_{\rm IFFT}=\left\lceil\frac{L_x+M-1}B\right\rceil=\pivot{\left\lceil\frac{2000+49-1}{80}\right\rceil}=\left\lceil\frac{2048}{80}\right\rceil=26.}
+（2）设段号 $r$ 从 0 开始，取 $x_r[i]=x[rB-(M-1)+i]=x[80r-48+i]$，$0\le i\le127$，越界取零。第一段由 $48$ 个零和 $x[0]$ 至 $x[79]$ 组成。将各段的 DFT 与滤波器的 DFT 逐点相乘，作逆变换后，舍去段内序号为 $0$ 至 $47$ 的样值。因 \pivot{$i=47$ 时 $i-48=-1\equiv127\bmod128$}，而 $i=48$ 时 $i-48=0$，故从 $i=48$ 起顺次拼接输出。
 \[
  v_r[i]=y[80r+i-48],\qquad 48\le i\le127 .
 \]

@@ -1,8 +1,8 @@
 \one 频率以 kHz 计。\pivot{正频带 $[3,5]$ 应位于相邻的两个折叠频率之间}，故
-\[ \frac{mf_s}{2}\le3<5\le\frac{(m+1)f_s}{2},\quad m=0,1,\ldots .\]
+\[ \frac{mf_s}{2}\le f_L<f_H\le\frac{(m+1)f_s}{2}\quad\Rightarrow\quad\frac{mf_s}{2}\le3<5\le\frac{(m+1)f_s}{2},\quad m=0,1,\ldots .\]
 当 $m=0$ 时，$f_s\ge10$。当 $m\ge1$ 时，
-\[ \frac{10}{m+1}\le f_s\le\frac6m\ \Rightarrow\ \pivot{10m\le6(m+1)}\ \Rightarrow\ m\le\frac32.\]
+\[ \frac{2f_H}{m+1}\le f_s\le\frac{2f_L}{m}\quad\Rightarrow\quad\frac{10}{m+1}\le f_s\le\frac6m\ \Rightarrow\ \pivot{10m\le6(m+1)}\ \Rightarrow\ m\le\frac32.\]
 此时只能取 $m=1$，得 $5\le f_s\le6$。允许频带端点相接时，$\boxed{f_{s,\min}=5\,\mathrm{kHz}}$。
-\two 把所有频率按$f_s$取余。两条带各宽$2$，若不重叠，一个周期至少要容纳总宽$4$，所以$f_s\ge4$。这一必要条件并不保证频带平移后互不重叠。
+\two 把所有频率按$f_s$取余。一个主周期内须容纳两条宽为 $B=f_H-f_L$ 的频带，故 $f_s\ge 2B=2(5-3)=4$。这一必要条件并不保证频带平移后互不重叠。
 \par 考察$4\le f_s<5$。\pivot{把负频带$[-5,-3]$向右平移两个周期}，得到$[2f_s-5,2f_s-3]$。左端在$[3,5)$内，右端至少为$5$，必与$[3,5]$有正长度交集。
 \par 再取$f_s=5$，在$[-2.5,2.5]$内，正频带左移$5$落在$[-2,0]$，负频带右移$5$落在$[0,2]$。两者只在零点相接，周期边界也有空隙，故最小采样率为$5\,\mathrm{kHz}$。

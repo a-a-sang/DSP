@@ -8,15 +8,15 @@ $m=0$ 对应普通低通采样，只保留下界 $2f_H$。
 
 \one （1）要使采样率区间非空，须有
 \eq{\pivot{m(f_H-f_L)\le f_L}\quad\Rightarrow\quad m\le\frac{3}{5-3}=1.5.}
-当 $m=0$ 时，$f_s\ge10$ kHz。当 $m=1$ 时，$5\le f_s\le6$ kHz。故取 $f_s=5000$ Hz，$T_s=1/5000=0.2$ ms。此时 $[3,5]-5=[-2,0]$ kHz，$[-5,-3]+5=[0,2]$ kHz，两段只在零点相接。这一步依赖题目允许端点相接。
+当 $m=0$ 时，$f_s\ge10$ kHz。当 $m=1$ 时，$2\times5/(1+1)\le f_s\le2\times3/1$，即 $5\le f_s\le6$ kHz。故取 $f_s=5000$ Hz，$T_s=1/5000=0.2$ ms。此时 $[3,5]-5=[-2,0]$ kHz，$[-5,-3]+5=[0,2]$ kHz，两段只在零点相接。这一步依赖题目允许端点相接。
 
 （2）\pivot{Hamming 窗频谱主瓣全宽约 $8\pi/M$}，故按半主瓣宽度计算，
 \[
  \Delta F\simeq\frac{4\pi}{M}\frac{f_s}{2\pi}
  =\frac{2}{T_{\rm obs}}\le8\,\mathrm{Hz},
- \qquad T_{\rm obs,min}=0.25\,\mathrm{s}.
+ \qquad T_{\rm obs,min}=\frac28\,\mathrm s=0.25\,\mathrm{s}.
 \]
-（3）$\displaystyle M_{\min}=5000\times0.25=1250$，由 $1024<1250\le2048$ 得 $N_{\min}=2048$。按此近似，先对 $1250$ 点加 Hamming 窗，再补 $2048-1250=798$ 个零。
+（3）$\displaystyle M_{\min}=\lceil f_s T_{\rm obs,min}\rceil=5000\times0.25=1250$，由 $1024<1250\le2048$ 得 $N_{\min}=2048$。按此近似，先对 $1250$ 点加 Hamming 窗，再补 $2048-1250=798$ 个零。
 上述 $8\pi/M$ 是主瓣全宽的常用近似。周期型海明窗的首零点为 $4\pi/M$（本题长度下）；若取对称型 $w[n]=0.54-0.46\cos(2\pi n/(M-1))$，应求下式的第一个正根：
 \eq{\sum_{n=0}^{M-1}w[n]\cos\!\left[2\pi f\left(n-\frac{M-1}{2}\right)/5000\right]=0.}
 当 $M=1250,1252,1253$ 时，首零频率分别约为 $8.01344,8.00062,7.99422$ Hz。若对称窗按精确首零判据取值，需取 1253 点，时长 $0.2506$ s，最小基二长度仍为 2048。

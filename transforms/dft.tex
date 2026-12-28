@@ -1,0 +1,215 @@
+\sheet{DFT　从三个角度理解同一组频率样值}
+设 $W_N=e^{-j2\pi/N}$，$\omega_k=2\pi k/N$，$\langle r\rangle_N$ 为 $r$ 除以 $N$ 所得的非负余数。记 $\delta_N[r]$ 在 $N\mid r$ 时为 $1$，其余为 $0$。正、逆变换分别为
+\[
+ X[k]=\sum_{n=0}^{N-1}x[n]W_N^{kn},\qquad
+ x[n]=\frac1N\sum_{k=0}^{N-1}X[k]W_N^{-kn},\qquad 0\le n,k<N .
+\]
+\sub{一组正交基　为什么逆变换要除以 $N$？}
+把 $x[0],\ldots,x[N-1]$ 看成一个向量。第 $k$ 个基向量的第 $n$ 个分量为 $e^{j\omega_k n}$。两个基向量作内积，频率相同时每项等于 $1$，其余情形下由等比求和得
+\[
+ \sum_{n=0}^{N-1}W_N^{(k-l)n}=
+ \begin{cases}N,& k\equiv l\pmod N,\\
+ \dfrac{1-W_N^{(k-l)N}}{1-W_N^{k-l}}=0,& k\not\equiv l\pmod N .
+ \end{cases}
+\]
+故 $F=(W_N^{kn})$ 满足 $F^{\mathrm H}F=NI$，$F^{-1}=F^{\mathrm H}/N$。$X[k]$ 是内积，展开系数才是 $X[k]/N$。第 3-6 题只留一项时，直接由逆变换取相邻样值之比，初相位便消去了。
+\sub{周期序列的频域表示　为什么两端可以相接？}
+将逆变换右端的 $n$ 换为 $n+N$，每个指数都不变，得到以 $N$ 为周期的序列 $\widetilde x[n]$。它的傅里叶级数系数为 $X[k]/N$。每个复指数对应一组冲激，因而
+\[
+ \widetilde X(e^{j\omega})=\frac{2\pi}{N}\sum_{k\in\mathbb Z}X[\langle k\rangle_N]\,
+ \delta(\omega-2\pi k/N).
+\]
+$X[k]$、级数系数、冲激权重相差常数因子。把一个周期向右移一位后，$n=0$ 处取到原来的 $x[N-1]$。这正是循环移位的来由。
+\sub{非周期序列的频域采样　短变换会把哪些点相加？}
+设 $u[n]$ 绝对可和，对其 DTFT 一周期等间隔取 $N$ 点。把频率样值代回逆变换，利用上面的正交关系得
+\[
+ \frac1N\sum_{k=0}^{N-1}U(e^{j\omega_k})e^{j\omega_k n}
+ =\sum_{m\in\mathbb Z}u[m]\delta_N[n-m]=\sum_{q\in\mathbb Z}u[n+qN].
+\]
+若已知非零区间在 $0\le n<L\le N$ 内，便能取出原序列。若起点为负，要按原下标还原。若同一余数上有多个未知样值，一般只能求得它们的和。第 4-22 题频率整体偏移 $\omega_0$ 时，须先将 $u[m]$ 乘 $e^{-j\omega_0m}$ 再折叠，因为同余项的相位未必相同。
+\sub{从频率样值重构连续频谱}
+若 $u[n]$ 只在 $0\le n<N$ 内非零，以 IDFT 代入 DTFT 并交换求和次序，便得
+\[
+ U(e^{j\omega})=\frac1N\sum_{k=0}^{N-1}U(e^{j\omega_k})D_N(\omega-\omega_k),\quad
+ D_N(\theta)=\sum_{n=0}^{N-1}e^{-jn\theta}.
+\]
+在原频点处 $D_N(\omega_l-\omega_k)=N\delta_N[l-k]$，插值恰好返回原值。若已发生时域混叠，此式重构的是折叠后一个周期的 DTFT。
+
+若样值来自采样率为 $f_s$ 的连续信号，第 $k$ 点的有符号频率可取
+\[
+ f_k=\begin{cases}kf_s/N,&0\le k<N/2,\\
+ (k-N)f_s/N,&N/2\le k<N.
+ \end{cases}
+\]
+例如 $N=8$ 时第 $7$ 点对应 $-f_s/8$，与第 $1$ 点互为相反数。偶数长度时第 $N/2$ 点对应的 $\pm f_s/2$ 是同一个离散频率，不能重复计数。
+
+\sheet{DFT　常用变换对与补零、插零、重复}
+\sub{由等比和得到的变换对}
+下表取 $0\le n,k<N$，$r,m$ 是整数，$\omega_m=2\pi m/N$，$R_L[n]$ 在 $0\le n<L\le N$ 时取 $1$，其余取 $0$。令
+\[
+ D_L(\theta)=\sum_{n=0}^{L-1}e^{-jn\theta}
+ =e^{-j(L-1)\theta/2}\frac{\sin(L\theta/2)}{\sin(\theta/2)},\qquad D_L(2\pi q)=L,\quad q\in\mathbb Z.
+\]
+\par\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+时间序列 $x[n]$ & $N$ 点 DFT $X[k]$\\
+\midrule
+$\delta_N[n-r]$ & $W_N^{kr}$\\
+$1$ & $N\delta_N[k]$\\
+$(-1)^n$，$N$ 为偶数 & $N\delta_N[k-N/2]$\\
+$Ae^{j(\omega_m n+\varphi)}$ & $NAe^{j\varphi}\delta_N[k-m]$\\
+$\cos(\omega_m n+\varphi)$ & $\dfrac N2(e^{j\varphi}\delta_N[k-m]+e^{-j\varphi}\delta_N[k+m])$\\[3pt]
+$\sin(\omega_m n+\varphi)$ & $\dfrac N{2j}(e^{j\varphi}\delta_N[k-m]-e^{-j\varphi}\delta_N[k+m])$\\[3pt]
+$R_L[n]$ & $D_L(\omega_k)$\\
+$R_L[n]e^{j\omega_0n}$，$\omega_0$ 任意 & $D_L(\omega_k-\omega_0)$\\
+$a^n R_L[n]$ & $\dfrac{1-(aW_N^k)^L}{1-aW_N^k}$，$aW_N^k=1$ 时取 $L$\\[4pt]
+$\displaystyle\sum_{q=0}^{Q-1}\delta_N[n-qP]$，$N=PQ$ & $Q\delta_Q[k]$\\
+\bottomrule
+\end{tabular*}
+
+表末一行的公比为 $W_N^{kP}=W_Q^k$，故仅 $Q$ 的整数倍序号留下。余弦、正弦两式可由欧拉公式直接相加、相减。若 $2m\equiv0\pmod N$，两条谱线落在同一点，须先合并复系数。例如 $m=0$ 时正弦的直流值为 $N\sin\varphi$。第 3-8 题中 $N=8,m=1$，卷积只需另一序列的第 $1,7$ 个频点。
+\sub{第 3-2 题　同样延长至 $QN$ 点，先写出原样值的新下标}
+设原序列有 $N$ 点，记其 DTFT 为 $U(e^{j\omega})$，DFT 为 $X[k]$。下表中 $0\le r<N$，$0\le s<Q$，未列位置均为零，$\theta_k=2\pi k/(QN)$。
+\par\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+操作 & $x[r]$ 所在位置 & 新的 $QN$ 点 DFT\\
+\midrule
+末尾补零 & $r$ & $U(e^{j\theta_k})$，第 $Ql$ 点为 $X[l]$\\
+相邻样值间插零 & $Qr$ & $X[\langle k\rangle_N]$\\
+每个样值连续重复 & $Qr+s$ & $D_Q(\theta_k)X[\langle k\rangle_N]$\\
+整段重复 & $r+sN$ & $QX[l]$（$k=Ql$），其余为零\\
+\bottomrule
+\end{tabular*}
+
+取 $Q=2$，对 $(a,b)$ 分别得到 $(a,b,0,0)$、$(a,0,b,0)$、$(a,a,b,b)$ 和 $(a,b,a,b)$。第三种把插零序列延迟一点后与自身相加，故多出 $1+e^{-j\theta_k}$。第四种把整段延迟 $N$ 点后相加，多出 $1+(-1)^k$。末尾补零只使取样更密，$D_L$ 的首零点仍由实际记录长 $L$ 决定。
+
+\sheet{DFT　循环性质与共轭对称}
+\sub{下标先按模 $N$ 化简}
+本页简写 $x[n-r]=x[\langle n-r\rangle_N]$，频域同理。以循环右移为例，令 $m=\langle n-r\rangle_N$，则 $m$ 仍遍历一个周期，且 $W_N^{kn}=W_N^{km}W_N^{kr}$。由此得到下表的第二行。
+\par\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+运算 & 时间序列 & 频率序列\\
+\midrule
+线性组合 & $ax[n]+by[n]$ & $aX[k]+bY[k]$\\
+循环右移 $r$ 点 & $x[n-r]$ & $W_N^{kr}X[k]$\\
+频率右移 $m$ 点 & $x[n]W_N^{-mn}$ & $X[k-m]$\\
+余弦调制 & $x[n]\cos(2\pi mn/N)$ & $(X[k-m]+X[k+m])/2$\\
+循环反转 & $x[-n]$ & $X[-k]$\\
+共轭 & $x^*[n]$ & $X^*[-k]$\\
+共轭反转 & $x^*[-n]$ & $X^*[k]$\\
+对偶 & $X[n]$ & $Nx[-k]$\\
+\bottomrule
+\end{tabular*}
+
+循环反转保留 $x[0]$，整列倒排则为 $x[-n-1]$，频谱还要乘 $W_N^{-k}$。若要实现自然右移，设原非零区间为 $0\le n<L$，补零至 $N\ge L+r$ 后再右移 $r\ge0$ 点即可。对偶性可由 IDFT 中令 $n=-k$ 得到，连续作两次正变换即反转并乘 $N$。
+\sub{实部、虚部与共轭对称分量}
+记 $x_{\rm c}[n]=(x[n]+x^*[-n])/2$，$x_{\rm a}[n]=(x[n]-x^*[-n])/2$。前者满足 $x_{\rm c}^*[-n]=x_{\rm c}[n]$，后者满足 $x_{\rm a}^*[-n]=-x_{\rm a}[n]$。频域用同一规则分解。
+\[
+\begin{array}{rcl@{\qquad}rcl}
+ x_{\rm c}[n]&\longleftrightarrow&\operatorname{Re} X[k]&
+ \operatorname{Re}x[n]&\longleftrightarrow& X_{\rm c}[k]\\
+ x_{\rm a}[n]&\longleftrightarrow&j\operatorname{Im} X[k]&
+ j\operatorname{Im}x[n]&\longleftrightarrow& X_{\rm a}[k]
+\end{array}
+\]
+因此实序列与共轭对称谱等价，纯虚序列与共轭反对称谱等价。若 $x$ 为实序列，其偶、奇部分分别变换为 $\operatorname{Re}X$ 和 $j\operatorname{Im}X$。由反转与共轭两行还可直接列出
+\[
+\begin{array}{c|cccc}
+ x[n]&\text{实偶}&\text{实奇}&\text{纯虚偶}&\text{纯虚奇}\\ \hline
+ X[k]&\text{实偶}&\text{纯虚奇}&\text{纯虚偶}&\text{实奇}
+\end{array}
+\]
+实序列的幅度谱为偶函数。非零频点处 $\arg X[-k]\equiv-\arg X[k]\pmod{2\pi}$，负实数的相位可记为 $\pi$ 或 $-\pi$。零值处没有确定的相位。
+\sub{第 3-1、3-3 题　缺失频点能否恢复？}
+先解 $2k\equiv0\pmod N$。实序列的 $X[0]$ 和偶数长度时的 $X[N/2]$ 必为实数，但丢失后各剩一个未知实数。其余频点一对只要保留一个即可恢复，整对丢失则剩两个未知实数。
+
+例如 $N=32$，丢失 $7,25,16$ 三点。写为 $a+jb,a-jb,c$ 后，已知 $x[0]$ 与 $x[16]$ 只能确定 $2a+c, -2a+c$。两式均不含 $b$，再给一个含非零正弦权的样值才可确定 $b$。判断唯一性要看独立方程数。
+
+\sheet{DFT　奇偶频点与前后两半的关系}
+\sub{第 4-2、4-5、4-6 题　什么时候奇频或偶频全部为零？}
+取 $N=2M$。把相隔 $M$ 点的两项合并，后一项的指数因子多出 $W_N^{kM}=(-1)^k$。于是
+\[
+ \begin{aligned}
+ X[k]&=\sum_{n=0}^{M-1}\bigl(x[n]+(-1)^kx[n+M]\bigr)W_N^{kn},\\
+ X[2r]&=\sum_{n=0}^{M-1}(x[n]+x[n+M])W_M^{rn},\\
+ X[2r+1]&=\sum_{n=0}^{M-1}(x[n]-x[n+M])W_N^n W_M^{rn},\qquad 0\le r<M .
+ \end{aligned}
+\]
+每一支都是可逆的 $M$ 点 DFT，且 $W_N^n$ 不为零，故可以从频谱反推时域结构。
+\par\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+时域条件（$0\le n<M$）& 等价的频域条件（$0\le r<M$）\\
+\midrule
+$x[n+M]=x[n]$ & $X[2r+1]=0$\\
+$x[n+M]=-x[n]$ & $X[2r]=0$\\
+$x[2n+1]=0$（奇序号为零）& $X[r+M]=X[r]$\\
+$x[2n]=0$（偶序号为零）& $X[r+M]=-X[r]$\\
+\bottomrule
+\end{tabular*}
+
+末两行由 $W_N^{(k+M)n}=(-1)^nW_N^{kn}$ 得出。若只将输入的前后两半交换，等于循环移动 $M$ 点，故偶频不变，奇频变号。第 4-5 题两半反号，奇频支路中的差可化为 $2x[n]$。第 4-6 题没有此条件，不能把后半段直接略去。
+\sub{第 3-7 与 4-7 题　只保留奇频，为什么得到两种结果？}
+第一种做法保持原下标，令偶频为零，再作 $N$ 点 IDFT。奇频选择因子为 $(1-(-1)^k)/2$，利用循环移位性质得
+\[
+ y[n]=\frac1N\sum_{r=0}^{M-1}X[2r+1]W_N^{-(2r+1)n}
+ =\frac{x[n]-x[\langle n+M\rangle_N]}2 .
+\]
+第二种做法重新编号，令 $Z[r]=X[2r+1]$，作 $M$ 点 IDFT。将上式中的 $W_N^{-n}$ 提到和号外，可见
+\[
+ z[n]=\frac1M\sum_{r=0}^{M-1}Z[r]W_M^{-rn}=2W_N^ny[n],\qquad 0\le n<M .
+\]
+倍数 $2$ 来自 $1/M$ 与 $1/N$，旋转因子来自奇频下标多出的 $1$。若改取偶频，则只有倍数变化，没有旋转因子。
+\sub{第 3-5 题　从两组频率样值拆出交织的两列}
+若 $y[2n]=a[n],\,y[2n+1]=b[n]$，记 $A,B$ 为各自的 $M$ 点 DFT。奇数位置多出 $W_N^k$，而把 $k$ 换成 $k+M$ 只使这一项反号。故对 $0\le k<M$，
+\[
+ \begin{aligned}
+ Y[k]&=A[k]+W_N^kB[k], & A[k]&=\tfrac12(Y[k]+Y[k+M]),\\
+ Y[k+M]&=A[k]-W_N^kB[k], & B[k]&=\tfrac12 W_N^{-k}(Y[k]-Y[k+M]).
+ \end{aligned}
+\]
+若相邻样值两两对换，只需交换 $A,B$ 再合成。不能把整列一律右移一点，因为两类位置的移动方向正好相反。
+
+\sheet{DFT　循环卷积、相关与能量}
+\sub{乘积的逆变换　循环卷积从哪里来？}
+把 $X[k]$ 展开，剩下的内和就是 $Y[k]$ 在 $n-m$ 处的逆变换。下标超出一个周期时按模 $N$ 取值，故
+\[
+ \frac1N\sum_{k=0}^{N-1}X[k]Y[k]W_N^{-kn}
+ =\sum_{m=0}^{N-1}x[m]\,\frac1N\sum_{k=0}^{N-1}Y[k]W_N^{-k(n-m)}
+ =\sum_{m=0}^{N-1}x[m]y[\langle n-m\rangle_N].
+\]
+记右端为 $(x\circledast_N y)[n]$。由于乘法可交换，可结合，循环卷积也可交换、结合。反过来，在时域逐点相乘，展开一个因子的 IDFT 后，频域须保留 $1/N$。
+\[
+ x\circledast_N y\ \longleftrightarrow\ X[k]Y[k],\qquad
+ x[n]y[n]\ \longleftrightarrow\ \frac1N\sum_{l=0}^{N-1}X[l]Y[\langle k-l\rangle_N].
+\]
+\sub{第 3-9、3-10 题　先算线性卷积，再按同余下标相加}
+设 $c=x*y$ 为线性卷积。将两序列分别按周期 $N$ 折叠到一个周期，其 DFT 等于各自 DTFT 的等间隔采样。两谱相乘后得到 $C(e^{j\omega_k})$，作 IDFT 必有
+\[
+ c_N[n]=\sum_{q\in\mathbb Z}c[n+qN],\qquad 0\le n<N .
+\]
+若两列从零开始，长度为 $L,P$，则末项下标为 $L+P-2$。取 $N\ge L+P-1$ 并分别补零，即可直接读出线性卷积。若 $L=4,P=5,N=6$，则
+\[
+ c_6=(c[0]+c[6],\,c[1]+c[7],\,c[2],\,c[3],\,c[4],\,c[5]).
+\]
+同一计算也可把 $x[m]$ 看作权，累加循环右移 $m$ 点的 $y$。用多项式时，先以 $t^m$ 代表延迟 $m$ 点，乘积中令 $t^N=1$，恰将同余项合并。若 $c$ 的范围为 $[-3,39]$，$N=32$，则左端移入 $29$ 至 $31$，右端移入 $0$ 至 $7$，只有 $8$ 至 $28$ 保证不受两端影响。
+\sub{第 3-4 题　相关的共轭加在哪一列？}
+按 $r_{xy}[\ell]=\sum_m x[m]y^*[m-\ell]$ 定义线性相关。把第二列共轭反转后与第一列卷积，即得同一式子。对一个周期求和时，
+\[
+ r_{xy,N}[\ell]=\sum_{m=0}^{N-1}x[m]y^*[\langle m-\ell\rangle_N]
+ \ \longleftrightarrow\ X[k]Y^*[k],\qquad
+ r_{yx,N}[\ell]=r_{xy,N}^*[-\ell].
+\]
+若欲求线性相关，$x,y$ 的有效下标分别为 $0$ 至 $L-1$、$0$ 至 $P-1$。各自从 $L,P$ 起补零至 $N\ge L+P-1$ 点。由 $0\le m-\ell<P$ 可知负延迟 $-(P-1),\ldots,-1$ 位于逆变换的末 $P-1$ 点，须移到 $0,\ldots,L-1$ 之前。
+\sub{取零延迟得帕塞瓦尔等式}
+\[
+ \sum_{n=0}^{N-1}x[n]y^*[n]=\frac1N\sum_{k=0}^{N-1}X[k]Y^*[k],\qquad
+ \sum_{n=0}^{N-1}|x[n]|^2=\frac1N\sum_{k=0}^{N-1}|X[k]|^2.
+\]
+令 $y=x$，循环自相关的 DFT 为 $|X[k]|^2$。若求周期序列的平均功率，上式右端还须再除以 $N$。
+
+\sub{用单个冲激检查延迟的正负}
+设 $x[n]=\delta_N[n-a]$，$y[n]=\delta_N[n-b]$。代入卷积与相关定义，分别要求 $n-a\equiv b$ 及 $a-\ell\equiv b\pmod N$。频域中也能直接看出区别，
+\[
+ X[k]Y[k]=W_N^{k(a+b)},\qquad X[k]Y^*[k]=W_N^{k(a-b)} .
+\]
+例如 $a=1,b=3,N=8$，卷积出现在 $4$，相关出现在 $-2$，即 IDFT 输出的第 $6$ 号位置。若题中改用 $y^*[m+\ell]$，相关峰应反向移到 $2$。

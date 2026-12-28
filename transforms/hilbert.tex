@@ -1,0 +1,223 @@
+\sheet{Hilbert　由实因果序列的频谱实部或虚部求全谱}
+\sub{先看已知量是频谱的一部分，还是序列的一部分}
+以下记 $X(\omega)=\sum_n x[n]e^{-j\omega n}=X_R(\omega)+jX_I(\omega)$。第 9-4、9-5 题给的是频谱的实部或虚部，能否补出另一部分，要看时域因果性。第 9-7 题给的是复序列的实部，能否求出虚部，要看频谱是否单边。两处“实部”的自变量不同。
+\sub{因果性使反折前后的样值不再重叠，只有原点例外}
+设 $x[n]$ 实、因果、绝对可和，$u[0]=1$。由于 $x[-n]\leftrightarrow X(-\omega)=X^*(\omega)$，
+\[
+ x_e[n]=\frac{x[n]+x[-n]}2\ \longleftrightarrow\ X_R,\qquad
+ x_o[n]=\frac{x[n]-x[-n]}2\ \longleftrightarrow\ jX_I .
+\]
+当 $n>0$ 时，$x[-n]=0$，故 $2x_e[n]=2x_o[n]=x[n]$。但 $x_e[0]=x[0]$，$x_o[0]=0$，所以
+\[
+ x[n]=2x_e[n]u[n]-x[0]\delta[n]=2x_o[n]u[n]+x[0]\delta[n].
+\]
+给定 $X_R$ 即可唯一恢复 $x$。只给 $X_I$ 时，加上任意实数倍的 $\delta[n]$ 都不影响虚部。若撤掉因果条件，$\delta[n-1]$ 与 $\delta[n+1]$ 的频谱实部相同，时域却不同。
+\sub{遇到三角多项式，先比较系数}
+由 $e^{-jk\omega}=\cos k\omega-j\sin k\omega$，正下标样值同时决定一项余弦和一项负正弦，
+\[
+ X_R=x[0]+\sum_{k=1}^{\infty}x[k]\cos k\omega,\qquad
+ X_I=-\sum_{k=1}^{\infty}x[k]\sin k\omega .
+\]
+第 9-4 题中 $X_R=\cos\omega+\cos2\omega$，从而 $x[1]=x[2]=1$，$X_I=-\sin\omega-\sin2\omega$。第 9-5 题先由正弦系数求出 $x[1],x[2],x[3]$，再用题给对称性 $x[0]=x[3]$ 补上常数项。
+\sub{一般情形用周期 Hilbert 变换，积分须取柯西主值}
+在广义函数意义下，阶跃序列的 DTFT 为
+\[
+ U(\omega)=\pi\sum_{m\in\mathbb Z}\delta(\omega-2m\pi)+\frac12-\frac j2\,\mathrm{PV}\cot\frac{\omega}{2}.
+\]
+将 $2x_eu$ 变成频域周期卷积，冲激列给出 $X_R$，常数项给出 $x_e[0]=x[0]$，恰与原点修正项抵消。记
+\[
+ (\mathcal C F)(\omega)=\frac1{2\pi}\,\mathrm{PV}\!\int_{-\pi}^{\pi}F(\theta)\cot\frac{\omega-\theta}{2}\,d\theta .
+\]
+比较虚部，再对 $2x_ou$ 作同样计算，得到
+\[
+ X_I=-\mathcal C X_R,\qquad X_R=x[0]+\mathcal C X_I,\qquad
+ x[0]=\frac1{2\pi}\int_{-\pi}^{\pi}X_R(\theta)\,d\theta .
+\]
+主值是绕奇点 $\theta=\omega$ 按周期左右各删去宽 $\varepsilon$ 的小段，再令 $\varepsilon\downarrow0$。若将核改写成 $\cot[(\theta-\omega)/2]$，上面两式中积分项的符号须同时反转。
+\sub{同一个余弦，为什么会出现两个相反的符号}
+令 $k$ 为正整数。取 $x[n]=\delta[n-k]$，其频谱是 $e^{-jk\omega}$，比较实虚部就有 $\mathcal C\cos(k\omega)=\sin(k\omega)$、$\mathcal C\sin(k\omega)=-\cos(k\omega)$，且 $\mathcal C1=0$。因果频谱互推还多一步取负，故
+\[
+ X_R=\cos(k\omega)\ \Longrightarrow\ X_I=-\sin(k\omega),\qquad
+ x[n]=\cos(\omega_0n)\ \Longrightarrow\ \widehat x[n]=+\sin(\omega_0n)\quad(0<\omega_0<\pi).
+\]
+前一式的自变量为频率，后一式的自变量为时间。复核时先问给出的余弦究竟是哪一个。
+
+\sheet{Hilbert　单边频谱与时域正交分量}
+\sub{实部序列的频谱怎样从复序列的频谱取得}
+设 $z[n]=x_r[n]+jx_i[n]$，两分量均为实序列，频谱分别记作 $X_r,X_i$。由 $z^*[n]\leftrightarrow Z^*(-\omega)$，
+\[
+ X_r(\omega)=\frac{Z(\omega)+Z^*(-\omega)}2,\qquad
+ X_i(\omega)=\frac{Z(\omega)-Z^*(-\omega)}{2j}.
+\]
+这里的 $X_r$ 是 $\Re z[n]$ 的 DTFT，通常仍是复函数。第 9-7 题给出负频率上 $Z=0$，则在 $0<\omega<\pi$ 内有 $Z^*(-\omega)=0$，直接得到 $Z=2X_r=2jX_i$。在负频带由共轭对称性补全，
+\[
+ X_i(\omega)=H_{\mathcal H}(\omega)X_r(\omega),\qquad
+ H_{\mathcal H}(\omega)=
+ \begin{cases}
+ -j,&0<\omega<\pi,\\
+ +j,&-\pi<\omega<0 .
+ \end{cases}
+\]
+\sub{由理想移相器求冲激响应}
+频响作 $2\pi$ 周期延拓。逆变换时把负频率段换元为 $\omega\mapsto-\omega$，两段的余弦项抵消，
+\[
+ \begin{aligned}
+ h_{\mathcal H}[n]
+ &=\frac1{2\pi}\int_0^\pi\!\left(-je^{j\omega n}+je^{-j\omega n}\right)d\omega
+ =\frac1\pi\int_0^\pi\sin(n\omega)\,d\omega\\
+ &=\begin{cases}\dfrac{1-\cos(\pi n)}{\pi n},&n\ne0,\\0,&n=0\end{cases}
+ =\begin{cases}\dfrac{2}{\pi n},&n\text{ 为奇数},\\0,&n\text{ 为偶数}.\end{cases}
+ \end{aligned}
+\]
+定义 $\widehat x=\mathcal H x=h_{\mathcal H}*x$。核为实奇序列、双边无限长，且绝对值之和发散。理想变换在有限能量信号上可按频域乘法定义，不能直接作为因果稳定的实时滤波器。
+\sub{为什么解析信号的正频率要加倍}
+对实输入 $x$，构造 $z=x+j\widehat x$，其频谱 $Z=(1+jH_{\mathcal H})X$。逐项相加可见
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+频率位置 & 原支路 & $\widehat x$ 支路 & $j\widehat x$ 支路 & 合成增益\\
+\midrule
+$0<\omega<\pi$ & $1$ & $-j$ & $1$ & $2$\\
+$-\pi<\omega<0$ & $1$ & $j$ & $-1$ & $0$\\
+$\omega=0,\pi\pmod{2\pi}$ & $1$ & $0$ & $0$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+只保留正半谱而不加倍，取实部时非端点分量会少一半。反过来 $x-j\widehat x$ 保留负半谱。单独观察实信号 $\widehat x$，仍然有正负频率两份。
+\sub{遇到直流和交替序列时另算}
+普通频谱的单点取值不影响逆积分。对端点谱线，因 $\pi$ 与 $-\pi$ 是同一点，按实奇核的对称极限约定 $H_{\mathcal H}(0)=H_{\mathcal H}(\pi)=0$。若只要求负频开区间为零，另加 $jC+jD(-1)^n$ 仍符合条件，故须交代端点约定才能唯一确定虚部。
+\sub{第 9-7 题　由双边矩形谱恢复单边谱}
+若 $x_r[n]=\sin(\pi n/3)/(\pi n)$，$x_r[0]=1/3$，则 $X_r$ 在 $|\omega|<\pi/3$ 等于一，其余为零。保留正半轴再加倍，直接对单边矩形作逆变换，
+\[
+ z[n]=\frac1\pi\int_0^{\pi/3}e^{j\omega n}\,d\omega
+ =\frac{\sin(\pi n/3)}{\pi n}+j\frac{1-\cos(\pi n/3)}{\pi n}\quad(n\ne0).
+\]
+原点按面积求出 $z[0]=1/3$，虚部为零。实偶输入对应实奇的正交分量，也与上式一致。
+
+\sheet{Hilbert　常用变换对、性质与符号检查}
+\sub{先把频率折回主周期，再判断正负}
+以下 $0<\omega_0<\pi$，$\theta=\omega_0n+\varphi$。由复指数是 LTI 系统的特征函数，
+\[
+ \mathcal H\{\cos\theta\}
+ =\frac{-je^{j\theta}+je^{-j\theta}}2=\sin\theta,\qquad
+ \mathcal H\{\sin\theta\}
+ =\frac{-je^{j\theta}-je^{-j\theta}}{2j}=-\cos\theta .
+\]
+若 $\omega_0$ 原在 $(\pi,2\pi)$，减去 $2\pi$ 后是负频率，乘子改为 $+j$。例如 $\cos(1.6\pi n)=\cos(0.4\pi n)$，输出是 $\sin(0.4\pi n)$，直接写成 $\sin(1.6\pi n)$ 就会反号。
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+输入 $x[n]$ & $\widehat x[n]$ & $x[n]+j\widehat x[n]$\\
+\midrule
+$e^{j\theta},\ e^{-j\theta}$ & $-je^{j\theta},\ je^{-j\theta}$ & $2e^{j\theta},\ 0$\\
+$\cos\theta$ & $\sin\theta$ & $e^{j\theta}$\\
+$\sin\theta$ & $-\cos\theta$ & $-je^{j\theta}$\\
+$a\cos\theta+b\sin\theta$ & $a\sin\theta-b\cos\theta$ & $(a-jb)e^{j\theta}$\\
+$C+D(-1)^n$ & $0$ & $C+D(-1)^n$\\
+$\delta[n-m]$ & $h_{\mathcal H}[n-m]$ & $\delta[n-m]+jh_{\mathcal H}[n-m]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+第 9-1 至 9-3、9-6 题可逐项移相，也可先写最后一列再取虚部。例如 $\sqrt2\sin(0.15\pi n+\pi/4)$ 的初相先保留，减去 $\pi/2$ 后才是 $-\pi/4$。对正频率 $\angle H_{\mathcal H}=-\pi/2$，相位延迟为 $\pi/(2\omega)$，群延迟为零。两个不同频率的分量一般不能靠同一个固定时延实现正交移相。
+\sub{由频域乘子立即推出的性质}
+线性和时移不变性来自卷积。又因 $H_{\mathcal H}(-\omega)=-H_{\mathcal H}(\omega)$，时间反折会多出一个负号。对没有端点谱线的信号，
+\[
+ \mathcal H\{x[-n]\}=-\widehat x[-n],\qquad
+ \mathcal H^2x=-x,\qquad \mathcal H^{-1}=-\mathcal H .
+\]
+因此偶序列变为奇序列，奇序列变为偶序列。若 $x=x_0+C+D(-1)^n$ 且 $x_0$ 不含端点分量，则两次变换只有 $-x_0$，不能恢复丢失的端点。
+\sub{实有限能量信号的正交性与能量}
+在两个开半轴内 $|H_{\mathcal H}|=1$，又因实信号的 $|X|^2$ 为偶函数，利用 Parseval 关系得
+\[
+ \sum_n|\widehat x[n]|^2=\sum_n|x[n]|^2,\qquad
+ \sum_n x[n]\widehat x[n]=\frac1{2\pi}\int_{-\pi}^{\pi}|X(\omega)|^2H_{\mathcal H}^*(\omega)\,d\omega=0 .
+\]
+于是解析信号能量为实信号能量的两倍。算周期正弦时改用一周期平均功率。含直流或交替项时，这些分量在解析信号中只保留原功率。
+\sub{第 9-6 题　用一周期 DFT 核对正负频率}
+对实周期序列作 $N$ 点 DFT，按下标 $k$ 判断频率。$0<k<N/2$ 的点乘 $-j$，$N/2<k<N$ 的点乘 $+j$。$k=0$ 置零，偶数长度另将 $k=N/2$ 置零。若直接求解析信号，则正频点加倍，负频点清零，端点保持原值。
+例如 $N=40$，$0.1\pi$ 与 $0.35\pi$ 对应 $k=2,7$，共轭点为 $38,33$。对 $2\cos(0.1\pi n)+\sin(0.35\pi n)$，解析信号只剩 $2e^{j0.1\pi n}-je^{j0.35\pi n}$。有限记录直接用此法时得到周期延拓的结果，首尾不连续会影响边界。
+
+\sheet{Hilbert　从指定通带设计线性相位 FIR}
+\sub{先确定正频带的符号，再写理想响应}
+在 $a<\omega<b$ 取 $-j$，在 $-b<\omega<-a$ 取 $+j$，其余取零，$0\le a<b\le\pi$。为使阶数 $M$ 的实 FIR 关于 $M/2$ 反对称，先把理想响应乘 $e^{-j\omega M/2}$。令 $t=n-M/2$，则
+\[
+ h_d(t)=\frac1\pi\int_a^b\sin(\omega t)\,d\omega
+ =\begin{cases}\dfrac{\cos(at)-\cos(bt)}{\pi t},&t\ne0,\\0,&t=0.\end{cases}
+\]
+带通取两个非零边缘，高通取 $b=\pi$，全频带取 $a=0,b=\pi$。若正频带要求 $+j$，如第 9-10 题，整个式子反号。另可写成 $2\sin[(a+b)t/2]\sin[(b-a)t/2]/(\pi t)$，即低通核乘以中心频率的正弦。
+\sub{由端点决定阶数奇偶}
+乘以关于 $M/2$ 对称的窗 $w[n]$，$h[n]=w[n]h_d(n-M/2)$，$0\le n\le M$。一对反对称抽头在频域给出
+\[
+ h[n](e^{-j\omega n}-e^{-j\omega(M-n)})
+ =2jh[n]e^{-j\omega M/2}\sin[(M/2-n)\omega].
+\]
+两型在直流都为零。若 $M$ 为偶数，正弦在 $\pi$ 处也必为零。正频通带拟合 $-j$ 时相位为 $-\pi/2-\omega M/2$（模 $2\pi$），群延迟为 $M/2$。
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+类型 & 阶数与长度 & 强制零点 & 选型依据\\
+\midrule
+III & $M$ 偶，$N=M+1$ 奇 & $0,\pi$ & 带通且需要整数延迟，如 $M=18$\\
+IV & $M$ 奇，$N=M+1$ 偶 & $0$ & 通带延伸至 $\pi$ 附近，如 $M=17$\\
+\bottomrule
+\end{tabular}
+\end{center}
+IV 型的 $t$ 是半整数，$\cos(\pi t)=0$，不能套用只对整数下标成立的奇偶抽头公式。IV 型允许 $\pi$ 处增益非零，和理想无延迟变换器对端点谱线取零的约定要分开看。
+\sub{第 9-8 至 9-13 题的 Kaiser 窗计算}
+若题给的是通、阻带边缘，理想跃变放在过渡带中点。若已给理想跃变频率，则向两侧各分半个过渡带。各边取最窄的过渡宽度 $\Delta\omega$，幅度相对目标通带增益归一化，按所给容差中最小的 $\delta$ 估算（$A>8$ dB）
+\[
+ A=-20\log_{10}\delta,\quad M_0=\frac{A-8}{2.285\Delta\omega},\qquad
+ \beta=\begin{cases}
+ 0,&A<21,\\
+ 0.5842(A-21)^{0.4}+0.07886(A-21),&21\le A\le50,\\
+ 0.1102(A-8.7),&A>50.
+ \end{cases}
+\]
+取不小于 $M_0$ 且奇偶合适的试算阶数，$w[n]=I_0(\beta\sqrt{1-(2n/M-1)^2})/I_0(\beta)$。第 9-12 题 $A=40$、$\Delta\omega=0.1\pi$，$M_0\approx44.58$，按高通 IV 型先试 $45$ 阶。逐带验算规定的峰值，若不满足，保持奇偶性每次加两阶并重新取窗。
+\sub{比较第 9-8 与 9-13 题的阶数}
+同样给出 $40$ dB 阻带衰减与 $0.1\pi$ 过渡带，阶数估计相同。第 9-8 题的通带延伸至高频端，必须避开 III 型的强制零点。第 9-13 题则要把实带通和正交带通合成为复滤波器，为使两路中心一致，可同时用偶阶 $M=46$ 的 I 型与 III 型，延迟均为 23。
+若理想实支路在两侧通带都为 $1$，虚支路在正负带分别为 $-j,+j$，合成增益为 $2,0$。因此检验复通带时要比较 $|H|/2$ 与 $1$，不能直接按单位增益检查 $|H|$。
+
+\sheet{Hilbert　解析信号、复包络与频谱搬移}
+\sub{什么时候可以把调幅余弦直接换成正弦}
+令复包络 $v[n]=A[n]e^{j\varphi[n]}$，载频 $0<\omega_c<\pi$。实带通信号可写成
+\[
+ s[n]=A[n]\cos(\omega_cn+\varphi[n])
+ =\frac12 v[n]e^{j\omega_cn}+\frac12 v^*[n]e^{-j\omega_cn}.
+\]
+若 $V$ 仅占 $|\omega|\le B$，且 $B<\min(\omega_c,\pi-\omega_c)$，则第一项全在正半轴，第二项全在负半轴，没有跨过直流或折回主周期另一侧。解析信号的构造恰好把第一项加倍、第二项消去，
+\[
+ z[n]=s[n]+j\widehat s[n]=v[n]e^{j\omega_cn},\qquad
+ \widehat s[n]=A[n]\sin(\omega_cn+\varphi[n]).
+\]
+这里真正需要的是调制后的两支频带完全分开且各处于指定半轴。仅知道调制因子为实数不足以把它移出变换。例如把有正有负的 $\cos(0.6\pi n)$ 作为调制因子、$\omega_c=0.2\pi$，乘积含 $0.8\pi$ 与 $-0.4\pi$。对实余弦作变换时，后一项给出正的 $\sin(0.4\pi n)/2$，直接提取包络却会给出负号。
+\sub{看清每一级谱的位置与幅度}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+操作 & 正频带附近 & 负频带附近\\
+\midrule
+取实部生成 $s$ & $\tfrac12V(\omega-\omega_c)$ & $\tfrac12V^*(-\omega-\omega_c)$\\
+求 $\widehat s$ & $-\tfrac j2V(\omega-\omega_c)$ & $\tfrac j2V^*(-\omega-\omega_c)$\\
+合成 $z$ & $V(\omega-\omega_c)$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+再乘 $e^{-j\omega_cn}$，唯一的一份谱左移到零频，恰得 $V(\omega)$。第 9-13 题若实支路还含带外噪声，须先用带通滤波器抑制它，虚支路取相同通带的 Hilbert 滤波器，两路延迟也要相同才能相消。
+\sub{同相与正交两路的符号由复乘法确定}
+设 $v=I+jQ$，记 $c=\cos(\omega_cn)$、$d=\sin(\omega_cn)$。调制乘 $c+jd$，相干解调乘 $c-jd$，
+\[
+ \begin{array}{ll}
+ s=Ic-Qd, & \widehat s=Id+Qc,\\
+ I=sc+\widehat s\,d, & Q=-sd+\widehat s\,c .
+ \end{array}
+\]
+因此 $A=\sqrt{I^2+Q^2}$，$A>0$ 时 $\varphi=\operatorname{atan2}(Q,I)$。第 12-13 题中 $j^n=e^{j\pi n/2}$，是向右移 $\pi/2$，而乘实余弦会生成左右两份各半幅的谱。
+\sub{把正频带中心从 25 kHz 搬到 20 kHz}
+乘 $5$ kHz 余弦会同时生成中心在 $20$ 和 $30$ kHz 的两份正频带，带宽较大时很难分离。先构造 $z(t)=s(t)+j\widehat s(t)$，再作
+\[
+ s'(t)=\Re\{z(t)e^{-j2\pi\,5000t}\}
+      =s(t)\cos(2\pi\,5000t)+\widehat s(t)\sin(2\pi\,5000t).
+\]
+按正变换核 $e^{-j2\pi ft}$，下移量为 $5$ kHz，指数取负号。课件图的目标与所列频差、指数不一致，可用单音 $e^{j2\pi\,25000t}$ 代入检查，正号会移到 $30$ kHz。
+若原正频带为 $[25-B,25+B]$ kHz，$0<B<20$，搬移后为 $[20-B,20+B]$ kHz。最后取实部会在负频率补出镜像，正频带幅度也恢复到原值。若搬移后的频带越过直流，则须另查取实部时是否与镜像重叠。

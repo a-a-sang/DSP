@@ -1,0 +1,194 @@
+\sheet{DTFT　正逆变换、收敛与采样}
+\sub{同一个式子可以从三个方向理解　1-2、2-2、6-2}
+简记 $X(\omega)=X(e^{j\omega})$，$\omega$ 的单位为弧度／样点。除特别标明外，整数下标遍历全体整数，频率积分区间 $I$ 为任意一个长 $2\pi$ 的周期，冲激位于端点时只计一次。
+\[
+ X(\omega)=\sum_n x[n]e^{-j\omega n},\qquad
+ x[m]=\frac1{2\pi}\int_I X(\omega)e^{j\omega m}\,d\omega .
+\]
+\textbf{正交展开}\quad $n$ 为整数，故 $X(\omega+2\pi)=X(\omega)$。把 $X$ 看成周期函数，$x[m]$ 就是基函数 $e^{-jm\omega}$ 的展开系数。代入逆式，求和中的第 $n$ 项乘上
+\[
+ \frac1{2\pi}\int_{-\pi}^{\pi}e^{j(m-n)\omega}\,d\omega
+ =\begin{cases}1,&m=n,\\0,&m\ne n.\end{cases}
+\]
+\textbf{频率分解与合成}\quad 逆式把各个复指数叠加起来。若 $h$ 绝对可和，则
+\[
+ \sum_m h[m]e^{j\omega(n-m)}=H(\omega)e^{j\omega n}.
+\]
+所以稳定 LTI 系统对每一分量乘 $H(\omega)$。输入为实余弦且 $h$ 实时，输出为
+$A|H(\omega_0)|\cos(\omega_0 n+\varphi+\arg H(\omega_0))$。零响应处输出为零，相位无定义。
+\sub{连续谱的周期复制　先换横轴，再检查纵轴}
+\textbf{采样}\quad 设 $x[n]=x_a(nT)$，连续傅里叶变换采用 $e^{-j\Omega t}$。将连续逆变换分成宽 $2\pi/T$ 的区间，各段令 $\Omega T=\omega-2\pi k$，有
+\[
+ X(\omega)=\frac1T\sum_{k\in\mathbb Z} X_a\!\left(j\frac{\omega-2\pi k}{T}\right),
+ \qquad \omega=2\pi f/f_s\pmod{2\pi},\quad f_s=1/T .
+\]
+连续谱重叠处相加的是复数。若某项为 $2\pi A\delta(\Omega-\Omega_0)$，变量代换产生的 $T$ 抵消外面的 $1/T$，每个周期的冲激权重仍为 $2\pi A$。
+\sub{在什么意义下成立}
+$\sum_n|x[n]|<\infty$ 保证绝对且一致收敛，频谱连续有界。若只知 $\sum_n|x[n]|^2<\infty$，对称截断 $X_M$ 仍满足
+\[
+ \frac1{2\pi}\int_I|X-X_M|^2\,d\omega=\sum_{|n|>M}|x[n]|^2\longrightarrow0 .
+\]
+均方收敛不保证逐点收敛。分段光滑频谱在跳变点的对称级数取左右极限平均值。矩形截断时，跳变附近的最大过冲约为跳幅的 $9\%$，随长度增加，过冲区域变窄。常数、正弦等持续信号的线谱要按广义函数解释。
+
+\sub{从同一组样值区分四种问题}
+以 $x[n]=\delta[n]+\delta[n-1]$ 为例。把频率看成连续变量，$X(\omega)=1+e^{-j\omega}$。只在 $\omega=k\pi/2$ 读数，得到四点 DFT 的 $2,1-j,0,1+j$。让半径也变化，得到 $X(z)=1+z^{-1}$，它在 $z=0$ 有极点。
+
+若只给频谱实部 $1+\cos\omega$，已知实因果时可由频域 Hilbert 关系补出 $-\sin\omega$。若给的是实序列本身，求时域 Hilbert 变换，则应对正负频率分别移相，所得为 $h_H[n]+h_H[n-1]$，其中 $h_H$ 为理想移相器的单位抽样响应。
+
+\sheet{DTFT　运算性质与整周期积分}
+\sub{从变换定义直接换元　2-1、2-3、2-4、2-6}
+下表 $m$ 为整数，$X,Y$ 分别对应 $x,y$。操作在相应和式、积分和交换次序成立时使用。
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+操作 & 序列 & DTFT\\\midrule
+线性 & $ax[n]+by[n]$ & $aX(\omega)+bY(\omega)$\\
+延迟 & $x[n-m]$ & $e^{-jm\omega}X(\omega)$\\
+时间反转 & $x[-n]$ & $X(-\omega)$\\
+调制 & $e^{j\omega_0 n}x[n]$ & $X(\omega-\omega_0)$\\
+余弦调制 & $x[n]\cos(\omega_0n+\phi)$ &
+$\frac12[e^{j\phi}X(\omega-\omega_0)+e^{-j\phi}X(\omega+\omega_0)]$\\
+频域微分 & $n^r x[n]$ & $j^r\,d^rX/d\omega^r$，$r=1,2,\ldots$\\
+一阶差分 & $x[n]-x[n-1]$ & $(1-e^{-j\omega})X(\omega)$\\
+线性卷积 & $\sum_k x[k]y[n-k]$ & $X(\omega)Y(\omega)$\\
+时域相乘 & $x[n]y[n]$ & $\displaystyle\frac1{2\pi}\int_I X(\theta)Y(\omega-\theta)\,d\theta$\\
+互相关 & $r_{xy}[m]=\sum_k x[k]y^*[k-m]$ & $X(\omega)Y^*(\omega)$\\\bottomrule
+\end{tabular}
+\end{center}
+时移令 $r=n-m$，指数分出 $e^{-jm\omega}$。调制把指数变成 $e^{-j(\omega-\omega_0)n}$。两者先后次序互换会多出常相位。对 $X$ 逐项求导时，指数带出 $-jn$；$\sum_n|n|^r|x[n]|<\infty$ 是可逐项求至 $r$ 阶的充分条件。
+\sub{相关、维纳–辛钦与帕塞瓦尔等式}
+$y^*[-n]\leftrightarrow Y^*(\omega)$，所以 $r_{xy}=x*y^*[-\,\cdot\,]$。令 $y=x$，得能量信号的自相关谱 $S_{xx}=|X|^2$。再令 $m=0$ 就得到能量等式。宽平稳随机过程另以统计自相关的 DTFT 定义功率谱。
+\[
+ \sum_n x[n]y^*[n]=\frac1{2\pi}\int_I XY^*\,d\omega,\qquad
+ E_x=\frac1{2\pi}\int_I|X|^2\,d\omega .
+\]
+\sub{积分只留下哪一项}
+记 $\langle F\rangle=(2\pi)^{-1}\int_I F\,d\omega$。先看共轭号，其次看指数，再看有无模平方。
+\[
+\begin{aligned}
+\langle Xe^{jm\omega}\rangle&=x[m],&
+\langle XYe^{jm\omega}\rangle&=\sum_k x[k]y[m-k],\\
+\langle XY^*e^{jm\omega}\rangle&=r_{xy}[m],&
+\langle |X'|^2\rangle&=\sum_n n^2|x[n]|^2 .
+\end{aligned}
+\]
+若 $X$ 绝对连续，$\langle X'\rangle=0$ 由周期端点相等得到。若 $x,y$ 都因果，$\langle XY\rangle$ 中同时满足 $k\ge0$ 和 $-k\ge0$ 的只有零项。换成 $\langle XY^*\rangle$ 后两个序列的正下标一般都参与求和。
+
+\sheet{DTFT　共轭、反转与实虚部}
+\sub{实部和偶部何时能互换　2-5、9-4、9-5}
+对任意复序列，记 $x_e[n]=(x[n]+x^*[-n])/2$，$x_o[n]=(x[n]-x^*[-n])/2$。下标 $e,o$ 在本页表示共轭对称、共轭反对称。频域同样定义 $X_e=(X(\omega)+X^*(-\omega))/2$ 和 $X_o=(X(\omega)-X^*(-\omega))/2$。
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+时域 & 频域 & 判断依据\\\midrule
+$x^*[n]$ & $X^*(-\omega)$ & 共轭同时改变指数符号\\
+$x^*[-n]$ & $X^*(\omega)$ & 再反转一次抵消负号\\
+$\operatorname{Re}x[n]$ & $X_e(\omega)$ & 原序列与共轭序列求平均\\
+$j\operatorname{Im}x[n]$ & $X_o(\omega)$ & 原序列与共轭序列作半差\\
+$x_e[n]$ & $\operatorname{Re}X(\omega)$ & 频谱与其共轭求平均\\
+$x_o[n]$ & $j\operatorname{Im}X(\omega)$ & 频谱与其共轭作半差\\\bottomrule
+\end{tabular}
+\end{center}
+若取普通偶部或奇部，时域不作共轭，频域也不作共轭。由线性与反转性质，
+\[
+ \frac{x[n]\pm x[-n]}2\longleftrightarrow
+ \frac{X(\omega)\pm X(-\omega)}2 .
+\]
+\sub{实序列与纯虚序列的检查条件}
+若 $x$ 为实序列，则 $X(-\omega)=X^*(\omega)$。将正负下标配对得
+\[
+ X(\omega)=x[0]+\sum_{n=1}^\infty
+ \big[(x[n]+x[-n])\cos n\omega-j(x[n]-x[-n])\sin n\omega\big].
+\]
+实部为偶、虚部为奇，模为偶，相位在非零处模 $2\pi$ 为奇。$0,\pi$ 处若有普通函数值则为实数。实偶序列的谱实偶，实奇序列的谱纯虚且奇。反过来，实序列的偶部和奇部分别对应 $\operatorname{Re}X$ 与 $j\operatorname{Im}X$。
+
+若 $x$ 为纯虚序列，则 $X(-\omega)=-X^*(\omega)$，实部为奇，虚部为偶。实序列乘 $j$ 即得此式。由此也可看出，谱为实值只要求 $x[n]=x^*[-n]$，不足以推出 $x$ 实偶。
+\sub{先移位再取实部，反转的是整个移位结果}
+设 $V(\omega)=e^{-jm\omega}X(\omega)$，先写 $v[n]=x[n-m]$，再代入 $-n$。
+\[
+ \operatorname{Re}V(\omega)\ \longleftrightarrow
+ \frac{x[n-m]+x^*[-n-m]}{2}\quad\text{（左为频域，右为时域）}.
+\]
+若改为 $e^{-jm\omega}\operatorname{Re}X$，对应 $x_e[n-m]$，第二项变为 $x^*[m-n]/2$。检查两项的对称中心即可判断次序是否写反。
+
+\sheet{DTFT　常用变换对与窗谱}
+\sub{从单位抽样和等比级数出发　4-19、6-4、7-13、12-7}
+以下 $u[n]$ 在 $n\ge0$ 时为一，$R_L[n]=u[n]-u[n-L]$，$L$ 为正整数。记
+\[
+ D_L(\omega)=\sum_{n=0}^{L-1}e^{-jn\omega}
+ =\frac{1-e^{-jL\omega}}{1-e^{-j\omega}}
+ =e^{-j(L-1)\omega/2}\frac{\sin(L\omega/2)}{\sin(\omega/2)} .
+\]
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+序列 & DTFT & 条件或检查\\\midrule
+$\delta[n],\ \delta[n-m]$ & $1,\ e^{-jm\omega}$ & 幅度恒为一\\
+$a^n u[n]$ & $1/(1-ae^{-j\omega})$ & $|a|<1$\\
+$-a^n u[-n-1]$ & $1/(1-ae^{-j\omega})$ & $|a|>1$\\
+$n a^n u[n]$ & $ae^{-j\omega}/(1-ae^{-j\omega})^2$ & $|a|<1$\\
+$a^{|n|}$ & $(1-a^2)/(1-2a\cos\omega+a^2)$ & $|a|<1$，零项只计一次\\
+$R_L[n],\ R_L[n]/L$ & $D_L(\omega),\ D_L(\omega)/L$ & 原点分别为 $L,1$\\
+$R_{2M+1}[n+M]$ & $\sin((M+1/2)\omega)/\sin(\omega/2)$ & 关于零点对称\\
+$R_L[n]e^{j\omega_0 n}$ & $D_L(\omega-\omega_0)$ & 整个窗谱平移\\
+$(1-|n|/L)_+$ & $|D_L(\omega)|^2/L$ & 矩形窗的归一化自相关\\\bottomrule
+\end{tabular}
+\end{center}
+其中 $(v)_+=\max(v,0)$。实 $a$ 满足 $|a|<1$ 时，右边指数序列的幅度谱为
+$1/\sqrt{1-2a\cos\omega+a^2}$。$a>0$ 时峰在零频，$a<0$ 时峰移至 $\pi$。
+\sub{为什么矩形窗第一零点在 $2\pi/L$}
+分子为零要求 $\omega=2\pi k/L$。若 $k$ 是 $L$ 的倍数，分母也为零，回到求和式得 $L$。故 $L>1$ 时主瓣两侧首零点为 $\pm2\pi/L$，零点间宽度为 $4\pi/L$。对 $L$ 点数据补零加密频率采样，求和式中的非零项数不变。
+\sub{从理想低通得到高通和带通}
+令 $P_c(\omega)$ 在 $|\omega|<c$ 为一、$c<|\omega|\le\pi$ 为零，周期延拓，$0<c<\pi$。逆变换直接积分得
+\[
+ p_c[n]=\frac1{2\pi}\int_{-c}^c e^{jn\omega}d\omega
+ =\begin{cases}\sin(cn)/(\pi n),&n\ne0,\\c/\pi,&n=0.\end{cases}
+\]
+理想高通用 $\delta[n]-p_c[n]$。实带通 $a<|\omega|<b$ 用 $p_b[n]-p_a[n]$，也可写为 $2\cos((a+b)n/2)p_{(b-a)/2}[n]$。只保留正频一带时，改乘 $e^{j(a+b)n/2}$，无需系数二。跳变处取半高。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth]
+\draw[->](-5,0)--(5.3,0) node[right]{$\omega$};
+\draw[->](0,0)--(0,1.65) node[above]{$|D_8(\omega)|/8$};
+\draw[second,thick] plot[domain=.001:4.8,samples=181](\x,{1.4*abs(sin(150*\x)/(8*sin(18.75*\x)))});
+\draw[second,thick] plot[domain=-4.8:-.001,samples=181](\x,{1.4*abs(sin(150*\x)/(8*sin(18.75*\x)))});
+\foreach \x/\t in {-4.8/-\pi,-2.4/-\pi/2,-1.2/-\pi/4,0/0,1.2/\pi/4,2.4/\pi/2,4.8/\pi}
+{\node[below] at (\x,0){$\t$};}
+\foreach \x in {-1.2,1.2}{\draw[dashed,gray](\x,0)--(\x,1.1);}
+\draw[<->,sea](-1.2,1.05)--(1.2,1.05);
+\node[right,sea] at (1.2,1.05){主瓣全宽 $\pi/2$};
+\end{tikzpicture}
+\end{center}
+\sheet{DTFT　周期序列、线谱与抽取}
+\sub{用冲激的权重表示谱线　1-2、3-2、4-5、12-2}
+记 $\Delta(\omega)=\sum_{\ell\in\mathbb Z}\delta(\omega-2\pi\ell)$，$\Delta_\pm=\Delta(\omega\mp\omega_0)$。下表等式按周期分布理解。正弦用两指数之差，故负频项多一个负号。
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+序列 & DTFT\\\midrule
+$1,\quad e^{j\omega_0 n}$ & $2\pi\Delta(\omega),\quad 2\pi\Delta_+$\\
+$\cos(\omega_0 n+\phi)$ & $\pi(e^{j\phi}\Delta_++e^{-j\phi}\Delta_-)$\\
+$\sin(\omega_0 n+\phi)$ & $\pi(e^{j\phi}\Delta_+-e^{-j\phi}\Delta_-)/j$\\
+$\displaystyle\sum_r\delta[n-rN]$ & $\displaystyle\frac{2\pi}{N}\sum_{k\in\mathbb Z}\delta(\omega-2\pi k/N)$\\
+$u[n]$ & $\displaystyle\operatorname{pv}\frac{1}{1-e^{-j\omega}}+\pi\Delta(\omega)$\\\bottomrule
+\end{tabular}
+\end{center}
+$\operatorname{pv}$ 表示在奇点两侧对称取主值。由 $u[n]-u[n-1]=\delta[n]$ 只能确定零频以外的值，结合 $u[n]+u[-n]=1+\delta[n]$ 才能确定冲激项。$\omega_0=0,\pi$ 时先合并同位置的谱线。
+\sub{周期延拓后，为什么谱线要乘 $2\pi/N$}
+截取一周期 $v[n]$，其余补零，令 $V[k]=\sum_{n=0}^{N-1}v[n]e^{-j2\pi kn/N}$。周期延拓相当于和周期单位抽样串卷积，故
+\[
+ \widetilde v[n]=\sum_r v[n-rN]\quad\longleftrightarrow\quad
+ \frac{2\pi}{N}\sum_{k\in\mathbb Z}V[k\bmod N]\,\delta(\omega-2\pi k/N).
+\]
+\begin{center}
+\begin{tikzpicture}[x=0.82cm,y=0.60cm,>=stealth]
+\draw[->](-4.6,0)--(4.8,0)node[right]{$\omega$};
+\foreach \x in {-4,-3,...,4}{\draw[second,very thick,->](\x,0)--(\x,1.22);}
+\foreach \x/\t in {-4/-2\pi,-2/-\pi,0/0,1/\frac{\pi}{2},2/\pi,4/2\pi}{\node[below] at (\x,0){$\t$};}
+\node[above] at (0,1.22){$N=4$ 的周期单位抽样串，每条谱线权重 $\pi/2$};
+\end{tikzpicture}
+\end{center}
+\sub{时域采样则在频域复制}
+每 $M$ 点保留一个并重排下标得 $y[n]=x[Mn]$。先以周期抽样串相乘，产生 $M$ 份移位谱，再将时间下标压缩。反过来，插零只把原指数中的 $n$ 换成 $Ln$。
+\[
+ Y(\omega)=\frac1M\sum_{r=0}^{M-1}X\!\left(\frac{\omega-2\pi r}{M}\right),\qquad
+ v[n]=\begin{cases}x[n/L],&L\mid n,\\0,&\text{其余},\end{cases}
+ \quad V(\omega)=X(L\omega).
+\]
+抽取中若各副本重叠便须相加。对单根复指数，直接代入得 $e^{jM\omega_0n}$，可用来检查冲激权重是否误除以 $M$。

@@ -11,6 +11,6 @@
 \eq{f_{\max}\le f_s-f_{\max}\quad\Rightarrow\quad f_{\max}\le\frac{1000}2=500\ {\rm Hz}.}
 这里 500 Hz 是奈奎斯特上限。临界处正、负频率重合，如 $x_a(t)=\sin(2\pi\cdot500t)$ 采样后 $x[n]=\sin(\pi n)=0$，故若要保留端点处任意相位的信息，应留有余量。
 
-（3）窗谱零点由 $\sin(M\omega/2)$ 决定，故观测时间按 $MT_s$ 计算。
+（3）\pivot{窗谱零点由 $\sin(M\omega/2)$ 决定，故观测时间按 $MT_s$ 计算}。
 \eq{M_{\min}=\frac{0.2}{10^{-3}}=200,\qquad 128<200\le256\quad\Rightarrow\quad N_{\min}=256,\quad N-M=56.}
 此时频率采样间隔为 $1000/256=3.90625$ Hz，实际分辨率仍为 $5$ Hz。

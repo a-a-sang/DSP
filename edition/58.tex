@@ -2,7 +2,7 @@
 
 充分性：若 $|x[n]|\le B$，则 $|y[n]|=\left|\sum_kh[k]x[n-k]\right|\le B\sum_k|h[k]|<\infty$。
 
-必要性：令 $x[-k]$ 抵消 $h[k]$ 的相位，即
+必要性：\pivot{令 $x[-k]$ 抵消 $h[k]$ 的相位}，即
 \[
  x[-k]=\begin{cases}h^*[k]/|h[k]|,&h[k]\ne0,\\0,&h[k]=0.\end{cases}
  \qquad |x[n]|\le1,\quad y[0]=\sum_kh[k]x[-k]=\sum_k|h[k]|.

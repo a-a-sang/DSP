@@ -27,6 +27,7 @@ def artwork(chapters,tmp):
 
 def arrange(i,s):
     # Method order and all reasoning live in the exercise source.
+    assert s.count(r'\pivot{') == 1, i
     s=tidy(s)
     assert len(re.findall(r'\\one\b',s))==1, i
     if not re.search(r'\\two\b',s):
@@ -40,7 +41,10 @@ def render(chapters,tmp,boxes,charts):
     pre+=r'''
 \definecolor{second}{HTML}{006A62}
 \definecolor{third}{HTML}{006A62}
-\definecolor{extra}{HTML}{409BCB}
+\definecolor{hintblue}{HTML}{409BCB}
+\definecolor{pivotred}{HTML}{BE2026}
+\newcommand{\pivot}[1]{{\color{pivotred}#1}}
+\colorlet{extra}{black}
 \colorlet{variant}{extra}
 \colorlet{note}{extra}
 \raggedbottom\sloppy\emergencystretch=50pt
@@ -104,10 +108,10 @@ def render(chapters,tmp,boxes,charts):
             (r'\fontsize{10.5}{14.4}\selectfont\parskip=1pt\abovedisplayskip=3pt'
              r'\belowdisplayskip=3pt\abovedisplayshortskip=2pt\belowdisplayshortskip=2pt'
              if i in (30,31,80,100,102,118,120,123,131) else ''),
-            r'\par{\color{extra}\textbf{提示　'+code+r'}\quad '+hints[code]+r'\par}',
+            r'\par{\color{hintblue}\textbf{提示　'+code+r'}\quad '+hints[code]+r'\par}',
             r'\par '+charts.get(code,''),
             intro, method+answer,
-            r'\par\smallskip\noindent\begin{minipage}{\linewidth}\color{extra}\textbf{变式　'
+            r'\par\smallskip\noindent\begin{minipage}{\linewidth}\textbf{变式　'
             +code+r'}\quad '+variants[code]+r'\end{minipage}\par\endgroup'])
     parts.append(r'\end{document}')
     (tmp/'body.tex').write_text('\n'.join(parts))

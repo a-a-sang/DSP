@@ -1,6 +1,6 @@
 实余弦调制产生两个频移分量，各乘 $1/2$。复指数调制只产生一个频移分量。
 \par \eq{x_a(t)\cos(2\pi F_0t)\ \longleftrightarrow\ \tfrac12 X_a(F-F_0)+\tfrac12 X_a(F+F_0).}
-\par \par \one （1）记模块四输入为$\tilde x[n]$，由$j^n=e^{j\pi n/2}$得
+\par \par \one （1）记模块四输入为$\tilde x[n]$，由\pivot{$j^n=e^{j\pi n/2}$}得
 \par \eq{X_4(e^{j\omega})=\sum_n\tilde x[n]e^{-j(\omega-\pi/2)n}=\tilde X(e^{j(\omega-\pi/2)})}
 \par （2）余弦分解成两个系数为$1/2$的指数。模块二滤去远端两带，在$F/\beta$轴保留中心$\pm0.625$、区间$[-1.125,-0.125],[0.125,1.125]$，峰高均为$1/2$。
 \par 模块三以 $f_s=2.5\beta$ 采样，$\omega/\pi=2F/f_s=0.8F/\beta$。模块三至五的参考采样率均为 $2.5\beta$，模块六为 $1.25\beta$。模块四右移 $\pi/2$。以 $\omega/\pi$ 为横轴，正频带依次为

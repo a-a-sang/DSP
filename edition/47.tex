@@ -7,7 +7,7 @@
 $m=0$ 对应普通低通采样，只保留下界 $2f_H$。
 
 \one （1）要使采样率区间非空，须有
-\eq{m(f_H-f_L)\le f_L\quad\Rightarrow\quad m\le\frac{3}{5-3}=1.5.}
+\eq{\pivot{m(f_H-f_L)\le f_L}\quad\Rightarrow\quad m\le\frac{3}{5-3}=1.5.}
 当 $m=0$ 时，$f_s\ge10$ kHz。当 $m=1$ 时，$5\le f_s\le6$ kHz。故取 $f_s=5000$ Hz，$T_s=1/5000=0.2$ ms。此时 $[3,5]-5=[-2,0]$ kHz，$[-5,-3]+5=[0,2]$ kHz，两段只在零点相接。这一步依赖题目允许端点相接。
 
 （2）Hamming 窗频谱主瓣全宽约 $8\pi/M$，故按半主瓣宽度计算，

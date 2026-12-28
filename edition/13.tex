@@ -1,7 +1,7 @@
 记 $W_N=e^{-j2\pi/N}$。循环相关中 $W_N^{k(n+N)}=W_N^{kn}$，故求和可取任意完整周期。
 \one 代入定义并交换求和次序，
 \eq{Z[k]=\sum_{n=0}^{N-1}\sum_{m=0}^{N-1}x[m]y^*[((m-n))_N]W_N^{kn}=\sum_{m=0}^{N-1}x[m]\sum_{n=0}^{N-1}y^*[((m-n))_N]W_N^{kn}.}
-固定 $m$，令 $r=((m-n))_N$。当 $n$ 遍历一周期时，$r$ 也遍历一周期，且 $W_N^{kn}=W_N^{km}W_N^{-kr}$，故
+\pivot{固定 $m$，令 $r=((m-n))_N$}。当 $n$ 遍历一周期时，$r$ 也遍历一周期，且 $W_N^{kn}=W_N^{km}W_N^{-kr}$，故
 \eq{Z[k]=\left(\sum_{m=0}^{N-1}x[m]W_N^{km}\right)\left(\sum_{r=0}^{N-1}y^*[r]W_N^{-kr}\right)=X[k]Y^*[k].}
 \two 对 $X[k]Y^*[k]$ 作 IDFT，只展开 $X[k]$，
 \eq{\frac1N\sum_{k=0}^{N-1}X[k]Y^*[k]W_N^{-kn}=\sum_{m=0}^{N-1}x[m]\left(\frac1N\sum_{k=0}^{N-1}Y[k]W_N^{-k(m-n)}\right)^*.}

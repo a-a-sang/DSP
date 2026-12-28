@@ -55,23 +55,26 @@ for pg in d:
 assert hints == 135, hints
 print('Standalone headings and hints:', methods, hints)
 
-# Check the title and the entire continuation of each extension, including
-# formulae on the next page. Keep any explicit curve labels in their plot colors.
-light_blue = 0x409BCB
-for a,b in zip(starts,starts[1:]):
-    b = min([b]+[n-1 for level,_,n in d.get_toc() if n-1>a])
-    labels = set()
-    for n in range(a,b):
-        for block in d[n].get_text('dict',flags=0)['blocks']:
-            for line in block['lines']:
-                for span in line['spans']:
-                    text = span['text'].strip()
-                    if not text or span['bbox'][1] > 810:
-                        continue
-                    for label in ('提示','变式'):
-                        if text.startswith(label) and span['color']==light_blue:
-                            labels.add(label)
-                    if '变式' in labels:
-                        assert span['color'] != 0, (n+1, text)
-    assert {'提示','变式'} <= labels, (a+1,labels)
-print('Supplement color checks passed for all 135 exercises')
+# Only the hint may use light blue. Each answer has one deliberately
+# selected pivot, which may span several formula glyphs or lines.
+blue, red = 0x409BCB, 0xBE2026
+def spans_on(page):
+    return [s for block in page.get_text('dict',flags=0)['blocks']
+            for line in block['lines'] for s in line['spans']
+            if s['text'].strip() and s['bbox'][1] < 810]
+
+for i,(a,b) in enumerate(zip(starts, starts[1:]), 1):
+    assert Path(f'edition/{i}.tex').read_text().count(r'\pivot{') == 1
+    spans = [s for n in range(a,b) for s in spans_on(d[n])]
+    hint = next(j for j,s in enumerate(spans) if s['text'].startswith('提示') and s['color']==blue)
+    end = next(j for j in range(hint,len(spans)) if spans[j]['color']!=blue)
+    variant = next(j for j in range(end,len(spans)) if spans[j]['text'].startswith('变式') and spans[j]['color']==0)
+    assert all(s['color']!=blue for s in spans[:hint]+spans[end:]), a+1
+    assert any(s['color']==red for s in spans[end:variant]), a+1
+    assert all(s['color']!=red for s in spans[:end]+spans[variant:]), a+1
+
+book = fitz.open('study/DSP-print.pdf')
+for pg in book:
+    if pg.number not in starts[:-1]:
+        assert all(s['color']!=blue for s in spans_on(pg)), pg.number+1
+print('135 blue hints, 135 red pivots and black variant headings verified')

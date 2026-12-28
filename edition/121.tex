@@ -15,7 +15,7 @@
 \par \eq{Y_2(z)=\sum_k x[k]z^{-Ik/D}\tfrac1D\sum_{r=0}^{D-1}e^{j2\pi rIk/D}}
 令 $z=e^{j\omega}$，即可得到下文频域解法中的两个求和式。
 \par （2）若 $I=D>1$，取 $x[n]=\delta[n-1]$，则 $y_1[n]=0,\ y_2[n]=\delta[n-1]$。若 $I=D=1$，两路均为恒等系统。
-\par （3）令 $g=\gcd(I,D)$，则 $D\mid Ik\iff(D/g)\mid k$。故两路对任意输入等价当且仅当 $g=1$。
+\par （3）令 $g=\gcd(I,D)$，则 \pivot{$D\mid Ik\iff(D/g)\mid k$}。故两路对任意输入等价当且仅当 $g=1$。
 \two （1）第一路在抽取后以 $z^I$ 代替 $z$，第二路对 $X(z^I)$ 抽取。下式均取 $r=0,\ldots,D-1$。
 \par \eq{Y_1(z)=\tfrac1D\sum_r X(z^{I/D}e^{-j2\pi r/D}),\quad Y_2(z)=\tfrac1D\sum_r X(z^{I/D}e^{-j2\pi Ir/D})}
 \par \eq{Y_1(e^{j\omega})=\tfrac1D\sum_r X(e^{j(I\omega-2\pi r)/D})}

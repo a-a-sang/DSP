@@ -48,8 +48,7 @@ def outline_index(out, entries):
 def build():
     from revised import questions
     original,boxes=questions()
-    energy=typeset('energy',[r'\definecolor{extra}{HTML}{409BCB}\color{extra}'+s
-                             for s in Path('energy.tex').read_text().split(r'\newpage')],height=780)
+    energy=typeset('energy',Path('energy.tex').read_text().split(r'\newpage'),height=780)
     charts={}
     for f in sorted(Path('.').glob('diagrams*.json')):
         charts.update(json.loads(f.read_text()))

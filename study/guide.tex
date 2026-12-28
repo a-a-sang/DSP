@@ -12,7 +12,6 @@
 \newcommand{\q}[1]{\par{\bfseries\color{a}#1}\quad}
 \renewcommand{\arraystretch}{1.32}
 \begin{document}
-\definecolor{extra}{HTML}{409BCB}\color{extra}
 \fontsize{10.5}{16}\selectfont
 \topic{滑动 DFT 与半长 FFT}
 \q{5-1　法三}\par\nobreak \textbf{（第 1 问）} 窗口每向前移动一点，就移入一个新样值，同时移出最早的样值。为确定旋转因子的符号，先讨论窗口移动一点的情形。用 $X_r[k]$ 表示从 $x[r]$ 开始的 $N$ 点变换，$W_N=e^{-j2\pi/N}$。
